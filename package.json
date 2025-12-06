@@ -18,6 +18,7 @@
     "db:generate": "pnpm --filter @dealdrop/database db:generate",
     "db:push": "pnpm --filter @dealdrop/database db:push",
     "db:migrate": "pnpm --filter @dealdrop/database db:migrate",
+    "db:seed": "pnpm --filter @dealdrop/database db:seed",
     "scraper:start": "pnpm --filter @dealdrop/scraper start",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "check:extension-locales": "node scripts/check-extension-locales.js",

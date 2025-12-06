@@ -19,6 +19,14 @@ interface PendingCode {
   applied: boolean;
 }
 
+/**
+ * Escape HTML special characters to prevent XSS
+ */
+function escapeHtml(text: string): string {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
 const PENDING_CODE_KEY = 'thriftshop_pending_code';
 const CODE_EXPIRY_MS = 30 * 60 * 1000; // 30 minutes
 
@@ -245,7 +253,7 @@ function showAutoFillNotification(code: string): void {
       <span class="title">ThriftShop</span>
     </div>
     <div class="message">
-      ✅ Code <span class="code">${code}</span> appliqué automatiquement!
+      ✅ Code <span class="code">${escapeHtml(code)}</span> appliqué automatiquement!
     </div>
   `;
   
@@ -351,8 +359,8 @@ function showManualFillNotification(code: string): void {
       <span class="title">ThriftShop</span>
     </div>
     <div class="code-box">
-      <span class="code">${code}</span>
-      <button class="copy-btn" onclick="navigator.clipboard.writeText('${code}'); this.textContent='Copié!';">
+      <span class="code" id="thriftshop-code-value"></span>
+      <button class="copy-btn" id="thriftshop-copy-btn">
         Copier
       </button>
     </div>
@@ -362,7 +370,22 @@ function showManualFillNotification(code: string): void {
   `;
   
   document.body.appendChild(notification);
-  
+
+  // Safely set the code text content (prevents XSS)
+  const codeValue = document.getElementById('thriftshop-code-value');
+  if (codeValue) {
+    codeValue.textContent = code;
+  }
+
+  // Safely set up copy button
+  const copyBtn = document.getElementById('thriftshop-copy-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(code);
+      copyBtn.textContent = 'Copié!';
+    });
+  }
+
   // Auto-dismiss after 30 seconds
   setTimeout(() => {
     notification.style.animation = 'slideIn 0.3s ease-out reverse';

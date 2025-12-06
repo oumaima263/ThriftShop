@@ -133,12 +133,14 @@ async function getPendingCode(): Promise<{ code: string; merchant: string } | nu
 /**
  * Mark code as applied
  */
-async function markCodeApplied(): Promise<void> {
+async function markCodeApplied(): Promise<{ success: boolean }> {
   const result = await chrome.storage.local.get('pendingCode');
   if (result.pendingCode) {
     result.pendingCode.applied = true;
     await chrome.storage.local.set({ pendingCode: result.pendingCode });
+    return { success: true };
   }
+  return { success: false };
 }
 
 /**

@@ -86,14 +86,23 @@ export default function AffiliateRedirectPage() {
       
       // Now wrap in affiliate link
       const network = AFFILIATE_NETWORKS[merchantConfig.network];
-      if (network && network.publisherId) {
+      
+      // Only use affiliate link if we have both publisherId AND merchantId
+      // Some affiliate networks require merchantId (like CJ, AWIN)
+      const hasValidAffiliateConfig = network && 
+        network.publisherId && 
+        merchantConfig.merchantId; // Must have merchantId for valid affiliate URL
+      
+      if (hasValidAffiliateConfig) {
         const affiliateUrl = network.format
           .replace('{merchant_id}', merchantConfig.merchantId)
           .replace('{publisher_id}', network.publisherId)
           .replace('{url}', encodeURIComponent(targetUrl));
         setRedirectUrl(affiliateUrl);
       } else {
-        // No affiliate configured, direct link
+        // No valid affiliate configured (missing merchantId or publisherId)
+        // Just redirect directly - we won't earn commission but user still gets the deal
+        console.log('⚠️ No valid affiliate config for', merchant, '- direct link used');
         setRedirectUrl(targetUrl);
       }
     } else {

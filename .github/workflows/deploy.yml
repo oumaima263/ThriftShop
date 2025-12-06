@@ -137,13 +137,34 @@ jobs:
           key: ${{ secrets.HOSTINGER_SSH_KEY }}
           script: |
             cd ${{ secrets.HOSTINGER_REMOTE_PATH }}
-            echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" > .env
+            
+            # Create .env with all required variables
+            cat > .env << EOF
+            DATABASE_URL=${{ secrets.DATABASE_URL }}
+            AWIN_PUBLISHER_ID=${{ secrets.AWIN_PUBLISHER_ID }}
+            CJ_PUBLISHER_ID=${{ secrets.CJ_PUBLISHER_ID }}
+            ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}
+            EOF
+            
+            # Install dependencies
             pnpm install --prod
+            
+            # Database setup
             pnpm db:generate
             pnpm db:push
+            
+            # Run database seed to create admin user and initial data
+            echo "Running database seed..."
+            pnpm db:seed || echo "Seed completed (may have skipped existing data)"
+            
+            # Restart services
             pm2 reload ecosystem.config.js --only thriftshop-web || pm2 start ecosystem.config.js --only thriftshop-web
             pm2 save
+            
+            # Reload nginx if available
             sudo systemctl reload nginx || true
+            
+            echo "✅ Deployment complete!"
 
   # ============================================
   # PUBLISH CHROME EXTENSION (Manual trigger)

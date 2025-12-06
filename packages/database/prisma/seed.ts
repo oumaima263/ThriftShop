@@ -14,9 +14,9 @@ import * as bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
-// Admin credentials
-const ADMIN_EMAIL = 'contact@qalamsoftware.com';
-const ADMIN_PASSWORD = 'gsdRUuV0SLwDFuYL';
+// Admin credentials (can be overridden via environment variables)
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'contact@qalamsoftware.com';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'gsdRUuV0SLwDFuYL';
 
 async function main() {
   console.log('🌱 Seeding database...');
