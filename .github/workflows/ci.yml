@@ -177,42 +177,6 @@ jobs:
           retention-days: 7
 
   # ============================================
-  # DEPLOY TO PRODUCTION
-  # ============================================
-  deploy-web:
-    name: Deploy Web to Vercel
-    runs-on: ubuntu-latest
-    needs: [build-web]
-    if: github.ref == 'refs/heads/main'
-    environment: production
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Deploy to Vercel
-        uses: amondnet/vercel-action@v25
-        with:
-          vercel-token: ${{ secrets.VERCEL_TOKEN }}
-          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
-          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
-          vercel-args: '--prod'
-          working-directory: apps/web
-
-  deploy-api:
-    name: Deploy API
-    runs-on: ubuntu-latest
-    needs: [test]
-    if: github.ref == 'refs/heads/main'
-    environment: production
-    steps:
-      - uses: actions/checkout@v4
-      
-      - name: Deploy API to Railway
-        uses: berviantoleo/railway-deploy@main
-        with:
-          railway_token: ${{ secrets.RAILWAY_TOKEN }}
-          service: api
-
-  # ============================================
   # RELEASE EXTENSION
   # ============================================
   release-extension:
