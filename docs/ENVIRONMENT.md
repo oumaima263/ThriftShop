@@ -1,5 +1,7 @@
 ## Environment Configuration
 
+### Store URLs
+
 Set the following variables **before building the Next.js web app** so that the
 download/install buttons point to the final store listings (required by Apple /
 Google / Chrome Web Store reviewers).
@@ -11,9 +13,46 @@ Google / Chrome Web Store reviewers).
 | `NEXT_PUBLIC_EDGE_ADDON_URL` | Microsoft Edge Add-on URL | `https://microsoftedge.microsoft.com/addons/detail/thriftshop/<EXTENSION_ID>` |
 | `NEXT_PUBLIC_SAFARI_EXTENSION_URL` | Safari extension / Mac App Store URL | `https://apps.apple.com/app/idXXXXXXXXXX` |
 | `NEXT_PUBLIC_IOS_APP_URL` | iOS App Store listing | `https://apps.apple.com/app/idXXXXXXXXXX` |
-| `NEXT_PUBLIC_ANDROID_APP_URL` | Google Play listing | `https://play.google.com/store/apps/details?id=com.company.thriftshop` |
+| `NEXT_PUBLIC_ANDROID_APP_URL` | Google Play listing | `https://play.google.com/store/apps/details?id=me.thriftshop.app` |
+
+### Affiliate Networks
+
+| Variable | Description | Current Value |
+|----------|-------------|---------------|
+| `NEXT_PUBLIC_AWIN_PUBLISHER_ID` | AWIN Publisher ID | `2687410` ✅ |
+| `NEXT_PUBLIC_CJ_PUBLISHER_ID` | CJ Affiliate Publisher ID | (pending) |
+| `NEXT_PUBLIC_AMAZON_TAG` | Amazon Associates Tag | (pending) |
+
+### Database & API
+
+| Variable | Description | Example |
+|----------|-------------|---------|
+| `DATABASE_URL` | PostgreSQL connection string | `postgresql://user:pass@host:5432/thriftshop` |
+| `ADMIN_JWT_SECRET` | Secret for admin JWT tokens | `your-super-secret-key-change-in-prod` |
+
+### Mobile App (Expo)
+
+| Variable | Description | Current Value |
+|----------|-------------|---------------|
+| `EXPO_PUBLIC_API_URL` | API endpoint | `https://api.thriftshop.me` |
+| `EXPO_PUBLIC_AWIN_PUBLISHER_ID` | AWIN Publisher ID | `2687410` |
 
 > **Tip:** Create a `.env.local` (not committed) and add the values there before running `pnpm next build`.
+
+---
+
+## Quick Setup
+
+```bash
+# .env.local example
+DATABASE_URL="postgresql://..."
+ADMIN_JWT_SECRET="change-this-in-production"
+
+# Affiliate IDs
+NEXT_PUBLIC_AWIN_PUBLISHER_ID="2687410"
+NEXT_PUBLIC_CJ_PUBLISHER_ID=""
+NEXT_PUBLIC_AMAZON_TAG=""
+```
 
 
 

@@ -28,6 +28,7 @@ import { YouTubeScraper } from './scrapers/youtube';
 import { TikTokScraper } from './scrapers/tiktok';
 import { WebsiteScraper } from './scrapers/websites';
 import { EmailScraper } from './scrapers/email';
+import { InstagramScraper } from './scrapers/instagram';
 import { CodeValidator } from './validators';
 import { CodeProcessor } from './processor';
 
@@ -37,6 +38,7 @@ const scrapers = {
   tiktok: new TikTokScraper(),
   websites: new WebsiteScraper(),
   email: new EmailScraper(),
+  instagram: new InstagramScraper(),
 };
 
 const validator = new CodeValidator();
@@ -175,6 +177,10 @@ async function runScraper(config: ScrapingConfig): Promise<any[]> {
     case 'EMAIL_INBOX':
       return scrapers.email.scrape(config);
     
+    case 'INSTAGRAM_HASHTAG':
+    case 'INSTAGRAM_PROFILE':
+      return scrapers.instagram.scrape(config);
+    
     default:
       console.warn(`Unknown scraper type: ${config.type}`);
       return [];
@@ -192,21 +198,21 @@ async function runValidationCycle() {
 }
 
 // ============================================
-// SCHEDULING
+// SCHEDULING - AGGRESSIVE MODE (every minute!)
 // ============================================
 
-// Run full scraping every 5 minutes
-cron.schedule('*/5 * * * *', () => {
+// Run full scraping cycle EVERY MINUTE for fresh codes
+cron.schedule('* * * * *', () => {
   runScrapingCycle().catch(console.error);
 });
 
-// Run validation every minute (codes can expire fast!)
-cron.schedule('* * * * *', () => {
+// Run validation EVERY 30 SECONDS to catch expired codes fast
+cron.schedule('*/30 * * * * *', () => {
   runValidationCycle().catch(console.error);
 });
 
-// Run YouTube scraper every 15 minutes (API rate limits)
-cron.schedule('*/15 * * * *', async () => {
+// Run YouTube scraper every 2 minutes
+cron.schedule('*/2 * * * *', async () => {
   console.log('📺 Running YouTube scraper...');
   const configs = await prisma.scrapingConfig.findMany({
     where: { 
@@ -214,13 +220,14 @@ cron.schedule('*/15 * * * *', async () => {
       isActive: true,
     },
   });
-  for (const config of configs) {
-    await scrapers.youtube.scrape(config).catch(console.error);
-  }
+  // Run in parallel for speed
+  await Promise.allSettled(
+    configs.map(config => scrapers.youtube.scrape(config))
+  );
 });
 
-// Run TikTok scraper every 30 minutes
-cron.schedule('*/30 * * * *', async () => {
+// Run TikTok scraper every 3 minutes
+cron.schedule('*/3 * * * *', async () => {
   console.log('🎵 Running TikTok scraper...');
   const configs = await prisma.scrapingConfig.findMany({
     where: { 
@@ -228,9 +235,45 @@ cron.schedule('*/30 * * * *', async () => {
       isActive: true,
     },
   });
-  for (const config of configs) {
-    await scrapers.tiktok.scrape(config).catch(console.error);
-  }
+  await Promise.allSettled(
+    configs.map(config => scrapers.tiktok.scrape(config))
+  );
+});
+
+// Run Instagram scraper every 5 minutes
+cron.schedule('*/5 * * * *', async () => {
+  console.log('📸 Running Instagram scraper...');
+  const configs = await prisma.scrapingConfig.findMany({
+    where: { 
+      type: { in: ['INSTAGRAM_PROFILE', 'INSTAGRAM_HASHTAG'] },
+      isActive: true,
+    },
+  });
+  await Promise.allSettled(
+    configs.map(config => scrapers.instagram.scrape(config))
+  );
+});
+
+// Run website scrapers every minute (rotating through sources)
+let websiteScraperIndex = 0;
+cron.schedule('* * * * *', async () => {
+  const configs = await prisma.scrapingConfig.findMany({
+    where: { 
+      type: 'COUPON_SITE',
+      isActive: true,
+    },
+    orderBy: { priority: 'desc' },
+  });
+  
+  // Scrape 10 sites per minute (rotating)
+  const batchSize = 10;
+  const batch = configs.slice(websiteScraperIndex, websiteScraperIndex + batchSize);
+  websiteScraperIndex = (websiteScraperIndex + batchSize) % configs.length;
+  
+  console.log(`🌐 Scraping ${batch.length} websites (batch ${Math.floor(websiteScraperIndex / batchSize)})`);
+  await Promise.allSettled(
+    batch.map(config => scrapers.websites.scrape(config))
+  );
 });
 
 // ============================================
@@ -239,14 +282,18 @@ cron.schedule('*/30 * * * *', async () => {
 
 async function main() {
   console.log(`
-🕷️  DealDrop Scraper Service
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🕷️  ThriftShop Scraper Service - AGGRESSIVE MODE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 📅 Started at: ${new Date().toISOString()}
-⏰ Scraping:   Every 5 minutes
-🔍 Validation: Every minute
-📺 YouTube:    Every 15 minutes
-🎵 TikTok:     Every 30 minutes
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⏰ Full Scraping:   EVERY MINUTE ⚡
+🔍 Validation:      Every 30 seconds
+🌐 Websites:        Every minute (10 sites/batch)
+📺 YouTube:         Every 2 minutes
+🎵 TikTok:          Every 3 minutes
+📸 Instagram:       Every 5 minutes
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 Target: ZERO expired codes! Fresh codes only!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   `);
 
   // Run initial scraping cycle

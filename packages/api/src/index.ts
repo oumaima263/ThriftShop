@@ -17,6 +17,8 @@ import { merchantsRouter } from './routes/merchants';
 import { feedbackRouter } from './routes/feedback';
 import { affiliateRouter } from './routes/affiliate';
 import { analyticsRouter } from './routes/analytics';
+import trackingRouter from './routes/tracking';
+import adminRouter from './routes/admin';
 import { errorHandler } from './middleware/errorHandler';
 import { rateLimiter } from './middleware/rateLimiter';
 
@@ -54,6 +56,8 @@ app.get('/api', (req, res) => {
       merchants: '/api/merchants',
       feedback: '/api/feedback',
       analytics: '/api/analytics',
+      tracking: '/api/tracking',
+      admin: '/api/admin',
     },
   });
 });
@@ -64,6 +68,8 @@ app.use('/api/merchants', merchantsRouter);
 app.use('/api/feedback', feedbackRouter);
 app.use('/api/affiliate', affiliateRouter);
 app.use('/api/analytics', analyticsRouter);
+app.use('/api/tracking', trackingRouter);
+app.use('/api/admin', adminRouter);
 
 // Error handling
 app.use(errorHandler);

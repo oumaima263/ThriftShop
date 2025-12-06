@@ -31,3 +31,19 @@ export type SupportedLocale = typeof SUPPORTED_LOCALES[number];
 // Extension version
 export const VERSION = '1.0.0';
 
+// Affiliate Networks
+export const AFFILIATE_CONFIG = {
+  awin: {
+    publisherId: '2687410',
+    format: 'https://www.awin1.com/cread.php?awinmid={merchantId}&awinaffid={publisherId}&ued={url}',
+  },
+  cj: {
+    publisherId: '', // TODO: Add CJ publisher ID when available
+    format: 'https://www.anrdoezrs.net/links/{publisherId}/type/dlg/?u={url}',
+  },
+  amazon: {
+    tag: '', // TODO: Add Amazon Associates tag when available
+    format: '{url}?tag={tag}',
+  },
+};
+

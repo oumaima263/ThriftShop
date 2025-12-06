@@ -75,9 +75,69 @@ async function handleMessage(
     case 'GET_STATS':
       return getStats();
     
+    // Store code from ThriftShop website for auto-fill
+    case 'THRIFTSHOP_STORE_CODE':
+      return storePendingCode(message.payload.code, message.payload.merchant);
+    
+    // Get pending code for auto-fill
+    case 'GET_PENDING_CODE':
+      return getPendingCode();
+    
+    // Mark code as applied
+    case 'MARK_CODE_APPLIED':
+      return markCodeApplied();
+    
     default:
       console.warn('Unknown message type:', message.type);
       return { error: 'Unknown message type' };
+  }
+}
+
+/**
+ * Store a pending code to be auto-filled
+ */
+async function storePendingCode(code: string, merchant: string): Promise<{ success: boolean }> {
+  await chrome.storage.local.set({
+    pendingCode: {
+      code,
+      merchant,
+      timestamp: Date.now(),
+      applied: false,
+    }
+  });
+  console.log('💾 Stored pending code:', code, 'for', merchant);
+  return { success: true };
+}
+
+/**
+ * Get pending code for auto-fill
+ */
+async function getPendingCode(): Promise<{ code: string; merchant: string } | null> {
+  const result = await chrome.storage.local.get('pendingCode');
+  const pending = result.pendingCode;
+  
+  if (!pending) return null;
+  
+  // Check if expired (30 minutes)
+  if (Date.now() - pending.timestamp > 30 * 60 * 1000) {
+    await chrome.storage.local.remove('pendingCode');
+    return null;
+  }
+  
+  // Check if already applied
+  if (pending.applied) return null;
+  
+  return { code: pending.code, merchant: pending.merchant };
+}
+
+/**
+ * Mark code as applied
+ */
+async function markCodeApplied(): Promise<void> {
+  const result = await chrome.storage.local.get('pendingCode');
+  if (result.pendingCode) {
+    result.pendingCode.applied = true;
+    await chrome.storage.local.set({ pendingCode: result.pendingCode });
   }
 }
 

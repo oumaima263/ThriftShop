@@ -1,0 +1,32 @@
+<!-- 
+  AndroidManifest additions for ThriftShop Keyboard Service
+  
+  Add these entries to your main AndroidManifest.xml inside the <application> tag
+-->
+
+<!-- Keyboard Service -->
+<service
+    android:name=".keyboard.ThriftShopKeyboardService"
+    android:label="@string/keyboard_service_name"
+    android:permission="android.permission.BIND_INPUT_METHOD"
+    android:exported="true">
+    
+    <intent-filter>
+        <action android:name="android.view.InputMethod" />
+    </intent-filter>
+    
+    <meta-data
+        android:name="android.view.im"
+        android:resource="@xml/keyboard_method" />
+</service>
+
+<!-- Keyboard Settings Activity (optional) -->
+<activity
+    android:name=".keyboard.KeyboardSettingsActivity"
+    android:label="@string/keyboard_settings_title"
+    android:exported="true">
+    <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+    </intent-filter>
+</activity>
+

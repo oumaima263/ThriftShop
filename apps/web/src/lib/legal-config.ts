@@ -218,7 +218,7 @@ export const CONTACT = {
 // Update periodically or fetch from API
 // ====================================================
 export const TRANSPARENCY_STATS = {
-  totalCodes: '50,000+',
+  totalCodes: 'Growing daily',
   activeUsers: '10,000+',
   averageSavings: '€23',
   successRate: '94%',

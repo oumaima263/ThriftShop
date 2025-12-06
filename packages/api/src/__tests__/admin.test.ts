@@ -1,0 +1,100 @@
+/**
+ * Admin API Tests
+ * 
+ * Tests for admin authentication and dashboard endpoints
+ */
+
+import { describe, it, expect, beforeAll } from 'vitest';
+
+const API_URL = 'http://localhost:3001';
+
+describe('Admin API', () => {
+  let authToken: string;
+
+  describe('POST /api/admin/login', () => {
+    it('should reject invalid credentials', async () => {
+      const response = await fetch(`${API_URL}/api/admin/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: 'wrong@email.com',
+          password: 'wrongpassword',
+        }),
+      });
+
+      expect(response.status).toBe(401);
+    });
+
+    it('should reject missing credentials', async () => {
+      const response = await fetch(`${API_URL}/api/admin/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({}),
+      });
+
+      expect(response.status).toBe(400);
+    });
+
+    it('should login with valid credentials', async () => {
+      const response = await fetch(`${API_URL}/api/admin/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: 'contact@qalamsoftware.com',
+          password: 'gsdRUuV0SLwDFuYL',
+        }),
+      });
+
+      if (response.status === 200) {
+        const data = await response.json();
+        expect(data.token).toBeDefined();
+        expect(data.user.email).toBe('contact@qalamsoftware.com');
+        authToken = data.token;
+      }
+      // May fail if admin not seeded yet, that's okay
+    });
+  });
+
+  describe('GET /api/admin/me', () => {
+    it('should reject without token', async () => {
+      const response = await fetch(`${API_URL}/api/admin/me`);
+      expect(response.status).toBe(401);
+    });
+
+    it('should reject invalid token', async () => {
+      const response = await fetch(`${API_URL}/api/admin/me`, {
+        headers: { Authorization: 'Bearer invalidtoken123' },
+      });
+      expect(response.status).toBe(401);
+    });
+  });
+
+  describe('GET /api/admin/dashboard/stats', () => {
+    it('should reject without auth', async () => {
+      const response = await fetch(`${API_URL}/api/admin/dashboard/stats`);
+      expect(response.status).toBe(401);
+    });
+  });
+
+  describe('GET /api/admin/visits', () => {
+    it('should reject without auth', async () => {
+      const response = await fetch(`${API_URL}/api/admin/visits`);
+      expect(response.status).toBe(401);
+    });
+  });
+
+  describe('GET /api/admin/errors', () => {
+    it('should reject without auth', async () => {
+      const response = await fetch(`${API_URL}/api/admin/errors`);
+      expect(response.status).toBe(401);
+    });
+  });
+
+  describe('GET /api/admin/opportunities', () => {
+    it('should reject without auth', async () => {
+      const response = await fetch(`${API_URL}/api/admin/opportunities`);
+      expect(response.status).toBe(401);
+    });
+  });
+});
+

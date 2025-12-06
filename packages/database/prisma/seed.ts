@@ -6,11 +6,17 @@
  * - Sample merchants
  * - Sample promo codes
  * - Affiliate networks
+ * - Admin user
  */
 
 import { PrismaClient } from '@prisma/client';
+import * as bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
+
+// Admin credentials
+const ADMIN_EMAIL = 'contact@qalamsoftware.com';
+const ADMIN_PASSWORD = 'gsdRUuV0SLwDFuYL';
 
 async function main() {
   console.log('🌱 Seeding database...');
@@ -57,13 +63,17 @@ async function main() {
   const networks = await Promise.all([
     prisma.affiliateNetwork.upsert({
       where: { name: 'AWIN' },
-      update: {},
+      update: {
+        publisherId: '2687410',
+        isActive: true,
+      },
       create: {
         name: 'AWIN',
         slug: 'awin',
+        publisherId: '2687410',
         registrationUrl: 'https://www.awin.com/gb/publishers',
         linkFormat: 'https://www.awin1.com/cread.php?awinmid={merchant_id}&awinaffid={publisher_id}&ued={encoded_url}',
-        isActive: false, // Not configured yet
+        isActive: true, // ✅ Configured with publisher ID 2687410
       },
     }),
     prisma.affiliateNetwork.upsert({
@@ -280,6 +290,28 @@ async function main() {
 
   console.log(`Created ${codes.length} promo codes`);
 
+  // Create admin user
+  console.log('Creating admin user...');
+  const passwordHash = await bcrypt.hash(ADMIN_PASSWORD, 12);
+  
+  const admin = await prisma.adminUser.upsert({
+    where: { email: ADMIN_EMAIL },
+    update: { 
+      passwordHash,
+      name: 'Admin',
+      role: 'SUPER_ADMIN',
+      isActive: true,
+    },
+    create: {
+      email: ADMIN_EMAIL,
+      passwordHash,
+      name: 'Admin',
+      role: 'SUPER_ADMIN',
+      isActive: true,
+    },
+  });
+  console.log(`Admin user created: ${admin.email}`);
+
   console.log('');
   console.log('✅ Seed completed!');
   console.log('');
@@ -288,6 +320,12 @@ async function main() {
   console.log(`   Affiliate Networks: ${networks.length}`);
   console.log(`   Merchants: ${merchants.length}`);
   console.log(`   Promo Codes: ${codes.length}`);
+  console.log(`   Admin: ${admin.email}`);
+  console.log('');
+  console.log('🔐 Admin Login:');
+  console.log(`   URL: https://thriftshop.me/admin`);
+  console.log(`   Email: ${ADMIN_EMAIL}`);
+  console.log(`   Password: [as configured]`);
 }
 
 main()

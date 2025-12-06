@@ -50,6 +50,7 @@ model Merchant {
   affiliateLinks  AffiliateLink[]
   analytics       MerchantAnalytics[]
   scrapingConfigs ScrapingConfig[]
+  merchantNetworks MerchantNetwork[]  // All networks this merchant is on
   
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
@@ -532,9 +533,51 @@ model AffiliateNetwork {
   merchants       Merchant[]
   affiliateLinks  AffiliateLink[]
   commissions     Commission[]
+  merchantNetworks MerchantNetwork[]  // All merchants on this network
   
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
+}
+
+// ============================================
+// MERCHANT-NETWORK RELATIONSHIP (Many-to-Many)
+// A merchant can be on multiple affiliate networks
+// ============================================
+
+model MerchantNetwork {
+  id              String           @id @default(cuid())
+  merchant        Merchant         @relation(fields: [merchantId], references: [id])
+  merchantId      String
+  network         AffiliateNetwork @relation(fields: [networkId], references: [id])
+  networkId       String
+  
+  // Program details for this merchant on this network
+  programId       String           // Merchant's program ID on this network
+  programName     String?
+  
+  // Commission info
+  commissionRate  Float?           // Gross commission % (before network fees)
+  commissionType  String?          // "percentage", "fixed", "hybrid"
+  cookieDuration  Int?             // Days
+  
+  // Status
+  isActive        Boolean  @default(true)
+  isPrimary       Boolean  @default(false) // Preferred network for this merchant
+  
+  // Performance tracking
+  clicks          Int      @default(0)
+  conversions     Int      @default(0)
+  revenue         Float    @default(0)
+  
+  // Notes
+  notes           String?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([merchantId, networkId])
+  @@index([merchantId])
+  @@index([networkId])
 }
 
 model AffiliateLink {
@@ -824,4 +867,224 @@ model AuditLog {
 
   @@index([entityType, entityId])
   @@index([createdAt])
+}
+
+// ============================================
+// MERCHANT VISIT TRACKING (for scraping priority & affiliate decisions)
+// ============================================
+
+model MerchantVisit {
+  id              String   @id @default(cuid())
+  
+  // Merchant identification
+  domain          String           // e.g., "amazon.fr", "zalando.com"
+  merchantId      String?          // If we have this merchant in DB
+  
+  // Visit context
+  platform        VisitPlatform
+  country         String?          // User's country
+  locale          String?          // User's language
+  
+  // Page context
+  pageType        PageType?        // checkout, product, cart, etc.
+  pageUrl         String?          // Full URL (anonymized)
+  
+  // Code interaction
+  promoFieldDetected Boolean @default(false)
+  codeApplied        Boolean @default(false)
+  codeUsed           String?
+  codeWorked         Boolean?
+  
+  // Session info
+  sessionId       String?
+  userId          String?          // If logged in
+  
+  // Device info
+  deviceType      String?          // desktop, mobile, tablet
+  browser         String?
+  os              String?
+  
+  createdAt       DateTime @default(now())
+
+  @@index([domain])
+  @@index([platform])
+  @@index([createdAt])
+  @@index([merchantId])
+}
+
+enum VisitPlatform {
+  CHROME_EXTENSION
+  FIREFOX_EXTENSION
+  SAFARI_EXTENSION
+  EDGE_EXTENSION
+  IOS_APP
+  IOS_KEYBOARD
+  IOS_SAFARI_EXT
+  ANDROID_APP
+  ANDROID_ACCESSIBILITY
+  WEBSITE
+}
+
+enum PageType {
+  HOME
+  PRODUCT
+  CATEGORY
+  CART
+  CHECKOUT
+  CONFIRMATION
+  ACCOUNT
+  OTHER
+}
+
+// ============================================
+// ERROR LOGS (for debugging user issues)
+// ============================================
+
+model ErrorLog {
+  id              String   @id @default(cuid())
+  
+  // Error info
+  type            ErrorType
+  message         String
+  stack           String?
+  
+  // Context
+  platform        VisitPlatform
+  version         String?          // App/extension version
+  
+  // User context (anonymized)
+  sessionId       String?
+  userId          String?
+  
+  // Device info
+  deviceType      String?
+  browser         String?
+  browserVersion  String?
+  os              String?
+  osVersion       String?
+  
+  // Page context
+  url             String?          // Anonymized URL
+  domain          String?
+  
+  // Additional data
+  metadata        Json?            // Any extra debug info
+  
+  // Status
+  status          ErrorStatus @default(NEW)
+  resolvedAt      DateTime?
+  resolvedBy      String?
+  resolution      String?
+  
+  createdAt       DateTime @default(now())
+
+  @@index([type])
+  @@index([platform])
+  @@index([status])
+  @@index([createdAt])
+  @@index([domain])
+}
+
+enum ErrorType {
+  CODE_INJECTION_FAILED
+  CODE_DETECTION_FAILED
+  FIELD_NOT_FOUND
+  APPLY_BUTTON_NOT_FOUND
+  NETWORK_ERROR
+  API_ERROR
+  PERMISSION_DENIED
+  TIMEOUT
+  UNKNOWN
+  JS_ERROR
+  NATIVE_CRASH
+}
+
+enum ErrorStatus {
+  NEW
+  INVESTIGATING
+  FIXED
+  WONT_FIX
+  DUPLICATE
+}
+
+// ============================================
+// AFFILIATE OPPORTUNITY TRACKING
+// ============================================
+
+model AffiliateOpportunity {
+  id              String   @id @default(cuid())
+  
+  // Merchant info
+  domain          String   @unique
+  merchantName    String?
+  
+  // Visit stats
+  totalVisits     Int      @default(0)
+  uniqueUsers     Int      @default(0)
+  checkoutVisits  Int      @default(0)        // Users who reached checkout
+  codeAttempts    Int      @default(0)        // Users who tried to use a code
+  
+  // Revenue potential
+  estimatedMonthlyVisits  Int @default(0)
+  estimatedConversionRate Float @default(0.02)  // 2% default
+  estimatedAvgOrderValue  Float @default(50)    // €50 default
+  potentialMonthlyRevenue Float @default(0)     // Calculated
+  
+  // Affiliate status
+  hasKnownProgram Boolean  @default(false)
+  affiliateNetwork String?          // AWIN, CJ, etc.
+  estimatedCommission Float?        // %
+  
+  // Priority scoring (0-100)
+  priorityScore   Int      @default(0)
+  
+  // Action status
+  status          OpportunityStatus @default(NOT_REVIEWED)
+  notes           String?
+  actionTakenAt   DateTime?
+  
+  // Dates
+  firstSeen       DateTime @default(now())
+  lastSeen        DateTime @default(now())
+  
+  updatedAt       DateTime @updatedAt
+
+  @@index([status])
+  @@index([priorityScore])
+  @@index([totalVisits])
+}
+
+enum OpportunityStatus {
+  NOT_REVIEWED
+  REVIEWING
+  APPLIED           // Applied for affiliate program
+  APPROVED          // Got approved
+  REJECTED          // Application rejected
+  NOT_AVAILABLE     // No affiliate program exists
+  LOW_PRIORITY      // Not worth pursuing now
+}
+
+// ============================================
+// ADMIN USERS
+// ============================================
+
+model AdminUser {
+  id              String   @id @default(cuid())
+  email           String   @unique
+  passwordHash    String
+  name            String?
+  role            AdminRole @default(VIEWER)
+  
+  isActive        Boolean  @default(true)
+  lastLogin       DateTime?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+  VIEWER
 }

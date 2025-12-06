@@ -1,69 +1,51 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Copy, Check, Clock, TrendingUp, Youtube, Music2 } from 'lucide-react';
+import Link from 'next/link';
+import { Copy, Check, Clock, TrendingUp, Youtube, Music2, AlertCircle } from 'lucide-react';
 
-// Mock data - will be replaced with API call
-const FEATURED_CODES = [
-  {
-    id: '1',
-    code: 'SAVE20',
-    merchant: { name: 'Zalando', domain: 'zalando.com', logo: 'https://logo.clearbit.com/zalando.com' },
-    discountType: 'PERCENTAGE',
-    discountValue: 20,
-    description: '20% off your first order',
-    source: 'YOUTUBE',
-    sourceInfluencer: '@fashionista',
-    successRate: 0.96,
-    usageCount: 1250,
-    isExclusive: true,
-    expiresIn: '2 days',
-  },
-  {
-    id: '2',
-    code: 'FREESHIP',
-    merchant: { name: 'ASOS', domain: 'asos.com', logo: 'https://logo.clearbit.com/asos.com' },
-    discountType: 'FREE_SHIPPING',
-    discountValue: 0,
-    description: 'Free shipping on all orders',
-    source: 'PARTNERSHIP',
-    successRate: 0.99,
-    usageCount: 890,
-    isExclusive: false,
-    expiresIn: '5 days',
-  },
-  {
-    id: '3',
-    code: 'WINTER25',
-    merchant: { name: 'Nike', domain: 'nike.com', logo: 'https://logo.clearbit.com/nike.com' },
-    discountType: 'PERCENTAGE',
-    discountValue: 25,
-    description: 'Winter sale extra 25% off',
-    source: 'TIKTOK',
-    sourceInfluencer: '@sneakerhead',
-    successRate: 0.93,
-    usageCount: 2100,
-    isExclusive: true,
-    expiresIn: '12 hours',
-  },
-  {
-    id: '4',
-    code: 'DEAL15',
-    merchant: { name: 'H&M', domain: 'hm.com', logo: 'https://logo.clearbit.com/hm.com' },
-    discountType: 'PERCENTAGE',
-    discountValue: 15,
-    description: '15% off everything',
-    source: 'WEBSITE_SCRAPE',
-    successRate: 0.88,
-    usageCount: 650,
-    isExclusive: false,
-    expiresIn: '3 days',
-  },
-];
+interface FeaturedCode {
+  id: string;
+  code: string;
+  merchant: { name: string; domain: string; logo: string };
+  discountType: string;
+  discountValue: number;
+  description: string;
+  source: string;
+  sourceInfluencer?: string;
+  successRate: number;
+  usageCount: number;
+  isExclusive: boolean;
+  expiresIn: string;
+}
 
 export function FeaturedCodes() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [codes, setCodes] = useState<FeaturedCode[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    async function fetchCodes() {
+      try {
+        const res = await fetch('/api/codes/featured');
+        if (res.ok) {
+          const data = await res.json();
+          setCodes(data.codes || []);
+        } else {
+          // API not ready yet, show empty state
+          setCodes([]);
+        }
+      } catch (e) {
+        // API not available
+        setCodes([]);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchCodes();
+  }, []);
 
   const copyCode = async (id: string, code: string) => {
     await navigator.clipboard.writeText(code);
@@ -92,18 +74,53 @@ export function FeaturedCodes() {
         <div className="flex items-center justify-between mb-12">
           <div>
             <h2 className="text-3xl md:text-4xl font-bold mb-2">
-              🔥 Hot Codes Right Now
+              🔥 Codes Promo du Moment
             </h2>
-            <p className="text-gray-400">Fresh codes verified in the last hour</p>
+            <p className="text-gray-400">Codes vérifiés et mis à jour en temps réel</p>
           </div>
-          <a href="/codes" className="hidden md:block text-brand-purple hover:text-brand-purple-light transition">
-            View all codes →
-          </a>
+          <Link href="/codes" className="hidden md:block text-brand-purple hover:text-brand-purple-light transition">
+            Voir tous les codes →
+          </Link>
         </div>
 
+        {/* Loading state */}
+        {loading && (
+          <div className="text-center py-12">
+            <div className="animate-spin text-4xl mb-4">⏳</div>
+            <p className="text-gray-400">Chargement des codes...</p>
+          </div>
+        )}
+
+        {/* Empty state - No codes yet */}
+        {!loading && codes.length === 0 && (
+          <div className="bg-dark-bg/50 border border-dark-border rounded-2xl p-8 text-center">
+            <div className="text-5xl mb-4">🚀</div>
+            <h3 className="text-xl font-bold text-white mb-2">Bientôt disponible!</h3>
+            <p className="text-gray-400 mb-6 max-w-md mx-auto">
+              Notre scraper collecte actuellement les meilleurs codes promo. 
+              Revenez bientôt ou installez l'extension pour être notifié!
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link 
+                href="#extension" 
+                className="bg-brand-purple text-white px-6 py-3 rounded-xl font-semibold hover:bg-brand-purple-dark transition"
+              >
+                🧩 Installer l'Extension
+              </Link>
+              <a 
+                href="mailto:contact@qalamsoftware.fr?subject=Notification codes ThriftShop" 
+                className="bg-dark-surface text-white px-6 py-3 rounded-xl font-semibold border border-dark-border hover:border-brand-purple transition"
+              >
+                📧 Me notifier
+              </a>
+            </div>
+          </div>
+        )}
+
         {/* Codes grid */}
+        {!loading && codes.length > 0 && (
         <div className="grid md:grid-cols-2 gap-6">
-          {FEATURED_CODES.map((item, index) => (
+          {codes.map((item, index) => (
             <div
               key={item.id}
               className="coupon-ticket p-6 stagger-item"
@@ -148,26 +165,32 @@ export function FeaturedCodes() {
                   </div>
                 </div>
                 
-                <button
-                  onClick={() => copyCode(item.id, item.code)}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all ${
-                    copiedId === item.id
-                      ? 'bg-emerald-500 text-white'
-                      : 'bg-brand-purple text-white hover:bg-brand-purple-dark'
-                  }`}
-                >
-                  {copiedId === item.id ? (
-                    <>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => copyCode(item.id, item.code)}
+                    className={`flex items-center gap-2 px-3 py-2 rounded-lg font-semibold transition-all ${
+                      copiedId === item.id
+                        ? 'bg-emerald-500 text-white'
+                        : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                    }`}
+                  >
+                    {copiedId === item.id ? (
                       <Check size={18} />
-                      Copied!
-                    </>
-                  ) : (
-                    <>
+                    ) : (
                       <Copy size={18} />
-                      Copy
-                    </>
-                  )}
-                </button>
+                    )}
+                  </button>
+                  
+                  {/* Shop Now - Affiliate Link */}
+                  <a
+                    href={`/go/${item.merchant.domain}?code=${item.code}`}
+                    target="_blank"
+                    rel="noopener"
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold bg-brand-purple text-white hover:bg-brand-purple-dark transition-all"
+                  >
+                    🛒 Shop Now
+                  </a>
+                </div>
               </div>
 
               {/* Description */}
@@ -204,12 +227,13 @@ export function FeaturedCodes() {
             </div>
           ))}
         </div>
+        )}
 
         {/* Mobile view all link */}
         <div className="text-center mt-8 md:hidden">
-          <a href="/codes" className="text-brand-purple hover:text-brand-purple-light transition">
-            View all codes →
-          </a>
+          <Link href="/codes" className="text-brand-purple hover:text-brand-purple-light transition">
+            Voir tous les codes →
+          </Link>
         </div>
       </div>
     </section>

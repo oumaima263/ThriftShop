@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Menu, X, Search, Ticket } from 'lucide-react';
 
 export function Header() {
@@ -13,8 +14,14 @@ export function Header() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <span className="text-3xl wave-hand">🎫</span>
-            <div>
+            <Image
+              src="/logo.png"
+              alt="ThriftShop"
+              width={40}
+              height={40}
+              className="rounded-lg"
+            />
+            <div className="hidden sm:block">
               <span className="font-display text-2xl text-brand-purple">THRIFT</span>
               <span className="font-display text-2xl text-brand-teal">SHOP</span>
             </div>
@@ -22,16 +29,16 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
-            <Link href="/stores" className="text-gray-300 hover:text-white transition">
-              Stores
+            <Link href="/codes" className="text-gray-300 hover:text-white transition">
+              Codes
             </Link>
-            <Link href="/categories" className="text-gray-300 hover:text-white transition">
-              Categories
+            <Link href="/codes?category=Fashion" className="text-gray-300 hover:text-white transition">
+              Fashion
             </Link>
-            <Link href="/submit" className="text-gray-300 hover:text-white transition">
-              Submit Code
+            <Link href="/codes?category=Electronics" className="text-gray-300 hover:text-white transition">
+              Tech
             </Link>
-            <Link href="/extension" className="text-gray-300 hover:text-white transition">
+            <Link href="#extension" className="text-gray-300 hover:text-white transition">
               Extension
             </Link>
           </nav>
@@ -63,16 +70,16 @@ export function Header() {
         {isMenuOpen && (
           <nav className="md:hidden py-4 border-t border-dark-border">
             <div className="flex flex-col gap-4">
-              <Link href="/stores" className="text-gray-300 hover:text-white transition py-2">
-                Stores
+              <Link href="/codes" className="text-gray-300 hover:text-white transition py-2">
+                All Codes
               </Link>
-              <Link href="/categories" className="text-gray-300 hover:text-white transition py-2">
-                Categories
+              <Link href="/codes?category=Fashion" className="text-gray-300 hover:text-white transition py-2">
+                Fashion
               </Link>
-              <Link href="/submit" className="text-gray-300 hover:text-white transition py-2">
-                Submit Code
+              <Link href="/codes?category=Electronics" className="text-gray-300 hover:text-white transition py-2">
+                Tech
               </Link>
-              <Link href="/extension" className="btn-primary text-center mt-2">
+              <Link href="#extension" className="btn-primary text-center mt-2">
                 Get Extension
               </Link>
             </div>

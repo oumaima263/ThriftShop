@@ -130,13 +130,48 @@ export function Extension() {
                 '🎯 Application en un clic',
                 '📊 Taux de succès affichés',
                 '🔒 Aucune donnée personnelle collectée',
-                '🌍 Fonctionne sur 50,000+ sites',
+                '🌍 Fonctionne sur tous les sites e-commerce',
               ].map((feature, i) => (
                 <div key={i} className="flex items-center gap-3 text-gray-300">
                   <span className="text-brand-purple">✓</span>
                   {feature}
                 </div>
               ))}
+            </div>
+
+            {/* Mobile apps */}
+            <div className="mt-8 pt-8 border-t border-dark-border">
+              <h4 className="text-sm font-semibold text-gray-400 mb-4">
+                📱 Également disponible sur mobile
+              </h4>
+              <div className="flex gap-3">
+                <Link
+                  href={storeLinks.ios}
+                  target="_blank"
+                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-dark-bg border border-dark-border hover:border-gray-600 transition"
+                >
+                  <span className="text-2xl">🍎</span>
+                  <div className="text-left">
+                    <div className="text-xs text-gray-500">App Store</div>
+                    <div className="text-sm font-semibold">iOS</div>
+                  </div>
+                </Link>
+                <Link
+                  href={storeLinks.android}
+                  target="_blank"
+                  className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-dark-bg border border-dark-border hover:border-gray-600 transition"
+                >
+                  <span className="text-2xl">🤖</span>
+                  <div className="text-left">
+                    <div className="text-xs text-gray-500">Google Play</div>
+                    <div className="text-sm font-semibold">Android</div>
+                  </div>
+                </Link>
+              </div>
+              <p className="text-xs text-gray-500 mt-3 text-center">
+                L'app mobile utilise l'accessibilité Android / Safari Extension iOS 
+                pour appliquer automatiquement les codes promo dans TOUTES vos apps shopping!
+              </p>
             </div>
           </div>
 

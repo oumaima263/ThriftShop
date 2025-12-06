@@ -21,37 +21,37 @@ export function Testimonials() {
           </p>
         </div>
 
-        {/* Early adopter benefits */}
+        {/* Why use ThriftShop */}
         <div className="bg-dark-surface border border-dark-border rounded-2xl p-8 mb-12">
           <h3 className="text-2xl font-bold mb-6 text-center">
-            🚀 Avantages des Early Adopters
+            🎯 Pourquoi ThriftShop ?
           </h3>
           <div className="grid md:grid-cols-3 gap-6">
             <div className="text-center">
               <div className="w-16 h-16 bg-brand-purple/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-3xl">⭐</span>
+                <span className="text-3xl">🆓</span>
               </div>
-              <h4 className="font-semibold mb-2">Badge Fondateur</h4>
+              <h4 className="font-semibold mb-2">100% Gratuit</h4>
               <p className="text-sm text-gray-400">
-                Un badge exclusif sur votre profil pour toujours
+                Pas de publicités, pas d'abonnement, pas de frais cachés
               </p>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-brand-purple/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-3xl">🎁</span>
+                <span className="text-3xl">🔒</span>
               </div>
-              <h4 className="font-semibold mb-2">Accès Premium Gratuit</h4>
+              <h4 className="font-semibold mb-2">Respect de la Vie Privée</h4>
               <p className="text-sm text-gray-400">
-                6 mois de Premium offerts quand il sortira
+                Aucune donnée personnelle collectée ni vendue
               </p>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-brand-purple/20 rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-3xl">💡</span>
               </div>
-              <h4 className="font-semibold mb-2">Influence le Produit</h4>
+              <h4 className="font-semibold mb-2">Aidez-nous à grandir</h4>
               <p className="text-sm text-gray-400">
-                Vos retours façonnent directement les nouvelles fonctionnalités
+                Vos retours améliorent l'app pour tout le monde
               </p>
             </div>
           </div>
@@ -74,13 +74,13 @@ export function Testimonials() {
               <span>🧩</span>
               <span>Installer l'Extension</span>
             </Link>
-            <Link
-              href="mailto:feedback@thriftshop.me"
+            <a
+              href="mailto:contact@qalamsoftware.fr?subject=Feedback ThriftShop"
               className="inline-flex items-center justify-center gap-2 bg-dark-surface hover:bg-dark-bg border border-dark-border text-white font-semibold px-8 py-4 rounded-xl transition-all"
             >
               <span>✉️</span>
               <span>Envoyer un Feedback</span>
-            </Link>
+            </a>
           </div>
         </div>
 

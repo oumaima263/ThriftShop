@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keyboard Service -->
+    <string name="keyboard_service_name">ThriftShop Codes</string>
+    <string name="keyboard_service_description">Clavier qui suggère des codes promo automatiquement</string>
+    <string name="keyboard_subtype_label">Codes Promo</string>
+    
+    <!-- Keyboard UI -->
+    <string name="keyboard_no_codes">Pas de codes disponibles</string>
+    <string name="keyboard_visit_website">Visitez thriftshop.me pour plus de codes!</string>
+    <string name="keyboard_code_applied">Code appliqué!</string>
+    <string name="keyboard_tap_to_insert">Appuyez pour insérer</string>
+    <string name="keyboard_show_all">Voir tous les codes</string>
+    <string name="keyboard_switch">Changer de clavier</string>
+    
+    <!-- Settings -->
+    <string name="keyboard_settings_title">Paramètres du clavier ThriftShop</string>
+    <string name="keyboard_settings_auto_suggest">Suggestions automatiques</string>
+    <string name="keyboard_settings_auto_suggest_desc">Afficher les codes quand un champ promo est détecté</string>
+    <string name="keyboard_settings_vibration">Vibration</string>
+    <string name="keyboard_settings_vibration_desc">Vibrer lors de l\'insertion d\'un code</string>
+</resources>
+

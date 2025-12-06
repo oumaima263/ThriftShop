@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<input-method xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="me.thriftshop.app.keyboard.KeyboardSettingsActivity"
+    android:icon="@mipmap/ic_launcher">
+    
+    <subtype
+        android:label="@string/keyboard_subtype_label"
+        android:imeSubtypeLocale="fr"
+        android:imeSubtypeMode="keyboard" />
+    
+    <subtype
+        android:label="@string/keyboard_subtype_label"
+        android:imeSubtypeLocale="en"
+        android:imeSubtypeMode="keyboard" />
+    
+    <subtype
+        android:label="@string/keyboard_subtype_label"
+        android:imeSubtypeLocale="de"
+        android:imeSubtypeMode="keyboard" />
+    
+    <subtype
+        android:label="@string/keyboard_subtype_label"
+        android:imeSubtypeLocale="es"
+        android:imeSubtypeMode="keyboard" />
+    
+    <subtype
+        android:label="@string/keyboard_subtype_label"
+        android:imeSubtypeLocale="it"
+        android:imeSubtypeMode="keyboard" />
+    
+    <subtype
+        android:label="@string/keyboard_subtype_label"
+        android:imeSubtypeLocale="pt"
+        android:imeSubtypeMode="keyboard" />
+    
+    <subtype
+        android:label="@string/keyboard_subtype_label"
+        android:imeSubtypeLocale="nl"
+        android:imeSubtypeMode="keyboard" />
+    
+    <subtype
+        android:label="@string/keyboard_subtype_label"
+        android:imeSubtypeLocale="pl"
+        android:imeSubtypeMode="keyboard" />
+
+</input-method>
+
