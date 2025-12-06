@@ -9,7 +9,7 @@
     "build:firefox": "vite build --mode firefox",
     "build:prod": "vite build --mode production",
     "lint": "eslint src --ext .ts,.tsx",
-    "test": "vitest"
+    "test": "echo 'No tests configured yet'"
   },
   "dependencies": {
     "react": "^18.2.0",

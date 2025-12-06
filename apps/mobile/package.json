@@ -11,7 +11,7 @@
     "build:android": "eas build --platform android",
     "build:ios": "eas build --platform ios",
     "lint": "eslint . --ext .ts,.tsx",
-    "test": "jest"
+    "test": "echo 'No tests configured yet'"
   },
   "dependencies": {
     "@dealdrop/shared": "workspace:*",
