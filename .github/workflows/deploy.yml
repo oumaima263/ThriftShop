@@ -46,7 +46,7 @@ jobs:
         run: pnpm check:mobile-assets
 
       - name: Sync files to Hostinger (rsync)
-        uses: burnett01/rsync-deployments@v6.0
+        uses: burnett01/rsync-deployments@v6.
         with:
           switches: -avzr --delete --exclude=".git" --exclude="node_modules"
           path: ./
