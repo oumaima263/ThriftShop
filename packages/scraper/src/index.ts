@@ -209,7 +209,7 @@ cron.schedule('*/15 * * * *', async () => {
   console.log('📺 Running YouTube scraper...');
   const configs = await prisma.scrapingConfig.findMany({
     where: { 
-      type: { startsWith: 'YOUTUBE' },
+      type: { in: ['YOUTUBE_CHANNEL', 'YOUTUBE_VIDEO', 'YOUTUBE_SEARCH'] },
       isActive: true,
     },
   });
@@ -223,7 +223,7 @@ cron.schedule('*/30 * * * *', async () => {
   console.log('🎵 Running TikTok scraper...');
   const configs = await prisma.scrapingConfig.findMany({
     where: { 
-      type: { startsWith: 'TIKTOK' },
+      type: { in: ['TIKTOK_PROFILE', 'TIKTOK_HASHTAG'] },
       isActive: true,
     },
   });
