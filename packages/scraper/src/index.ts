@@ -22,7 +22,8 @@
 
 import 'dotenv/config';
 import cron from 'node-cron';
-import { prisma, ScrapingConfig } from '@dealdrop/database';
+import { prisma } from '@dealdrop/database';
+import type { ScrapingConfig } from '@prisma/client';
 import { YouTubeScraper } from './scrapers/youtube';
 import { TikTokScraper } from './scrapers/tiktok';
 import { WebsiteScraper } from './scrapers/websites';
@@ -67,7 +68,7 @@ async function runScrapingCycle() {
     console.log(`📋 Found ${configs.length} active scraping configs`);
 
     // Run scrapers in parallel with rate limiting
-    const promises = configs.map(async (config) => {
+    const promises = configs.map(async (config: ScrapingConfig) => {
       try {
         const codes = await runScraper(config);
         stats.discovered += codes.length;

@@ -1,9 +1,61 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
+import { copyFileSync, mkdirSync, existsSync, readdirSync } from 'fs';
+
+// Plugin to copy static files (manifest.json, icons, _locales)
+const copyStaticFiles = () => ({
+  name: 'copy-static-files',
+  closeBundle() {
+    const distDir = resolve(__dirname, 'dist');
+    
+    // Copy manifest.json
+    copyFileSync(
+      resolve(__dirname, 'manifest.json'),
+      resolve(distDir, 'manifest.json')
+    );
+    
+    // Copy icons from public folder
+    const publicDir = resolve(__dirname, 'public');
+    if (existsSync(publicDir)) {
+      readdirSync(publicDir).forEach(file => {
+        if (file.endsWith('.png')) {
+          copyFileSync(
+            resolve(publicDir, file),
+            resolve(distDir, file)
+          );
+        }
+      });
+    }
+    
+    // Copy _locales folder
+    const localesDir = resolve(__dirname, 'src/_locales');
+    if (existsSync(localesDir)) {
+      const destLocalesDir = resolve(distDir, '_locales');
+      if (!existsSync(destLocalesDir)) {
+        mkdirSync(destLocalesDir, { recursive: true });
+      }
+      readdirSync(localesDir).forEach(locale => {
+        const localePath = resolve(localesDir, locale);
+        const destLocalePath = resolve(destLocalesDir, locale);
+        if (!existsSync(destLocalePath)) {
+          mkdirSync(destLocalePath, { recursive: true });
+        }
+        readdirSync(localePath).forEach(file => {
+          copyFileSync(
+            resolve(localePath, file),
+            resolve(destLocalePath, file)
+          );
+        });
+      });
+    }
+    
+    console.log('✅ Copied manifest.json, icons, and _locales to dist/');
+  }
+});
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), copyStaticFiles()],
   build: {
     outDir: 'dist',
     emptyOutDir: true,
