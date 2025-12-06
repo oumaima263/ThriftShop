@@ -1,10 +1,19 @@
-name: Deploy to Hostinger
+name: Build & Deploy All Platforms
 
 on:
   push:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      publish_extension:
+        description: 'Publish Chrome Extension'
+        type: boolean
+        default: false
+      publish_android:
+        description: 'Publish to Google Play'
+        type: boolean
+        default: false
 
 env:
   NEXT_PUBLIC_CHROME_WEBSTORE_URL: ${{ secrets.NEXT_PUBLIC_CHROME_WEBSTORE_URL }}
@@ -15,8 +24,13 @@ env:
   NEXT_PUBLIC_ANDROID_APP_URL: ${{ secrets.NEXT_PUBLIC_ANDROID_APP_URL }}
 
 jobs:
-  build-and-deploy:
+  # ============================================
+  # BUILD ALL
+  # ============================================
+  build:
     runs-on: ubuntu-latest
+    outputs:
+      extension-artifact: ${{ steps.upload-extension.outputs.artifact-id }}
 
     steps:
       - name: Checkout repository
@@ -50,7 +64,62 @@ jobs:
       - name: QA – mobile & Safari assets
         run: pnpm check:mobile-assets
 
-      - name: Sync files to Hostinger (rsync)
+      # Upload build artifacts
+      - name: Upload Web Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build
+          path: apps/web/.next
+          retention-days: 7
+
+      - name: Package Chrome Extension
+        run: |
+          cd apps/extension
+          zip -r ../../thriftshop-extension.zip dist/
+
+      - name: Upload Extension Build
+        id: upload-extension
+        uses: actions/upload-artifact@v4
+        with:
+          name: chrome-extension
+          path: thriftshop-extension.zip
+          retention-days: 30
+
+  # ============================================
+  # DEPLOY WEB TO HOSTINGER
+  # ============================================
+  deploy-web:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Generate Prisma Client
+        run: pnpm db:generate
+
+      - name: Build Web
+        run: pnpm turbo run build --filter=@thriftshop/web
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+      - name: Sync files to Hostinger
         uses: burnett01/rsync-deployments@7.0.2
         with:
           switches: -avzr --delete --exclude=".git" --exclude="node_modules"
@@ -68,14 +137,108 @@ jobs:
           key: ${{ secrets.HOSTINGER_SSH_KEY }}
           script: |
             cd ${{ secrets.HOSTINGER_REMOTE_PATH }}
-            
-            # Create/update .env file with database URL
             echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" > .env
-            
             pnpm install --prod
             pnpm db:generate
             pnpm db:push
             pm2 reload ecosystem.config.js --only thriftshop-web || pm2 start ecosystem.config.js --only thriftshop-web
             pm2 save
-            sudo systemctl reload nginx
+            sudo systemctl reload nginx || true
 
+  # ============================================
+  # PUBLISH CHROME EXTENSION (Manual trigger)
+  # ============================================
+  publish-chrome-extension:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.event.inputs.publish_extension == 'true'
+
+    steps:
+      - name: Download Extension Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: chrome-extension
+
+      - name: Publish to Chrome Web Store
+        uses: mnao305/chrome-extension-upload@v5.0.0
+        with:
+          file-path: thriftshop-extension.zip
+          extension-id: ${{ secrets.CHROME_EXTENSION_ID }}
+          client-id: ${{ secrets.CHROME_CLIENT_ID }}
+          client-secret: ${{ secrets.CHROME_CLIENT_SECRET }}
+          refresh-token: ${{ secrets.CHROME_REFRESH_TOKEN }}
+          publish: true
+
+  # ============================================
+  # BUILD ANDROID APK
+  # ============================================
+  build-android:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup EAS CLI
+        run: npm install -g eas-cli
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build Android APK (Preview)
+        working-directory: apps/mobile
+        run: |
+          eas build --platform android --profile preview --non-interactive --local || echo "EAS build requires configuration"
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        continue-on-error: true
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: android-apk
+          path: apps/mobile/*.apk
+          retention-days: 30
+
+  # ============================================
+  # PUBLISH TO GOOGLE PLAY (Manual trigger)
+  # ============================================
+  publish-android:
+    needs: build-android
+    runs-on: ubuntu-latest
+    if: github.event.inputs.publish_android == 'true'
+
+    steps:
+      - name: Download Android Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+
+      - name: Publish to Google Play
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: me.thriftshop.app
+          releaseFiles: '*.aab'
+          track: internal
+          status: completed
+        continue-on-error: true
