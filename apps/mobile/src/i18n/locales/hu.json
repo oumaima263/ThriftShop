@@ -1,0 +1,54 @@
+{
+  "common": {
+    "appName": "ThriftShop",
+    "tagline": "Spórolj okosan, mindig!",
+    "taglineShort": "Automatikus kedvezmények a pénztárnál",
+    "loading": "Betöltés...",
+    "error": "Hiba",
+    "success": "Siker",
+    "cancel": "Mégse",
+    "save": "Mentés",
+    "search": "Keresés",
+    "free": "Ingyenes"
+  },
+  "tabs": {
+    "home": "Főoldal",
+    "stores": "Üzletek",
+    "search": "Keresés",
+    "favorites": "Kedvencek",
+    "profile": "Profil"
+  },
+  "home": {
+    "greeting": "Szia!",
+    "subtitle": "Találd meg a legjobb kuponkódokat",
+    "featured": "Kiemelt kódok",
+    "trending": "Népszerű",
+    "recent": "Nemrég használt"
+  },
+  "coupons": {
+    "code": "Kód",
+    "discount": "Kedvezmény",
+    "success_rate": "Sikerességi arány",
+    "expires": "Lejár",
+    "copy": "Másolás",
+    "copied": "Másolva!",
+    "apply": "Alkalmaz",
+    "percentage_off": "{{value}}% kedvezmény",
+    "amount_off": "{{value}}€ kedvezmény",
+    "free_shipping": "Ingyenes szállítás"
+  },
+  "autofill": {
+    "title": "Automatikus kitöltés",
+    "enable": "Automatikus kitöltés bekapcsolása",
+    "enabled": "Automatikus kitöltés aktív",
+    "disabled": "Automatikus kitöltés kikapcsolva",
+    "privacy": "A ThriftShop csak a kuponkód mezőket éri el. Soha nem a jelszavaidat vagy banki adataidat."
+  },
+  "settings": {
+    "language": "Nyelv",
+    "notifications": "Értesítések",
+    "privacy": "Adatvédelem",
+    "about": "Névjegy"
+  }
+}
+

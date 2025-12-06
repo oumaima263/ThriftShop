@@ -1,0 +1,151 @@
+{
+  "common": {
+    "appName": "ThriftShop",
+    "tagline": "Pop some tags, never miss a discount!",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "success": "Succès",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "search": "Rechercher",
+    "filter": "Filtrer",
+    "sort": "Trier",
+    "all": "Tout",
+    "none": "Aucun",
+    "yes": "Oui",
+    "no": "Non",
+    "free": "Gratuit",
+    "premium": "Premium"
+  },
+  "nav": {
+    "home": "Accueil",
+    "stores": "Boutiques",
+    "categories": "Catégories",
+    "extension": "Extension",
+    "mobile": "Application",
+    "about": "À propos",
+    "contact": "Contact",
+    "login": "Connexion",
+    "signup": "Inscription",
+    "dashboard": "Tableau de bord"
+  },
+  "hero": {
+    "badge": "Nouveau! En version Beta",
+    "title1": "Pop Some Tags!",
+    "title2": "Never Miss a Discount",
+    "description": "ThriftShop trouve et applique automatiquement les meilleurs codes promo sur tous vos sites marchands préférés.",
+    "cta_extension": "Extension Chrome",
+    "cta_ios": "iOS",
+    "cta_android": "Android",
+    "trust_free": "100% Gratuit",
+    "trust_no_ads": "Pas de pub",
+    "trust_privacy": "Vie privée respectée",
+    "trust_opensource": "Open Source"
+  },
+  "stats": {
+    "codes": "Codes actifs",
+    "merchants": "Marchands",
+    "countries": "Pays EU",
+    "beta": "Lancement Beta",
+    "disclaimer": "Nous venons de lancer! Ces chiffres grandiront avec votre aide."
+  },
+  "extension": {
+    "title": "Installez l'Extension",
+    "subtitle": "en 30 secondes",
+    "description": "L'extension détecte automatiquement les champs de code promo et applique les meilleurs codes.",
+    "choose_browser": "Choisissez votre navigateur",
+    "available": "Disponible",
+    "coming_soon": "Bientôt",
+    "install_for": "Installer pour",
+    "features": {
+      "detection": "Détection automatique des champs promo",
+      "one_click": "Application en un clic",
+      "success_rate": "Taux de succès affichés",
+      "privacy": "Aucune donnée personnelle collectée",
+      "sites": "Fonctionne sur 50,000+ sites"
+    }
+  },
+  "mobile": {
+    "title": "ThriftShop dans",
+    "subtitle": "votre poche",
+    "description": "Économisez même sur mobile! Notre app détecte automatiquement les champs de code promo.",
+    "download_ios": "Télécharger sur l'App Store",
+    "download_android": "Télécharger sur Google Play",
+    "features": {
+      "detection": "Auto-Détection",
+      "detection_desc": "Trouve les champs promo dans toutes les apps",
+      "instant": "Instantané",
+      "instant_desc": "Injection en moins d'une seconde",
+      "secure": "Sécurisé",
+      "secure_desc": "Ne lit que les champs de code promo",
+      "multilang": "Multi-Langue",
+      "multilang_desc": "Fonctionne dans toute l'Europe"
+    },
+    "privacy_note": "L'app n'accède qu'aux champs de code promo. Jamais à vos mots de passe ou infos bancaires."
+  },
+  "coupons": {
+    "code": "Code",
+    "discount": "Réduction",
+    "success_rate": "Taux de succès",
+    "expires": "Expire le",
+    "expired": "Expiré",
+    "verified": "Vérifié",
+    "exclusive": "Exclusif",
+    "apply": "Appliquer",
+    "copy": "Copier",
+    "copied": "Copié!",
+    "show_more": "Voir plus",
+    "no_codes": "Aucun code disponible",
+    "percentage_off": "{{value}}% de réduction",
+    "amount_off": "{{value}}€ de réduction",
+    "free_shipping": "Livraison gratuite"
+  },
+  "feedback": {
+    "did_it_work": "Ce code a-t-il fonctionné?",
+    "yes_worked": "Oui, ça marche!",
+    "no_failed": "Non, échec",
+    "thanks": "Merci pour votre retour!"
+  },
+  "trust": {
+    "title": "Votre vie privée,",
+    "subtitle": "notre priorité",
+    "we_do": "Ce que nous faisons",
+    "we_dont": "Ce que nous ne faisons JAMAIS",
+    "gdpr": "RGPD Compliant",
+    "ssl": "SSL Encryption",
+    "opensource": "Open Source",
+    "no_ads": "No Ads Ever"
+  },
+  "faq": {
+    "title": "Questions Fréquentes",
+    "q1": "ThriftShop est-il vraiment gratuit?",
+    "a1": "Oui, 100% gratuit! Nous gagnons de l'argent via des commissions d'affiliation.",
+    "q2": "Comment ThriftShop trouve-t-il les codes promo?",
+    "a2": "Partenariats, influenceurs, scraping de sites publics, et soumissions communautaires.",
+    "q3": "L'extension lit-elle mes données personnelles?",
+    "a3": "Non! Nous ne lisons QUE les champs de code promo.",
+    "more_questions": "Vous avez d'autres questions?",
+    "contact_us": "Contactez-nous"
+  },
+  "footer": {
+    "company": "Entreprise",
+    "legal": "Légal",
+    "support": "Support",
+    "follow": "Suivez-nous",
+    "terms": "CGU",
+    "privacy": "Confidentialité",
+    "cookies": "Cookies",
+    "transparency": "Transparence",
+    "copyright": "© {{year}} ThriftShop. Tous droits réservés."
+  },
+  "errors": {
+    "generic": "Une erreur est survenue",
+    "network": "Erreur de connexion",
+    "not_found": "Page non trouvée",
+    "unauthorized": "Non autorisé"
+  }
+}
+

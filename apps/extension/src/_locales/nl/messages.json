@@ -1,0 +1,95 @@
+{
+  "extension_name": {
+    "message": "ThriftShop - Auto Kortingscodes",
+    "description": "Naam van de extensie"
+  },
+  "extension_description": {
+    "message": "Vind en pas automatisch de beste kortingscodes toe. Slim besparen, elke keer!",
+    "description": "Beschrijving van de extensie"
+  },
+  "popup_title": {
+    "message": "ThriftShop",
+    "description": "Popup titel"
+  },
+  "popup_tagline": {
+    "message": "Slim besparen, elke keer!",
+    "description": "Popup slogan"
+  },
+  "codes_available": {
+    "message": "$COUNT$ code(s) beschikbaar",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "no_codes": {
+    "message": "Geen codes beschikbaar voor deze site",
+    "description": "Geen codes bericht"
+  },
+  "apply_best": {
+    "message": "Beste code toepassen",
+    "description": "Toepassen knop"
+  },
+  "success_rate": {
+    "message": "$RATE$% succes",
+    "placeholders": { "rate": { "content": "$1" } }
+  },
+  "code_applied": {
+    "message": "Code toegepast!",
+    "description": "Code toegepast melding"
+  },
+  "code_copied": {
+    "message": "Code gekopieerd!",
+    "description": "Code gekopieerd melding"
+  },
+  "searching": {
+    "message": "Codes zoeken...",
+    "description": "Zoekbericht"
+  },
+  "settings": {
+    "message": "Instellingen",
+    "description": "Instellingen"
+  },
+  "auto_apply": {
+    "message": "Automatisch toepassen",
+    "description": "Auto-apply instelling"
+  },
+  "notifications": {
+    "message": "Meldingen tonen",
+    "description": "Meldingen instelling"
+  },
+  "privacy_note": {
+    "message": "We hebben alleen toegang tot kortingscode velden. Nooit tot je wachtwoorden of bankgegevens.",
+    "description": "Privacy opmerking"
+  },
+  "feedback_question": {
+    "message": "Werkte deze code?",
+    "description": "Feedback vraag"
+  },
+  "feedback_yes": {
+    "message": "Ja!",
+    "description": "Feedback ja"
+  },
+  "feedback_no": {
+    "message": "Nee",
+    "description": "Feedback nee"
+  },
+  "total_saved": {
+    "message": "Totaal bespaard",
+    "description": "Totaal bespaard label"
+  },
+  "codes_used": {
+    "message": "Codes gebruikt",
+    "description": "Codes gebruikt label"
+  },
+  "discount_percent": {
+    "message": "$VALUE$% korting",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "discount_amount": {
+    "message": "€$VALUE$ korting",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "free_shipping": {
+    "message": "Gratis verzending",
+    "description": "Gratis verzending"
+  }
+}
+

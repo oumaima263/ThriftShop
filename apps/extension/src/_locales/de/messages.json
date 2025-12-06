@@ -1,0 +1,95 @@
+{
+  "extension_name": {
+    "message": "ThriftShop - Auto Rabattcodes",
+    "description": "Name der Erweiterung"
+  },
+  "extension_description": {
+    "message": "Finden und wenden Sie automatisch die besten Rabattcodes an. Clever sparen, bei jedem Einkauf!",
+    "description": "Beschreibung der Erweiterung"
+  },
+  "popup_title": {
+    "message": "ThriftShop",
+    "description": "Popup-Titel"
+  },
+  "popup_tagline": {
+    "message": "Clever sparen, bei jedem Einkauf!",
+    "description": "Popup-Slogan"
+  },
+  "codes_available": {
+    "message": "$COUNT$ Code(s) verfügbar",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "no_codes": {
+    "message": "Keine Codes für diese Seite verfügbar",
+    "description": "Keine Codes Nachricht"
+  },
+  "apply_best": {
+    "message": "Besten Code anwenden",
+    "description": "Anwenden-Button"
+  },
+  "success_rate": {
+    "message": "$RATE$% Erfolg",
+    "placeholders": { "rate": { "content": "$1" } }
+  },
+  "code_applied": {
+    "message": "Code angewendet!",
+    "description": "Code angewendet Benachrichtigung"
+  },
+  "code_copied": {
+    "message": "Code kopiert!",
+    "description": "Code kopiert Benachrichtigung"
+  },
+  "searching": {
+    "message": "Suche nach Codes...",
+    "description": "Suchnachricht"
+  },
+  "settings": {
+    "message": "Einstellungen",
+    "description": "Einstellungen"
+  },
+  "auto_apply": {
+    "message": "Automatisch anwenden",
+    "description": "Auto-Apply Einstellung"
+  },
+  "notifications": {
+    "message": "Benachrichtigungen anzeigen",
+    "description": "Benachrichtigungen Einstellung"
+  },
+  "privacy_note": {
+    "message": "Wir greifen nur auf Gutscheincode-Felder zu. Niemals auf Passwörter oder Bankdaten.",
+    "description": "Datenschutzhinweis"
+  },
+  "feedback_question": {
+    "message": "Hat dieser Code funktioniert?",
+    "description": "Feedback-Frage"
+  },
+  "feedback_yes": {
+    "message": "Ja!",
+    "description": "Feedback ja"
+  },
+  "feedback_no": {
+    "message": "Nein",
+    "description": "Feedback nein"
+  },
+  "total_saved": {
+    "message": "Gesamt gespart",
+    "description": "Gesamt gespart Label"
+  },
+  "codes_used": {
+    "message": "Codes genutzt",
+    "description": "Codes genutzt Label"
+  },
+  "discount_percent": {
+    "message": "$VALUE$% Rabatt",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "discount_amount": {
+    "message": "$VALUE$€ Rabatt",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "free_shipping": {
+    "message": "Kostenloser Versand",
+    "description": "Kostenloser Versand"
+  }
+}
+

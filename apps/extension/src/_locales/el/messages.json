@@ -1,0 +1,95 @@
+{
+  "extension_name": {
+    "message": "ThriftShop - Αυτόματοι Κωδικοί Έκπτωσης",
+    "description": "Όνομα επέκτασης"
+  },
+  "extension_description": {
+    "message": "Βρείτε και εφαρμόστε αυτόματα τους καλύτερους κωδικούς έκπτωσης. Εξοικονομήστε έξυπνα, κάθε φορά!",
+    "description": "Περιγραφή επέκτασης"
+  },
+  "popup_title": {
+    "message": "ThriftShop",
+    "description": "Τίτλος popup"
+  },
+  "popup_tagline": {
+    "message": "Εξοικονομήστε έξυπνα, κάθε φορά!",
+    "description": "Σλόγκαν popup"
+  },
+  "codes_available": {
+    "message": "$COUNT$ κωδικός(οί) διαθέσιμος(οι)",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "no_codes": {
+    "message": "Δεν υπάρχουν κωδικοί για αυτή τη σελίδα",
+    "description": "Μήνυμα χωρίς κωδικούς"
+  },
+  "apply_best": {
+    "message": "Εφαρμογή καλύτερου κωδικού",
+    "description": "Κουμπί εφαρμογής"
+  },
+  "success_rate": {
+    "message": "$RATE$% επιτυχία",
+    "placeholders": { "rate": { "content": "$1" } }
+  },
+  "code_applied": {
+    "message": "Κωδικός εφαρμόστηκε!",
+    "description": "Ειδοποίηση εφαρμογής κωδικού"
+  },
+  "code_copied": {
+    "message": "Κωδικός αντιγράφηκε!",
+    "description": "Ειδοποίηση αντιγραφής κωδικού"
+  },
+  "searching": {
+    "message": "Αναζήτηση κωδικών...",
+    "description": "Μήνυμα αναζήτησης"
+  },
+  "settings": {
+    "message": "Ρυθμίσεις",
+    "description": "Ρυθμίσεις"
+  },
+  "auto_apply": {
+    "message": "Αυτόματη εφαρμογή",
+    "description": "Ρύθμιση αυτόματης εφαρμογής"
+  },
+  "notifications": {
+    "message": "Εμφάνιση ειδοποιήσεων",
+    "description": "Ρύθμιση ειδοποιήσεων"
+  },
+  "privacy_note": {
+    "message": "Έχουμε πρόσβαση μόνο σε πεδία κωδικών έκπτωσης. Ποτέ στους κωδικούς σας ή τραπεζικές πληροφορίες.",
+    "description": "Σημείωση απορρήτου"
+  },
+  "feedback_question": {
+    "message": "Λειτούργησε αυτός ο κωδικός;",
+    "description": "Ερώτηση ανατροφοδότησης"
+  },
+  "feedback_yes": {
+    "message": "Ναι!",
+    "description": "Ανατροφοδότηση ναι"
+  },
+  "feedback_no": {
+    "message": "Όχι",
+    "description": "Ανατροφοδότηση όχι"
+  },
+  "total_saved": {
+    "message": "Συνολική εξοικονόμηση",
+    "description": "Ετικέτα συνολικής εξοικονόμησης"
+  },
+  "codes_used": {
+    "message": "Χρησιμοποιημένοι κωδικοί",
+    "description": "Ετικέτα χρησιμοποιημένων κωδικών"
+  },
+  "discount_percent": {
+    "message": "$VALUE$% έκπτωση",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "discount_amount": {
+    "message": "$VALUE$€ έκπτωση",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "free_shipping": {
+    "message": "Δωρεάν αποστολή",
+    "description": "Δωρεάν αποστολή"
+  }
+}
+

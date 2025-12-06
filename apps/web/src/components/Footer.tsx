@@ -52,12 +52,12 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Company</h4>
+            <h4 className="font-semibold mb-4">Legal</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/about" className="text-gray-500 hover:text-white transition">About Us</Link></li>
-              <li><Link href="/transparency" className="text-gray-500 hover:text-white transition">Transparency</Link></li>
-              <li><Link href="/privacy" className="text-gray-500 hover:text-white transition">Privacy Policy</Link></li>
               <li><Link href="/terms" className="text-gray-500 hover:text-white transition">Terms of Service</Link></li>
+              <li><Link href="/privacy" className="text-gray-500 hover:text-white transition">Privacy Policy</Link></li>
+              <li><Link href="/cookies" className="text-gray-500 hover:text-white transition">Cookie Policy</Link></li>
+              <li><Link href="/transparency" className="text-gray-500 hover:text-white transition">Transparency</Link></li>
               <li><Link href="/contact" className="text-gray-500 hover:text-white transition">Contact</Link></li>
             </ul>
           </div>

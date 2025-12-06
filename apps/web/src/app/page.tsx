@@ -5,6 +5,10 @@ import { Categories } from '@/components/Categories';
 import { HowItWorks } from '@/components/HowItWorks';
 import { Stats } from '@/components/Stats';
 import { Extension } from '@/components/Extension';
+import { MobileApps } from '@/components/MobileApps';
+import { Testimonials } from '@/components/Testimonials';
+import { TrustSection } from '@/components/TrustSection';
+import { FAQ } from '@/components/FAQ';
 import { Footer } from '@/components/Footer';
 
 export default function Home() {
@@ -17,6 +21,10 @@ export default function Home() {
       <Categories />
       <HowItWorks />
       <Extension />
+      <MobileApps />
+      <Testimonials />
+      <TrustSection />
+      <FAQ />
       <Footer />
     </main>
   );

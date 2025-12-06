@@ -1,6 +1,38 @@
 # 🚀 ThriftShop Hostinger Deployment
 
-## Quick Deploy (5 minutes)
+## ✅ Option A – CI/CD via GitHub Actions (recommandé)
+
+1. **Définis les secrets GitHub (Repository → Settings → Secrets → Actions)**  
+   | Secret | Description |
+   |--------|-------------|
+   | `HOSTINGER_HOST` | IP ou domaine du VPS |
+   | `HOSTINGER_USER` | Utilisateur SSH (ex: `deploy`) |
+   | `HOSTINGER_REMOTE_PATH` | Dossier de déploiement (ex: `/var/www/thriftshop`) |
+   | `HOSTINGER_SSH_KEY` | Clé privée SSH (format OpenSSH) |
+   | `NEXT_PUBLIC_CHROME_WEBSTORE_URL` | URL Chrome Web Store |
+   | `NEXT_PUBLIC_EDGE_ADDON_URL` | URL Microsoft Edge |
+   | `NEXT_PUBLIC_FIREFOX_ADDON_URL` | URL Firefox Add-on |
+   | `NEXT_PUBLIC_SAFARI_EXTENSION_URL` | URL Safari Extension |
+   | `NEXT_PUBLIC_IOS_APP_URL` | App Store link |
+   | `NEXT_PUBLIC_ANDROID_APP_URL` | Google Play link |
+
+2. **Push sur `main` ou déclenche `workflow_dispatch`**  
+   Le workflow `.github/workflows/deploy.yml` va :
+   - Installer les dépendances (`pnpm install`)
+   - Builder tout (`pnpm turbo run build`)
+   - Lancer les QA (`pnpm check:extension-locales`, `pnpm check:mobile-assets`)
+   - Synchroniser les fichiers vers Hostinger via `rsync`
+   - Relancer PM2 + Nginx
+
+3. **Suivre le déploiement**  
+   - Onglet “Actions” sur GitHub → workflow “Deploy to Hostinger”  
+   - Logs détaillés (build + rsync + ssh)
+
+> Garde `deploy.sh` comme solution fallback manuelle.  
+
+---
+
+## Option B – Quick Deploy Manuel (5 minutes)
 
 ### Step 1: SSH into your Hostinger VPS
 

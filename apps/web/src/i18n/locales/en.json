@@ -1,0 +1,151 @@
+{
+  "common": {
+    "appName": "ThriftShop",
+    "tagline": "Pop some tags, never miss a discount!",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "all": "All",
+    "none": "None",
+    "yes": "Yes",
+    "no": "No",
+    "free": "Free",
+    "premium": "Premium"
+  },
+  "nav": {
+    "home": "Home",
+    "stores": "Stores",
+    "categories": "Categories",
+    "extension": "Extension",
+    "mobile": "Mobile App",
+    "about": "About",
+    "contact": "Contact",
+    "login": "Login",
+    "signup": "Sign Up",
+    "dashboard": "Dashboard"
+  },
+  "hero": {
+    "badge": "New! Beta Version",
+    "title1": "Pop Some Tags!",
+    "title2": "Never Miss a Discount",
+    "description": "ThriftShop automatically finds and applies the best promo codes on all your favorite shopping sites.",
+    "cta_extension": "Chrome Extension",
+    "cta_ios": "iOS",
+    "cta_android": "Android",
+    "trust_free": "100% Free",
+    "trust_no_ads": "No Ads",
+    "trust_privacy": "Privacy Respected",
+    "trust_opensource": "Open Source"
+  },
+  "stats": {
+    "codes": "Active Codes",
+    "merchants": "Merchants",
+    "countries": "EU Countries",
+    "beta": "Beta Launch",
+    "disclaimer": "We just launched! These numbers will grow with your help."
+  },
+  "extension": {
+    "title": "Install the Extension",
+    "subtitle": "in 30 seconds",
+    "description": "The extension automatically detects promo code fields and applies the best codes.",
+    "choose_browser": "Choose your browser",
+    "available": "Available",
+    "coming_soon": "Coming Soon",
+    "install_for": "Install for",
+    "features": {
+      "detection": "Automatic promo field detection",
+      "one_click": "One-click application",
+      "success_rate": "Success rates displayed",
+      "privacy": "No personal data collected",
+      "sites": "Works on 50,000+ sites"
+    }
+  },
+  "mobile": {
+    "title": "ThriftShop in",
+    "subtitle": "your pocket",
+    "description": "Save even on mobile! Our app automatically detects promo code fields.",
+    "download_ios": "Download on the App Store",
+    "download_android": "Get it on Google Play",
+    "features": {
+      "detection": "Auto-Detection",
+      "detection_desc": "Finds promo fields in all apps",
+      "instant": "Instant",
+      "instant_desc": "Injection in less than a second",
+      "secure": "Secure",
+      "secure_desc": "Only reads promo code fields",
+      "multilang": "Multi-Language",
+      "multilang_desc": "Works across Europe"
+    },
+    "privacy_note": "The app only accesses promo code fields. Never your passwords or payment info."
+  },
+  "coupons": {
+    "code": "Code",
+    "discount": "Discount",
+    "success_rate": "Success Rate",
+    "expires": "Expires",
+    "expired": "Expired",
+    "verified": "Verified",
+    "exclusive": "Exclusive",
+    "apply": "Apply",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "show_more": "Show More",
+    "no_codes": "No codes available",
+    "percentage_off": "{{value}}% off",
+    "amount_off": "€{{value}} off",
+    "free_shipping": "Free shipping"
+  },
+  "feedback": {
+    "did_it_work": "Did this code work?",
+    "yes_worked": "Yes, it worked!",
+    "no_failed": "No, it failed",
+    "thanks": "Thanks for your feedback!"
+  },
+  "trust": {
+    "title": "Your privacy,",
+    "subtitle": "our priority",
+    "we_do": "What we do",
+    "we_dont": "What we NEVER do",
+    "gdpr": "GDPR Compliant",
+    "ssl": "SSL Encryption",
+    "opensource": "Open Source",
+    "no_ads": "No Ads Ever"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "q1": "Is ThriftShop really free?",
+    "a1": "Yes, 100% free! We make money through affiliate commissions.",
+    "q2": "How does ThriftShop find promo codes?",
+    "a2": "Partnerships, influencers, public site scraping, and community submissions.",
+    "q3": "Does the extension read my personal data?",
+    "a3": "No! We ONLY read promo code fields.",
+    "more_questions": "Have more questions?",
+    "contact_us": "Contact Us"
+  },
+  "footer": {
+    "company": "Company",
+    "legal": "Legal",
+    "support": "Support",
+    "follow": "Follow Us",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "cookies": "Cookies",
+    "transparency": "Transparency",
+    "copyright": "© {{year}} ThriftShop. All rights reserved."
+  },
+  "errors": {
+    "generic": "An error occurred",
+    "network": "Connection error",
+    "not_found": "Page not found",
+    "unauthorized": "Unauthorized"
+  }
+}
+

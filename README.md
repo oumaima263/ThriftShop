@@ -42,9 +42,8 @@ pnpm install
 # 3. Start database with Docker
 docker-compose up -d postgres redis
 
-# 4. Setup environment (Windows PowerShell)
-Copy-Item .env.example .env
-# Edit .env with your settings
+# 4. Configure environment variables (store links, etc.)
+# See docs/ENVIRONMENT.md for the full list, then create your own .env.local
 
 # 5. Generate Prisma client & push schema
 pnpm db:generate
@@ -192,6 +191,18 @@ thriftshop/
 ### Hostinger (thriftshop.me)
 
 See [HOSTINGER.md](./HOSTINGER.md) for full deployment guide.
+
+---
+
+## ✅ QA Checks
+
+Before submitting to any store, run the locale sanity test for the browser
+extension:
+
+| Command | Description |
+|---------|-------------|
+| `pnpm check:extension-locales` | Ensures every `_locales/*/messages.json` has the same keys as the base English translation (Chrome/Safari requirement) |
+| `pnpm check:mobile-assets` | Verifies all Expo icons/splash files exist and that the Safari extension icons referenced in the manifest are present |
 
 ### Quick Deploy
 

@@ -1,0 +1,35 @@
+{
+  "extension_name": {
+    "message": "ThriftShop - Codes Promo Auto",
+    "description": "Nom de l'extension"
+  },
+  "extension_description": {
+    "message": "Trouvez et appliquez automatiquement les meilleurs codes promo sur tous vos sites marchands préférés.",
+    "description": "Description de l'extension"
+  },
+  "action_title": {
+    "message": "ThriftShop - Économisez maintenant!",
+    "description": "Titre du bouton d'action"
+  },
+  "coupon_found": {
+    "message": "Code promo trouvé!",
+    "description": "Notification quand un coupon est détecté"
+  },
+  "coupon_applied": {
+    "message": "Code appliqué avec succès!",
+    "description": "Notification quand un coupon est appliqué"
+  },
+  "no_coupons": {
+    "message": "Aucun code disponible pour ce site",
+    "description": "Message quand aucun coupon n'est trouvé"
+  },
+  "enable_autofill": {
+    "message": "Activer l'auto-remplissage",
+    "description": "Bouton pour activer l'auto-remplissage"
+  },
+  "select_coupon": {
+    "message": "Choisissez un code promo",
+    "description": "Titre de la sélection de coupon"
+  }
+}
+

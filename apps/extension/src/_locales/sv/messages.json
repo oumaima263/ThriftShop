@@ -1,0 +1,95 @@
+{
+  "extension_name": {
+    "message": "ThriftShop - Auto Rabattkoder",
+    "description": "Tilläggets namn"
+  },
+  "extension_description": {
+    "message": "Hitta och tillämpa automatiskt de bästa rabattkoderna. Spara smart, varje gång!",
+    "description": "Tilläggets beskrivning"
+  },
+  "popup_title": {
+    "message": "ThriftShop",
+    "description": "Popup-titel"
+  },
+  "popup_tagline": {
+    "message": "Spara smart, varje gång!",
+    "description": "Popup-slogan"
+  },
+  "codes_available": {
+    "message": "$COUNT$ kod(er) tillgängliga",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "no_codes": {
+    "message": "Inga koder tillgängliga för denna sida",
+    "description": "Inga koder meddelande"
+  },
+  "apply_best": {
+    "message": "Tillämpa bästa kod",
+    "description": "Tillämpa-knapp"
+  },
+  "success_rate": {
+    "message": "$RATE$% framgång",
+    "placeholders": { "rate": { "content": "$1" } }
+  },
+  "code_applied": {
+    "message": "Kod tillämpad!",
+    "description": "Kod tillämpad avisering"
+  },
+  "code_copied": {
+    "message": "Kod kopierad!",
+    "description": "Kod kopierad avisering"
+  },
+  "searching": {
+    "message": "Söker koder...",
+    "description": "Sökmeddelande"
+  },
+  "settings": {
+    "message": "Inställningar",
+    "description": "Inställningar"
+  },
+  "auto_apply": {
+    "message": "Tillämpa automatiskt",
+    "description": "Auto-tillämpa inställning"
+  },
+  "notifications": {
+    "message": "Visa aviseringar",
+    "description": "Aviseringar inställning"
+  },
+  "privacy_note": {
+    "message": "Vi kommer endast åt rabattkodfält. Aldrig dina lösenord eller bankuppgifter.",
+    "description": "Integritetsmeddelande"
+  },
+  "feedback_question": {
+    "message": "Fungerade denna kod?",
+    "description": "Feedback-fråga"
+  },
+  "feedback_yes": {
+    "message": "Ja!",
+    "description": "Feedback ja"
+  },
+  "feedback_no": {
+    "message": "Nej",
+    "description": "Feedback nej"
+  },
+  "total_saved": {
+    "message": "Totalt sparat",
+    "description": "Totalt sparat etikett"
+  },
+  "codes_used": {
+    "message": "Använda koder",
+    "description": "Använda koder etikett"
+  },
+  "discount_percent": {
+    "message": "$VALUE$% rabatt",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "discount_amount": {
+    "message": "$VALUE$€ rabatt",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "free_shipping": {
+    "message": "Fri frakt",
+    "description": "Fri frakt"
+  }
+}
+

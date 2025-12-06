@@ -1,0 +1,95 @@
+{
+  "extension_name": {
+    "message": "ThriftShop - Auto Promo Codes",
+    "description": "Extension name"
+  },
+  "extension_description": {
+    "message": "Automatically find and apply the best promo codes. Smart savings, every checkout!",
+    "description": "Extension description"
+  },
+  "popup_title": {
+    "message": "ThriftShop",
+    "description": "Popup title"
+  },
+  "popup_tagline": {
+    "message": "Pop some tags, never miss a discount!",
+    "description": "Popup tagline"
+  },
+  "codes_available": {
+    "message": "$COUNT$ code(s) available",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "no_codes": {
+    "message": "No codes available for this site",
+    "description": "No codes message"
+  },
+  "apply_best": {
+    "message": "Apply Best Code",
+    "description": "Apply best code button"
+  },
+  "success_rate": {
+    "message": "$RATE$% success",
+    "placeholders": { "rate": { "content": "$1" } }
+  },
+  "code_applied": {
+    "message": "Code applied!",
+    "description": "Code applied notification"
+  },
+  "code_copied": {
+    "message": "Code copied!",
+    "description": "Code copied notification"
+  },
+  "searching": {
+    "message": "Searching for codes...",
+    "description": "Searching message"
+  },
+  "settings": {
+    "message": "Settings",
+    "description": "Settings"
+  },
+  "auto_apply": {
+    "message": "Auto-apply codes",
+    "description": "Auto-apply setting"
+  },
+  "notifications": {
+    "message": "Show notifications",
+    "description": "Notifications setting"
+  },
+  "privacy_note": {
+    "message": "We only access promo code fields. Never your passwords or payment info.",
+    "description": "Privacy note"
+  },
+  "feedback_question": {
+    "message": "Did this code work?",
+    "description": "Feedback question"
+  },
+  "feedback_yes": {
+    "message": "Yes!",
+    "description": "Feedback yes"
+  },
+  "feedback_no": {
+    "message": "No",
+    "description": "Feedback no"
+  },
+  "total_saved": {
+    "message": "Total Saved",
+    "description": "Total saved label"
+  },
+  "codes_used": {
+    "message": "Codes Used",
+    "description": "Codes used label"
+  },
+  "discount_percent": {
+    "message": "$VALUE$% off",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "discount_amount": {
+    "message": "€$VALUE$ off",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "free_shipping": {
+    "message": "Free shipping",
+    "description": "Free shipping"
+  }
+}
+

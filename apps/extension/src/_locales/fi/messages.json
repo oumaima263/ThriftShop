@@ -1,0 +1,95 @@
+{
+  "extension_name": {
+    "message": "ThriftShop - Auto Alennuskoodit",
+    "description": "Laajennuksen nimi"
+  },
+  "extension_description": {
+    "message": "Löydä ja käytä automaattisesti parhaat alennuskoodit. Säästä fiksummin, joka kerta!",
+    "description": "Laajennuksen kuvaus"
+  },
+  "popup_title": {
+    "message": "ThriftShop",
+    "description": "Popup-otsikko"
+  },
+  "popup_tagline": {
+    "message": "Säästä fiksummin, joka kerta!",
+    "description": "Popup-slogan"
+  },
+  "codes_available": {
+    "message": "$COUNT$ koodi(a) saatavilla",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "no_codes": {
+    "message": "Ei koodeja tälle sivustolle",
+    "description": "Ei koodeja viesti"
+  },
+  "apply_best": {
+    "message": "Käytä paras koodi",
+    "description": "Käytä-nappi"
+  },
+  "success_rate": {
+    "message": "$RATE$% onnistuminen",
+    "placeholders": { "rate": { "content": "$1" } }
+  },
+  "code_applied": {
+    "message": "Koodi käytetty!",
+    "description": "Koodi käytetty ilmoitus"
+  },
+  "code_copied": {
+    "message": "Koodi kopioitu!",
+    "description": "Koodi kopioitu ilmoitus"
+  },
+  "searching": {
+    "message": "Etsitään koodeja...",
+    "description": "Hakuviesti"
+  },
+  "settings": {
+    "message": "Asetukset",
+    "description": "Asetukset"
+  },
+  "auto_apply": {
+    "message": "Käytä automaattisesti",
+    "description": "Auto-käyttö asetus"
+  },
+  "notifications": {
+    "message": "Näytä ilmoitukset",
+    "description": "Ilmoitukset asetus"
+  },
+  "privacy_note": {
+    "message": "Käytämme vain alennuskoodikenttiä. Emme koskaan salasanojasi tai pankkitietojasi.",
+    "description": "Tietosuojahuomautus"
+  },
+  "feedback_question": {
+    "message": "Toimiko tämä koodi?",
+    "description": "Palautekysymys"
+  },
+  "feedback_yes": {
+    "message": "Kyllä!",
+    "description": "Palaute kyllä"
+  },
+  "feedback_no": {
+    "message": "Ei",
+    "description": "Palaute ei"
+  },
+  "total_saved": {
+    "message": "Yhteensä säästetty",
+    "description": "Yhteensä säästetty etiketti"
+  },
+  "codes_used": {
+    "message": "Käytetyt koodit",
+    "description": "Käytetyt koodit etiketti"
+  },
+  "discount_percent": {
+    "message": "$VALUE$% alennus",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "discount_amount": {
+    "message": "$VALUE$€ alennus",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "free_shipping": {
+    "message": "Ilmainen toimitus",
+    "description": "Ilmainen toimitus"
+  }
+}
+

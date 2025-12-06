@@ -1,0 +1,95 @@
+{
+  "extension_name": {
+    "message": "ThriftShop - Auto Rabatkoder",
+    "description": "Udvidelsesnavn"
+  },
+  "extension_description": {
+    "message": "Find og anvend automatisk de bedste rabatkoder. Spar smart, hver gang!",
+    "description": "Udvidelsens beskrivelse"
+  },
+  "popup_title": {
+    "message": "ThriftShop",
+    "description": "Popup-titel"
+  },
+  "popup_tagline": {
+    "message": "Spar smart, hver gang!",
+    "description": "Popup-slogan"
+  },
+  "codes_available": {
+    "message": "$COUNT$ kode(r) tilgængelige",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "no_codes": {
+    "message": "Ingen koder tilgængelige for denne side",
+    "description": "Ingen koder besked"
+  },
+  "apply_best": {
+    "message": "Anvend bedste kode",
+    "description": "Anvend-knap"
+  },
+  "success_rate": {
+    "message": "$RATE$% succes",
+    "placeholders": { "rate": { "content": "$1" } }
+  },
+  "code_applied": {
+    "message": "Kode anvendt!",
+    "description": "Kode anvendt notifikation"
+  },
+  "code_copied": {
+    "message": "Kode kopieret!",
+    "description": "Kode kopieret notifikation"
+  },
+  "searching": {
+    "message": "Søger koder...",
+    "description": "Søgebesked"
+  },
+  "settings": {
+    "message": "Indstillinger",
+    "description": "Indstillinger"
+  },
+  "auto_apply": {
+    "message": "Anvend automatisk",
+    "description": "Auto-anvend indstilling"
+  },
+  "notifications": {
+    "message": "Vis notifikationer",
+    "description": "Notifikationer indstilling"
+  },
+  "privacy_note": {
+    "message": "Vi tilgår kun rabattkodefelter. Aldrig dine adgangskoder eller bankoplysninger.",
+    "description": "Privatlivsmeddelelse"
+  },
+  "feedback_question": {
+    "message": "Virkede denne kode?",
+    "description": "Feedback-spørgsmål"
+  },
+  "feedback_yes": {
+    "message": "Ja!",
+    "description": "Feedback ja"
+  },
+  "feedback_no": {
+    "message": "Nej",
+    "description": "Feedback nej"
+  },
+  "total_saved": {
+    "message": "Samlet sparet",
+    "description": "Samlet sparet etiket"
+  },
+  "codes_used": {
+    "message": "Brugte koder",
+    "description": "Brugte koder etiket"
+  },
+  "discount_percent": {
+    "message": "$VALUE$% rabat",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "discount_amount": {
+    "message": "$VALUE$€ rabat",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "free_shipping": {
+    "message": "Gratis fragt",
+    "description": "Gratis fragt"
+  }
+}
+

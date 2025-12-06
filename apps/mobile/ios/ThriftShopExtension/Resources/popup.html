@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThriftShop</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 360px;
+      min-height: 400px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0D0D0D;
+      color: #FFFFFF;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #A855F7, #EC4899);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tagline {
+      opacity: 0.9;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    /* Status */
+    .status {
+      padding: 16px;
+      background: #1A1A1A;
+      border-bottom: 1px solid #2A2A2A;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-icon {
+      font-size: 24px;
+    }
+
+    .status-text {
+      flex: 1;
+    }
+
+    .status-title {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .status-subtitle {
+      color: #888;
+      font-size: 12px;
+    }
+
+    /* Coupons list */
+    .coupons {
+      padding: 16px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #888;
+      margin-bottom: 12px;
+    }
+
+    .coupon-item {
+      background: #1A1A1A;
+      border: 1px solid #2A2A2A;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .coupon-item:hover {
+      border-color: #A855F7;
+      background: #1A1525;
+    }
+
+    .coupon-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .coupon-code {
+      font-family: 'SF Mono', Monaco, Consolas, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #A855F7;
+      background: rgba(168, 85, 247, 0.15);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .coupon-success {
+      font-size: 11px;
+      font-weight: 600;
+      color: #22C55E;
+    }
+
+    .coupon-discount {
+      font-size: 14px;
+      color: #CCC;
+      margin-bottom: 4px;
+    }
+
+    .coupon-description {
+      font-size: 12px;
+      color: #666;
+    }
+
+    /* Empty state */
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: #666;
+    }
+
+    .empty-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 16px;
+      background: #1A1A1A;
+      border-top: 1px solid #2A2A2A;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #A855F7;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #888;
+      text-transform: uppercase;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 12px;
+      text-align: center;
+      border-top: 1px solid #2A2A2A;
+    }
+
+    .footer a {
+      color: #A855F7;
+      text-decoration: none;
+      font-size: 12px;
+    }
+
+    /* Loading */
+    .loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid #2A2A2A;
+      border-top-color: #A855F7;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      🏷️ ThriftShop
+    </div>
+    <div class="tagline">Pop some tags, never miss a discount!</div>
+  </div>
+
+  <div class="status" id="status">
+    <span class="status-icon">⏳</span>
+    <div class="status-text">
+      <div class="status-title">Chargement...</div>
+      <div class="status-subtitle">Recherche des codes promo</div>
+    </div>
+  </div>
+
+  <div class="coupons" id="coupons">
+    <div class="loading">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <div class="stats" id="stats">
+    <div class="stat">
+      <div class="stat-value" id="totalSaved">0€</div>
+      <div class="stat-label">Économisé</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="codesUsed">0</div>
+      <div class="stat-label">Codes utilisés</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <a href="https://thriftshop.me" target="_blank">thriftshop.me</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ThriftShop Accessibility Service Configuration
+    
+    This configures the accessibility service to listen for specific events
+    that help us detect coupon/promo code input fields in shopping apps.
+    
+    PRIVACY: We only monitor shopping apps and only look for coupon fields.
+    We do NOT read or store any other user data.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/accessibility_service_description"
+    android:accessibilityEventTypes="typeViewFocused|typeWindowContentChanged|typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows"
+    android:canRetrieveWindowContent="true"
+    android:settingsActivity="me.thriftshop.app.settings.AccessibilitySettingsActivity"
+    android:notificationTimeout="100"
+    android:packageNames=""
+    />
+<!--
+    Event Types:
+    - typeViewFocused: Triggered when user focuses on an input field
+    - typeWindowContentChanged: Triggered when page content changes
+    - typeWindowStateChanged: Triggered when navigating to new screen
+    
+    Flags:
+    - flagReportViewIds: Access view IDs for field detection
+    - flagRetrieveInteractiveWindows: Access views from multiple windows
+-->
+

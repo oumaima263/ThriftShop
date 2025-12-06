@@ -1,0 +1,95 @@
+{
+  "extension_name": {
+    "message": "ThriftShop - Auto Kody Rabatowe",
+    "description": "Nazwa rozszerzenia"
+  },
+  "extension_description": {
+    "message": "Automatycznie znajduj i stosuj najlepsze kody rabatowe. Oszczędzaj mądrze, zawsze!",
+    "description": "Opis rozszerzenia"
+  },
+  "popup_title": {
+    "message": "ThriftShop",
+    "description": "Tytuł popup"
+  },
+  "popup_tagline": {
+    "message": "Oszczędzaj mądrze, zawsze!",
+    "description": "Slogan popup"
+  },
+  "codes_available": {
+    "message": "$COUNT$ kod(ów) dostępnych",
+    "placeholders": { "count": { "content": "$1" } }
+  },
+  "no_codes": {
+    "message": "Brak kodów dla tej strony",
+    "description": "Brak kodów wiadomość"
+  },
+  "apply_best": {
+    "message": "Zastosuj najlepszy kod",
+    "description": "Przycisk zastosuj"
+  },
+  "success_rate": {
+    "message": "$RATE$% sukcesu",
+    "placeholders": { "rate": { "content": "$1" } }
+  },
+  "code_applied": {
+    "message": "Kod zastosowany!",
+    "description": "Powiadomienie kod zastosowany"
+  },
+  "code_copied": {
+    "message": "Kod skopiowany!",
+    "description": "Powiadomienie kod skopiowany"
+  },
+  "searching": {
+    "message": "Szukanie kodów...",
+    "description": "Wiadomość szukania"
+  },
+  "settings": {
+    "message": "Ustawienia",
+    "description": "Ustawienia"
+  },
+  "auto_apply": {
+    "message": "Automatycznie stosuj",
+    "description": "Ustawienie auto-stosuj"
+  },
+  "notifications": {
+    "message": "Pokaż powiadomienia",
+    "description": "Ustawienie powiadomień"
+  },
+  "privacy_note": {
+    "message": "Uzyskujemy dostęp tylko do pól kodów rabatowych. Nigdy do haseł ani danych bankowych.",
+    "description": "Uwaga o prywatności"
+  },
+  "feedback_question": {
+    "message": "Czy ten kod zadziałał?",
+    "description": "Pytanie o feedback"
+  },
+  "feedback_yes": {
+    "message": "Tak!",
+    "description": "Feedback tak"
+  },
+  "feedback_no": {
+    "message": "Nie",
+    "description": "Feedback nie"
+  },
+  "total_saved": {
+    "message": "Łącznie zaoszczędzone",
+    "description": "Etykieta łącznie zaoszczędzone"
+  },
+  "codes_used": {
+    "message": "Użyte kody",
+    "description": "Etykieta użyte kody"
+  },
+  "discount_percent": {
+    "message": "$VALUE$% zniżki",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "discount_amount": {
+    "message": "$VALUE$€ zniżki",
+    "placeholders": { "value": { "content": "$1" } }
+  },
+  "free_shipping": {
+    "message": "Darmowa dostawa",
+    "description": "Darmowa dostawa"
+  }
+}
+

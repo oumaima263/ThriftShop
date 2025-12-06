@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Accessibility Service -->
+    <string name="accessibility_service_description">
+        ThriftShop uses this Accessibility Service EXCLUSIVELY to detect promo code input fields in shopping apps and automatically insert discount codes to help you save money.
+        \n\n
+        🔒 PRIVACY GUARANTEE:
+        \n• We ONLY detect fields labeled "promo", "coupon", "discount", "voucher"
+        \n• We NEVER read your emails or messages
+        \n• We NEVER access your passwords or login credentials  
+        \n• We NEVER view your credit card numbers or payment info
+        \n• We NEVER monitor keystrokes outside promo code fields
+        \n• We NEVER collect personal or sensitive information
+        \n\n
+        Full privacy policy: https://thriftshop.me/privacy
+        \n\n
+        You can disable this anytime in Settings → Accessibility → ThriftShop.
+    </string>
+    
+    <string name="accessibility_service_summary">Auto-apply promo codes when shopping</string>
+    
+    <!-- Permissions Explanations -->
+    <string name="permission_accessibility_title">Enable Coupon Auto-Fill</string>
+    <string name="permission_accessibility_description">
+        To automatically apply promo codes, ThriftShop needs accessibility access.
+        This lets us detect coupon fields in shopping apps.
+    </string>
+    <string name="permission_accessibility_privacy">
+        We ONLY look for coupon fields. We never read your personal information,
+        passwords, messages, or any other data.
+    </string>
+</resources>
+

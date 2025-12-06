@@ -1,4 +1,19 @@
 {
+  "common": {
+    "appName": "ThriftShop",
+    "tagline": "Économisez malin, à chaque achat!",
+    "taglineShort": "Les bons plans, c'est automatique",
+    "copy": "Copier",
+    "copied": "Copié!",
+    "seeAll": "Voir tout",
+    "codes": "codes",
+    "successRate": "réussite",
+    "uses": "utilisations",
+    "free": "Gratuit",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "retry": "Réessayer"
+  },
   "tabs": {
     "home": "Accueil",
     "stores": "Boutiques",
@@ -12,15 +27,21 @@
     "saved": "Économies",
     "codesUsed": "Codes utilisés",
     "featuredCodes": "Codes en vedette",
-    "categories": "Catégories"
+    "categories": "Catégories",
+    "trending": "Tendances",
+    "recent": "Utilisés récemment"
   },
-  "common": {
-    "copy": "Copier",
-    "copied": "Copié!",
-    "seeAll": "Voir tout",
-    "codes": "codes",
-    "successRate": "réussite",
-    "uses": "utilisations"
+  "coupons": {
+    "code": "Code",
+    "discount": "Réduction",
+    "expires": "Expire le",
+    "expired": "Expiré",
+    "verified": "Vérifié",
+    "exclusive": "Exclusif",
+    "apply": "Appliquer",
+    "percentage_off": "{{value}}% de réduction",
+    "amount_off": "{{value}}€ de réduction",
+    "free_shipping": "Livraison gratuite"
   },
   "search": {
     "placeholder": "Rechercher boutiques ou codes...",
@@ -31,6 +52,16 @@
     "emptyTitle": "Pas encore de favoris",
     "emptySubtitle": "Enregistrez vos boutiques préférées pour accéder rapidement à leurs codes"
   },
+  "autofill": {
+    "title": "Remplissage Auto",
+    "enable": "Activer le remplissage auto",
+    "enabled": "Remplissage auto actif",
+    "disabled": "Remplissage auto désactivé",
+    "instructions": "Pour activer le remplissage auto:\n1. Appuyez sur 'Activer'\n2. Trouvez 'ThriftShop' dans la liste\n3. Activez-le\n4. Confirmez avec 'Autoriser'",
+    "privacy": "ThriftShop n'accède qu'aux champs de code promo. Jamais à vos mots de passe ou infos bancaires.",
+    "select_coupon": "Choisissez un code",
+    "apply_best": "Appliquer le meilleur code"
+  },
   "profile": {
     "totalSaved": "Total économisé",
     "codesUsed": "Codes utilisés",
@@ -40,8 +71,14 @@
     "notifications": "Notifications",
     "help": "Aide & Support",
     "privacy": "Politique de confidentialité",
-    "about": "À propos de DealDrop"
+    "terms": "Conditions d'utilisation",
+    "about": "À propos de ThriftShop",
+    "version": "Version"
+  },
+  "feedback": {
+    "title": "Ce code a-t-il fonctionné?",
+    "yes": "Oui, ça marche!",
+    "no": "Non, échec",
+    "thanks": "Merci pour votre retour!"
   }
 }
-
-

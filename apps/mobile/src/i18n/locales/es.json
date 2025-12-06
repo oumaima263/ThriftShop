@@ -1,4 +1,19 @@
 {
+  "common": {
+    "appName": "ThriftShop",
+    "tagline": "¡Ahorra inteligente en cada compra!",
+    "taglineShort": "Descuentos automáticos, siempre",
+    "copy": "Copiar",
+    "copied": "¡Copiado!",
+    "seeAll": "Ver todo",
+    "codes": "códigos",
+    "successRate": "éxito",
+    "uses": "usos",
+    "free": "Gratis",
+    "loading": "Cargando...",
+    "error": "Error",
+    "retry": "Reintentar"
+  },
   "tabs": {
     "home": "Inicio",
     "stores": "Tiendas",
@@ -8,19 +23,25 @@
   },
   "home": {
     "welcome": "¡Hola! 👋",
-    "subtitle": "Encuentra los mejores códigos promocionales en Europa",
+    "subtitle": "Encuentra los mejores códigos promocionales de Europa",
     "saved": "Ahorrado",
     "codesUsed": "Códigos usados",
     "featuredCodes": "Códigos destacados",
-    "categories": "Categorías"
+    "categories": "Categorías",
+    "trending": "Tendencias",
+    "recent": "Usados recientemente"
   },
-  "common": {
-    "copy": "Copiar",
-    "copied": "¡Copiado!",
-    "seeAll": "Ver todo",
-    "codes": "códigos",
-    "successRate": "éxito",
-    "uses": "usos"
+  "coupons": {
+    "code": "Código",
+    "discount": "Descuento",
+    "expires": "Expira",
+    "expired": "Expirado",
+    "verified": "Verificado",
+    "exclusive": "Exclusivo",
+    "apply": "Aplicar",
+    "percentage_off": "{{value}}% de descuento",
+    "amount_off": "{{value}}€ de descuento",
+    "free_shipping": "Envío gratis"
   },
   "search": {
     "placeholder": "Buscar tiendas o códigos...",
@@ -28,20 +49,36 @@
     "emptySubtitle": "Encuentra códigos promocionales para tus tiendas favoritas"
   },
   "favorites": {
-    "emptyTitle": "Aún sin favoritos",
+    "emptyTitle": "Sin favoritos todavía",
     "emptySubtitle": "Guarda tus tiendas favoritas para acceder rápidamente a sus códigos"
+  },
+  "autofill": {
+    "title": "Auto-rellenar",
+    "enable": "Activar auto-rellenar",
+    "enabled": "Auto-rellenar activo",
+    "disabled": "Auto-rellenar desactivado",
+    "instructions": "Para activar auto-rellenar:\n1. Toca 'Activar'\n2. Busca 'ThriftShop' en la lista\n3. Actívalo\n4. Confirma con 'Permitir'",
+    "privacy": "ThriftShop solo accede a campos de código promocional. Nunca a tus contraseñas o datos bancarios.",
+    "select_coupon": "Elige un código",
+    "apply_best": "Aplicar mejor código"
   },
   "profile": {
     "totalSaved": "Total ahorrado",
     "codesUsed": "Códigos usados",
     "tier": "Nivel",
-    "settings": "Configuración",
+    "settings": "Ajustes",
     "language": "Idioma",
     "notifications": "Notificaciones",
     "help": "Ayuda y soporte",
     "privacy": "Política de privacidad",
-    "about": "Acerca de DealDrop"
+    "terms": "Términos de servicio",
+    "about": "Acerca de ThriftShop",
+    "version": "Versión"
+  },
+  "feedback": {
+    "title": "¿Funcionó este código?",
+    "yes": "¡Sí, funcionó!",
+    "no": "No, falló",
+    "thanks": "¡Gracias por tu opinión!"
   }
 }
-
-

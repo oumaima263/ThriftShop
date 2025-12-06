@@ -1,0 +1,172 @@
+/**
+ * ThriftShop Content Script Styles
+ * 
+ * Styles for UI elements injected by the content script.
+ * Using !important to ensure our styles override site styles.
+ */
+
+/* ============================================================
+   DETECTED INPUT HIGHLIGHT
+   ============================================================ */
+
+input[data-thriftshop-processed="true"] {
+  border: 2px solid #A855F7 !important;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2) !important;
+  transition: all 0.3s ease !important;
+}
+
+input[data-thriftshop-processed="true"]:focus {
+  border-color: #A855F7 !important;
+  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.3) !important;
+}
+
+/* Success state after code is applied */
+input[data-thriftshop-success="true"] {
+  border-color: #22C55E !important;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2) !important;
+  background-color: rgba(34, 197, 94, 0.1) !important;
+}
+
+/* ============================================================
+   NOTIFICATION TOAST
+   ============================================================ */
+
+#thriftshop-notification {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif !important;
+}
+
+/* ============================================================
+   COUPON SELECTOR DROPDOWN
+   ============================================================ */
+
+#thriftshop-selector {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif !important;
+}
+
+#thriftshop-selector * {
+  box-sizing: border-box !important;
+}
+
+/* Coupon item hover effect */
+.thriftshop-coupon-item:hover {
+  background: rgba(168, 85, 247, 0.15) !important;
+}
+
+/* Selected coupon item */
+.thriftshop-coupon-item[data-selected="true"] {
+  background: rgba(168, 85, 247, 0.2) !important;
+  border-left: 3px solid #A855F7 !important;
+}
+
+/* Coupon code badge */
+.thriftshop-coupon-code {
+  font-family: 'SF Mono', Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace !important;
+  font-weight: 700 !important;
+  color: #A855F7 !important;
+  background: rgba(168, 85, 247, 0.15) !important;
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  font-size: 14px !important;
+}
+
+/* Success rate badge */
+.thriftshop-success-rate {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #22C55E !important;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+
+@keyframes thriftshop-slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes thriftshop-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes thriftshop-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(168, 85, 247, 0);
+  }
+}
+
+/* Apply pulse to newly detected inputs */
+input[data-thriftshop-processed="true"]:not(:focus) {
+  animation: thriftshop-pulse 2s ease-in-out 3;
+}
+
+/* ============================================================
+   DARK MODE SUPPORT
+   ============================================================ */
+
+@media (prefers-color-scheme: dark) {
+  #thriftshop-selector {
+    background: #1A1A1A !important;
+    border-color: #333 !important;
+  }
+  
+  .thriftshop-coupon-item {
+    border-bottom-color: #222 !important;
+  }
+}
+
+/* ============================================================
+   MOBILE RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 480px) {
+  #thriftshop-notification > div {
+    bottom: 10px !important;
+    right: 10px !important;
+    left: 10px !important;
+    width: auto !important;
+  }
+  
+  #thriftshop-selector > div {
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+  }
+}
+
+/* ============================================================
+   ACCESSIBILITY
+   ============================================================ */
+
+/* Focus visible for keyboard navigation */
+.thriftshop-coupon-item:focus-visible {
+  outline: 2px solid #A855F7 !important;
+  outline-offset: -2px !important;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  input[data-thriftshop-processed="true"],
+  #thriftshop-notification,
+  #thriftshop-selector {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
