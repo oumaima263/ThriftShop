@@ -36,8 +36,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
+      - name: Generate Prisma Client
+        run: pnpm db:generate
+
       - name: Build all apps via Turborepo
         run: pnpm turbo run build
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
 
       - name: QA – extension locales
         run: pnpm check:extension-locales
@@ -63,7 +68,13 @@ jobs:
           key: ${{ secrets.HOSTINGER_SSH_KEY }}
           script: |
             cd ${{ secrets.HOSTINGER_REMOTE_PATH }}
+            
+            # Create/update .env file with database URL
+            echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" > .env
+            
             pnpm install --prod
+            pnpm db:generate
+            pnpm db:push
             pm2 reload ecosystem.config.js --only thriftshop-web || pm2 start ecosystem.config.js --only thriftshop-web
             pm2 save
             sudo systemctl reload nginx

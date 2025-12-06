@@ -22,7 +22,7 @@
 
 import 'dotenv/config';
 import cron from 'node-cron';
-import { prisma } from '@dealdrop/database';
+import { prisma, ScrapingConfig } from '@dealdrop/database';
 import { YouTubeScraper } from './scrapers/youtube';
 import { TikTokScraper } from './scrapers/tiktok';
 import { WebsiteScraper } from './scrapers/websites';
@@ -154,7 +154,7 @@ async function runScrapingCycle() {
 /**
  * Run a specific scraper based on config type
  */
-async function runScraper(config: any): Promise<any[]> {
+async function runScraper(config: ScrapingConfig): Promise<any[]> {
   switch (config.type) {
     case 'YOUTUBE_CHANNEL':
     case 'YOUTUBE_VIDEO':
@@ -255,5 +255,6 @@ async function main() {
 }
 
 main().catch(console.error);
+
 
 

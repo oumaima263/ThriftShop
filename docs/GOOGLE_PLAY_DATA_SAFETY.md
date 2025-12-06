@@ -137,3 +137,4 @@ If Google Play requests additional information:
 - Email: privacy@thriftshop.me
 - Developer: Qalam Software
 
+

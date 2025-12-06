@@ -210,3 +210,4 @@ async function getStats(): Promise<{ totalSavings: number; codesApplied: number 
 console.log('🎯 DealDrop background service worker started');
 
 
+

@@ -236,3 +236,4 @@ function formatDiscount(coupon) {
 // Initialize when DOM is ready
 document.addEventListener('DOMContentLoaded', init);
 
+

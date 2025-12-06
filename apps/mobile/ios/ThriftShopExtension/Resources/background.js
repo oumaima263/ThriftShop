@@ -291,3 +291,4 @@ browserAPI.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
 
 console.log('✅ ThriftShop: Background service worker initialized');
 
+
