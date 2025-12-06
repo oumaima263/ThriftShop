@@ -1,11 +1,19 @@
 {
-  "extension_name": {
+  "extName": {
     "message": "ThriftShop - Auto Promo Codes",
     "description": "Extension name"
   },
-  "extension_description": {
+  "extDescription": {
     "message": "Automatically find and apply the best promo codes. Smart savings, every checkout!",
     "description": "Extension description"
+  },
+  "extension_name": {
+    "message": "ThriftShop - Auto Promo Codes",
+    "description": "Extension name (legacy)"
+  },
+  "extension_description": {
+    "message": "Automatically find and apply the best promo codes. Smart savings, every checkout!",
+    "description": "Extension description (legacy)"
   },
   "popup_title": {
     "message": "ThriftShop",
@@ -17,7 +25,11 @@
   },
   "codes_available": {
     "message": "$COUNT$ code(s) available",
-    "placeholders": { "count": { "content": "$1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "no_codes": {
     "message": "No codes available for this site",
@@ -29,7 +41,11 @@
   },
   "success_rate": {
     "message": "$RATE$% success",
-    "placeholders": { "rate": { "content": "$1" } }
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
   },
   "code_applied": {
     "message": "Code applied!",
@@ -81,16 +97,22 @@
   },
   "discount_percent": {
     "message": "$VALUE$% off",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "discount_amount": {
     "message": "€$VALUE$ off",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "free_shipping": {
     "message": "Free shipping",
     "description": "Free shipping"
   }
 }
-
-

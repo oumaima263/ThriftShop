@@ -17,7 +17,11 @@
   },
   "codes_available": {
     "message": "$COUNT$ code(s) beschikbaar",
-    "placeholders": { "count": { "content": "$1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "no_codes": {
     "message": "Geen codes beschikbaar voor deze site",
@@ -29,7 +33,11 @@
   },
   "success_rate": {
     "message": "$RATE$% succes",
-    "placeholders": { "rate": { "content": "$1" } }
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
   },
   "code_applied": {
     "message": "Code toegepast!",
@@ -81,16 +89,30 @@
   },
   "discount_percent": {
     "message": "$VALUE$% korting",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "discount_amount": {
     "message": "€$VALUE$ korting",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "free_shipping": {
     "message": "Gratis verzending",
     "description": "Gratis verzending"
+  },
+  "extName": {
+    "message": "ThriftShop - Auto Kortingscodes",
+    "description": "Naam van de extensie"
+  },
+  "extDescription": {
+    "message": "Vind en pas automatisch de beste kortingscodes toe. Slim besparen, elke keer!",
+    "description": "Beschrijving van de extensie"
   }
 }
-
-

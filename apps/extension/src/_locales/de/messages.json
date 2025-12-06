@@ -17,7 +17,11 @@
   },
   "codes_available": {
     "message": "$COUNT$ Code(s) verfügbar",
-    "placeholders": { "count": { "content": "$1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "no_codes": {
     "message": "Keine Codes für diese Seite verfügbar",
@@ -29,7 +33,11 @@
   },
   "success_rate": {
     "message": "$RATE$% Erfolg",
-    "placeholders": { "rate": { "content": "$1" } }
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
   },
   "code_applied": {
     "message": "Code angewendet!",
@@ -81,16 +89,30 @@
   },
   "discount_percent": {
     "message": "$VALUE$% Rabatt",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "discount_amount": {
     "message": "$VALUE$€ Rabatt",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "free_shipping": {
     "message": "Kostenloser Versand",
     "description": "Kostenloser Versand"
+  },
+  "extName": {
+    "message": "ThriftShop - Auto Rabattcodes",
+    "description": "Name der Erweiterung"
+  },
+  "extDescription": {
+    "message": "Finden und wenden Sie automatisch die besten Rabattcodes an. Clever sparen, bei jedem Einkauf!",
+    "description": "Beschreibung der Erweiterung"
   }
 }
-
-

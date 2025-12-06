@@ -17,7 +17,11 @@
   },
   "codes_available": {
     "message": "$COUNT$ κωδικός(οί) διαθέσιμος(οι)",
-    "placeholders": { "count": { "content": "$1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "no_codes": {
     "message": "Δεν υπάρχουν κωδικοί για αυτή τη σελίδα",
@@ -29,7 +33,11 @@
   },
   "success_rate": {
     "message": "$RATE$% επιτυχία",
-    "placeholders": { "rate": { "content": "$1" } }
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
   },
   "code_applied": {
     "message": "Κωδικός εφαρμόστηκε!",
@@ -81,16 +89,30 @@
   },
   "discount_percent": {
     "message": "$VALUE$% έκπτωση",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "discount_amount": {
     "message": "$VALUE$€ έκπτωση",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "free_shipping": {
     "message": "Δωρεάν αποστολή",
     "description": "Δωρεάν αποστολή"
+  },
+  "extName": {
+    "message": "ThriftShop - Αυτόματοι Κωδικοί Έκπτωσης",
+    "description": "Όνομα επέκτασης"
+  },
+  "extDescription": {
+    "message": "Βρείτε και εφαρμόστε αυτόματα τους καλύτερους κωδικούς έκπτωσης. Εξοικονομήστε έξυπνα, κάθε φορά!",
+    "description": "Περιγραφή επέκτασης"
   }
 }
-
-

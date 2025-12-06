@@ -17,7 +17,11 @@
   },
   "codes_available": {
     "message": "$COUNT$ codice/i disponibile/i",
-    "placeholders": { "count": { "content": "$1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "no_codes": {
     "message": "Nessun codice disponibile per questo sito",
@@ -29,7 +33,11 @@
   },
   "success_rate": {
     "message": "$RATE$% successo",
-    "placeholders": { "rate": { "content": "$1" } }
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
   },
   "code_applied": {
     "message": "Codice applicato!",
@@ -81,16 +89,30 @@
   },
   "discount_percent": {
     "message": "$VALUE$% di sconto",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "discount_amount": {
     "message": "$VALUE$€ di sconto",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "free_shipping": {
     "message": "Spedizione gratuita",
     "description": "Spedizione gratuita"
+  },
+  "extName": {
+    "message": "ThriftShop - Codici Sconto Auto",
+    "description": "Nome dell'estensione"
+  },
+  "extDescription": {
+    "message": "Trova e applica automaticamente i migliori codici sconto. Risparmia smart, ad ogni acquisto!",
+    "description": "Descrizione dell'estensione"
   }
 }
-
-

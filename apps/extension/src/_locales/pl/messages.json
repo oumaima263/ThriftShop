@@ -17,7 +17,11 @@
   },
   "codes_available": {
     "message": "$COUNT$ kod(ów) dostępnych",
-    "placeholders": { "count": { "content": "$1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "no_codes": {
     "message": "Brak kodów dla tej strony",
@@ -29,7 +33,11 @@
   },
   "success_rate": {
     "message": "$RATE$% sukcesu",
-    "placeholders": { "rate": { "content": "$1" } }
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
   },
   "code_applied": {
     "message": "Kod zastosowany!",
@@ -81,16 +89,30 @@
   },
   "discount_percent": {
     "message": "$VALUE$% zniżki",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "discount_amount": {
     "message": "$VALUE$€ zniżki",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "free_shipping": {
     "message": "Darmowa dostawa",
     "description": "Darmowa dostawa"
+  },
+  "extName": {
+    "message": "ThriftShop - Auto Kody Rabatowe",
+    "description": "Nazwa rozszerzenia"
+  },
+  "extDescription": {
+    "message": "Automatycznie znajduj i stosuj najlepsze kody rabatowe. Oszczędzaj mądrze, zawsze!",
+    "description": "Opis rozszerzenia"
   }
 }
-
-

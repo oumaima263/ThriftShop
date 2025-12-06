@@ -17,7 +17,11 @@
   },
   "codes_available": {
     "message": "$COUNT$ kód(ů) k dispozici",
-    "placeholders": { "count": { "content": "$1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "no_codes": {
     "message": "Žádné kódy pro tuto stránku",
@@ -29,7 +33,11 @@
   },
   "success_rate": {
     "message": "$RATE$% úspěch",
-    "placeholders": { "rate": { "content": "$1" } }
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
   },
   "code_applied": {
     "message": "Kód použit!",
@@ -81,16 +89,30 @@
   },
   "discount_percent": {
     "message": "$VALUE$% sleva",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "discount_amount": {
     "message": "$VALUE$€ sleva",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "free_shipping": {
     "message": "Doprava zdarma",
     "description": "Doprava zdarma"
+  },
+  "extName": {
+    "message": "ThriftShop - Auto Slevové Kódy",
+    "description": "Název rozšíření"
+  },
+  "extDescription": {
+    "message": "Automaticky najděte a použijte nejlepší slevové kódy. Šetřete chytře, pokaždé!",
+    "description": "Popis rozšíření"
   }
 }
-
-

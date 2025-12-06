@@ -17,7 +17,11 @@
   },
   "codes_available": {
     "message": "$COUNT$ koodi(a) saatavilla",
-    "placeholders": { "count": { "content": "$1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "no_codes": {
     "message": "Ei koodeja tälle sivustolle",
@@ -29,7 +33,11 @@
   },
   "success_rate": {
     "message": "$RATE$% onnistuminen",
-    "placeholders": { "rate": { "content": "$1" } }
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
   },
   "code_applied": {
     "message": "Koodi käytetty!",
@@ -81,16 +89,30 @@
   },
   "discount_percent": {
     "message": "$VALUE$% alennus",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "discount_amount": {
     "message": "$VALUE$€ alennus",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "free_shipping": {
     "message": "Ilmainen toimitus",
     "description": "Ilmainen toimitus"
+  },
+  "extName": {
+    "message": "ThriftShop - Auto Alennuskoodit",
+    "description": "Laajennuksen nimi"
+  },
+  "extDescription": {
+    "message": "Löydä ja käytä automaattisesti parhaat alennuskoodit. Säästä fiksummin, joka kerta!",
+    "description": "Laajennuksen kuvaus"
   }
 }
-
-

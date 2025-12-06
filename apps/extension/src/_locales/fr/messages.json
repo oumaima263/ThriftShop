@@ -17,7 +17,11 @@
   },
   "codes_available": {
     "message": "$COUNT$ code(s) disponible(s)",
-    "placeholders": { "count": { "content": "$1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "no_codes": {
     "message": "Aucun code disponible pour ce site",
@@ -29,7 +33,11 @@
   },
   "success_rate": {
     "message": "$RATE$% de réussite",
-    "placeholders": { "rate": { "content": "$1" } }
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
   },
   "code_applied": {
     "message": "Code appliqué!",
@@ -81,16 +89,30 @@
   },
   "discount_percent": {
     "message": "$VALUE$% de réduction",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "discount_amount": {
     "message": "$VALUE$€ de réduction",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "free_shipping": {
     "message": "Livraison gratuite",
     "description": "Livraison gratuite"
+  },
+  "extName": {
+    "message": "ThriftShop - Codes Promo Auto",
+    "description": "Nom de l'extension"
+  },
+  "extDescription": {
+    "message": "Trouvez et appliquez automatiquement les meilleurs codes promo. Économisez malin, à chaque achat!",
+    "description": "Description de l'extension"
   }
 }
-
-

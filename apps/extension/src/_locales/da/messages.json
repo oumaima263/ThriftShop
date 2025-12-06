@@ -17,7 +17,11 @@
   },
   "codes_available": {
     "message": "$COUNT$ kode(r) tilgængelige",
-    "placeholders": { "count": { "content": "$1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "no_codes": {
     "message": "Ingen koder tilgængelige for denne side",
@@ -29,7 +33,11 @@
   },
   "success_rate": {
     "message": "$RATE$% succes",
-    "placeholders": { "rate": { "content": "$1" } }
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
   },
   "code_applied": {
     "message": "Kode anvendt!",
@@ -81,16 +89,30 @@
   },
   "discount_percent": {
     "message": "$VALUE$% rabat",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "discount_amount": {
     "message": "$VALUE$€ rabat",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "free_shipping": {
     "message": "Gratis fragt",
     "description": "Gratis fragt"
+  },
+  "extName": {
+    "message": "ThriftShop - Auto Rabatkoder",
+    "description": "Udvidelsesnavn"
+  },
+  "extDescription": {
+    "message": "Find og anvend automatisk de bedste rabatkoder. Spar smart, hver gang!",
+    "description": "Udvidelsens beskrivelse"
   }
 }
-
-

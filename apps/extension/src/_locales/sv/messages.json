@@ -17,7 +17,11 @@
   },
   "codes_available": {
     "message": "$COUNT$ kod(er) tillgängliga",
-    "placeholders": { "count": { "content": "$1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "no_codes": {
     "message": "Inga koder tillgängliga för denna sida",
@@ -29,7 +33,11 @@
   },
   "success_rate": {
     "message": "$RATE$% framgång",
-    "placeholders": { "rate": { "content": "$1" } }
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
   },
   "code_applied": {
     "message": "Kod tillämpad!",
@@ -81,16 +89,30 @@
   },
   "discount_percent": {
     "message": "$VALUE$% rabatt",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "discount_amount": {
     "message": "$VALUE$€ rabatt",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "free_shipping": {
     "message": "Fri frakt",
     "description": "Fri frakt"
+  },
+  "extName": {
+    "message": "ThriftShop - Auto Rabattkoder",
+    "description": "Tilläggets namn"
+  },
+  "extDescription": {
+    "message": "Hitta och tillämpa automatiskt de bästa rabattkoderna. Spara smart, varje gång!",
+    "description": "Tilläggets beskrivning"
   }
 }
-
-

@@ -17,7 +17,11 @@
   },
   "codes_available": {
     "message": "$COUNT$ kód elérhető",
-    "placeholders": { "count": { "content": "$1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "no_codes": {
     "message": "Nincs elérhető kód ehhez az oldalhoz",
@@ -29,7 +33,11 @@
   },
   "success_rate": {
     "message": "$RATE$% siker",
-    "placeholders": { "rate": { "content": "$1" } }
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
   },
   "code_applied": {
     "message": "Kód alkalmazva!",
@@ -81,16 +89,30 @@
   },
   "discount_percent": {
     "message": "$VALUE$% kedvezmény",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "discount_amount": {
     "message": "$VALUE$€ kedvezmény",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "free_shipping": {
     "message": "Ingyenes szállítás",
     "description": "Ingyenes szállítás"
+  },
+  "extName": {
+    "message": "ThriftShop - Auto Kuponkódok",
+    "description": "Bővítmény neve"
+  },
+  "extDescription": {
+    "message": "Automatikusan megtalálja és alkalmazza a legjobb kuponkódokat. Spórolj okosan, mindig!",
+    "description": "Bővítmény leírása"
   }
 }
-
-

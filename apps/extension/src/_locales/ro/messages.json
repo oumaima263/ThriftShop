@@ -17,7 +17,11 @@
   },
   "codes_available": {
     "message": "$COUNT$ cod(uri) disponibil(e)",
-    "placeholders": { "count": { "content": "$1" } }
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   },
   "no_codes": {
     "message": "Niciun cod disponibil pentru acest site",
@@ -29,7 +33,11 @@
   },
   "success_rate": {
     "message": "$RATE$% succes",
-    "placeholders": { "rate": { "content": "$1" } }
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
   },
   "code_applied": {
     "message": "Cod aplicat!",
@@ -81,16 +89,30 @@
   },
   "discount_percent": {
     "message": "$VALUE$% reducere",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "discount_amount": {
     "message": "$VALUE$€ reducere",
-    "placeholders": { "value": { "content": "$1" } }
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   },
   "free_shipping": {
     "message": "Transport gratuit",
     "description": "Transport gratuit"
+  },
+  "extName": {
+    "message": "ThriftShop - Coduri Promo Auto",
+    "description": "Numele extensiei"
+  },
+  "extDescription": {
+    "message": "Găsiți și aplicați automat cele mai bune coduri promoționale. Economisește inteligent, mereu!",
+    "description": "Descrierea extensiei"
   }
 }
-
-
