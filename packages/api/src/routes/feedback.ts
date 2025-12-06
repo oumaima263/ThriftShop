@@ -8,7 +8,12 @@
 import { Router } from 'express';
 import { prisma } from '@dealdrop/database';
 
-export const feedbackRouter = Router();
+export const feedbackRouter: Router = Router();
+
+interface FeedbackItem {
+  worked: boolean;
+  discountReceived?: number | null;
+}
 
 /**
  * POST /api/feedback
@@ -74,7 +79,7 @@ feedbackRouter.post('/', async (req, res, next) => {
       select: { worked: true },
     });
 
-    const workedCount = allFeedback.filter(f => f.worked).length;
+    const workedCount = allFeedback.filter((f: { worked: boolean }) => f.worked).length;
     const successRate = allFeedback.length > 0 
       ? workedCount / allFeedback.length 
       : 0;
@@ -148,16 +153,16 @@ feedbackRouter.get('/code/:codeId', async (req, res, next) => {
       select: { worked: true, discountReceived: true },
     });
 
-    const workedCount = allFeedback.filter(f => f.worked).length;
+    const workedCount = allFeedback.filter((f: FeedbackItem) => f.worked).length;
     const avgDiscount = allFeedback
-      .filter(f => f.discountReceived)
-      .reduce((sum, f) => sum + (f.discountReceived || 0), 0) / 
-      (allFeedback.filter(f => f.discountReceived).length || 1);
+      .filter((f: FeedbackItem) => f.discountReceived)
+      .reduce((sum: number, f: FeedbackItem) => sum + (f.discountReceived || 0), 0) / 
+      (allFeedback.filter((f: FeedbackItem) => f.discountReceived).length || 1);
 
     res.json({
       success: true,
       data: {
-        feedback: feedback.map(f => ({
+        feedback: feedback.map((f: typeof feedback[0]) => ({
           id: f.id,
           worked: f.worked,
           feedbackType: f.feedbackType,
@@ -247,7 +252,7 @@ feedbackRouter.get('/stats', async (req, res, next) => {
       data: {
         totalFeedback,
         feedbackLast24h: recentFeedback,
-        topContributors: topContributors.map(u => ({
+        topContributors: topContributors.map((u: { name: string | null; reputation: number; tier: string; _count: { feedback: number } }) => ({
           name: u.name || 'Anonymous',
           reputation: u.reputation,
           tier: u.tier,

@@ -129,7 +129,7 @@ export async function getCodesForAutoApply(
       discountValue: code.discountValue,
       description: code.description || undefined,
       successRate: code.successRate,
-      isFirstTimeOnly: code.isFirstTimeOnly,
+      isFirstTimeOnly: code.isFirstTimeOnly ?? false,
       terms: code.terms || undefined,
     })),
     merchant: {

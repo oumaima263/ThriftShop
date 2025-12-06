@@ -18,7 +18,13 @@ import {
   linkMerchantToAffiliate,
 } from '../services/affiliateService';
 
-export const affiliateRouter = Router();
+export const affiliateRouter: Router = Router();
+
+interface AffiliateNetwork {
+  name: string;
+  isRegistered?: boolean;
+  isActive?: boolean;
+}
 
 /**
  * POST /api/affiliate/click
@@ -127,8 +133,8 @@ affiliateRouter.get('/networks', async (req, res) => {
     select: { name: true, isActive: true, publisherId: true },
   });
 
-  const networksWithStatus = networks.map(network => {
-    const registered = registeredNetworks.find(n => n.name === network.name);
+  const networksWithStatus = networks.map((network: AffiliateNetwork) => {
+    const registered = registeredNetworks.find((n: { name: string }) => n.name === network.name);
     return {
       ...network,
       isRegistered: !!registered?.publisherId,

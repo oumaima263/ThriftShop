@@ -8,7 +8,7 @@ import { Router } from 'express';
 import { getPublicStats } from '../services/analytics';
 import { getRankingExplanation } from '../services/codeRanking';
 
-export const analyticsRouter = Router();
+export const analyticsRouter: Router = Router();
 
 /**
  * GET /api/analytics/public

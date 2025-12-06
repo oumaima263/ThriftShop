@@ -5,7 +5,7 @@
 import { Router } from 'express';
 import { prisma } from '@dealdrop/database';
 
-export const merchantsRouter = Router();
+export const merchantsRouter: Router = Router();
 
 /**
  * GET /api/merchants
@@ -55,7 +55,7 @@ merchantsRouter.get('/', async (req, res, next) => {
 
     res.json({
       success: true,
-      data: merchants.map(m => ({
+      data: merchants.map((m: typeof merchants[0]) => ({
         id: m.id,
         name: m.name,
         slug: m.slug,
@@ -124,7 +124,7 @@ merchantsRouter.get('/:slug', async (req, res, next) => {
         description: merchant.description,
         category: merchant.category,
         countries: merchant.countries,
-        codes: merchant.promoCodes.map(c => ({
+        codes: merchant.promoCodes.map((c: typeof merchant.promoCodes[0]) => ({
           id: c.id,
           code: c.code,
           discountType: c.discountType,

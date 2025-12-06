@@ -9,7 +9,7 @@
  */
 
 import 'dotenv/config';
-import express from 'express';
+import express, { Application } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import { codesRouter } from './routes/codes';
@@ -20,7 +20,7 @@ import { analyticsRouter } from './routes/analytics';
 import { errorHandler } from './middleware/errorHandler';
 import { rateLimiter } from './middleware/rateLimiter';
 
-const app = express();
+const app: Application = express();
 const PORT = process.env.API_PORT || 3001;
 
 // Security middleware

@@ -16,10 +16,16 @@
 
 import { prisma } from '@dealdrop/database';
 
-interface CodeWithMetrics {
+// Extended type for codes with related data from Prisma queries
+// Using 'any' for flexibility with Prisma's dynamic return types
+type CodeWithMetrics = {
   id: string;
+  code: string;
   discountType: string;
   discountValue: number;
+  currency?: string | null;
+  minPurchase?: number | null;
+  maxDiscount?: number | null;
   successRate: number;
   qualityScore: number;
   verificationStatus: string;
@@ -29,10 +35,32 @@ interface CodeWithMetrics {
   publishedAt: Date | null;
   discoveredAt: Date;
   validUntil: Date | null;
+  validFrom?: Date | null;
   isExclusive: boolean;
-  feedback?: { worked: boolean }[];
-  merchant?: { hasAffiliateProgram: boolean };
-}
+  isStackable?: boolean;
+  isFirstTimeOnly?: boolean;
+  requiresAccount?: boolean;
+  description?: string | null;
+  terms?: string | null;
+  source?: string;
+  sourceInfluencer?: string | null;
+  sourcePlatform?: string | null;
+  lastVerified?: Date | null;
+  feedback?: Array<{ worked: boolean; createdAt?: Date }>;
+  merchant?: {
+    id?: string;
+    name?: string;
+    slug?: string;
+    domain?: string;
+    logo?: string | null;
+    hasAffiliateProgram?: boolean;
+  };
+  _count?: {
+    feedback?: number;
+    usages?: number;
+  };
+  [key: string]: unknown; // Allow additional properties from Prisma
+};
 
 // Ranking weights - NOT including affiliate status
 const WEIGHTS = {

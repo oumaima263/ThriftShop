@@ -5,13 +5,13 @@
  * Affiliate status is always disclosed transparently.
  */
 
-import { Router } from 'express';
+import { Router, Request, Response, NextFunction } from 'express';
 import { prisma } from '@dealdrop/database';
 import { calculateQualityScore, sortCodesByUserBenefit } from '../services/codeRanking';
 import { validateCode } from '../services/codeValidation';
 import { trackUsage } from '../services/analytics';
 
-export const codesRouter = Router();
+export const codesRouter: Router = Router();
 
 /**
  * GET /api/codes
@@ -98,13 +98,13 @@ codesRouter.get('/', async (req, res, next) => {
     const transformedCodes = sortedCodes.map(code => ({
       id: code.id,
       code: code.code,
-      merchant: {
+      merchant: code.merchant ? {
         id: code.merchant.id,
         name: code.merchant.name,
         slug: code.merchant.slug,
         domain: code.merchant.domain,
         logo: code.merchant.logo,
-      },
+      } : null,
       discount: {
         type: code.discountType,
         value: code.discountValue,
@@ -133,20 +133,20 @@ codesRouter.get('/', async (req, res, next) => {
       },
       // TRANSPARENCY: Clear affiliate disclosure
       affiliate: {
-        isAffiliateLink: code.merchant.hasAffiliateProgram,
-        disclosure: code.merchant.hasAffiliateProgram
+        isAffiliateLink: code.merchant?.hasAffiliateProgram ?? false,
+        disclosure: code.merchant?.hasAffiliateProgram
           ? 'This is an affiliate link. DealDrop may earn a commission at no extra cost to you.'
           : 'This is NOT an affiliate link. We share this code purely because it benefits you.',
       },
       // PUBLIC feedback visibility
       feedback: {
         successRate: code.successRate,
-        totalReports: code._count.feedback,
-        recentFeedback: code.feedback.slice(0, 5).map(f => ({
+        totalReports: code._count?.feedback ?? 0,
+        recentFeedback: (code.feedback ?? []).slice(0, 5).map((f: { worked: boolean; createdAt?: Date }) => ({
           worked: f.worked,
-          when: getRelativeTime(f.createdAt),
+          when: f.createdAt ? getRelativeTime(f.createdAt) : 'unknown',
         })),
-        usageCount: code._count.usages,
+        usageCount: code._count?.usages ?? 0,
       },
       quality: {
         score: code.qualityScore,
@@ -246,8 +246,8 @@ codesRouter.get('/merchant/:domain', async (req, res, next) => {
           validUntil: code.validUntil,
           // Transparent feedback
           feedbackSummary: {
-            worked: code.feedback.filter(f => f.worked).length,
-            didNotWork: code.feedback.filter(f => !f.worked).length,
+            worked: (code.feedback ?? []).filter((f: { worked: boolean }) => f.worked).length,
+            didNotWork: (code.feedback ?? []).filter((f: { worked: boolean }) => !f.worked).length,
           },
         })),
         merchant: {
@@ -323,11 +323,11 @@ codesRouter.get('/:id', async (req, res, next) => {
         publicFeedback: {
           summary: {
             totalReports: code.feedback.length,
-            worked: code.feedback.filter(f => f.worked).length,
-            didNotWork: code.feedback.filter(f => !f.worked).length,
+            worked: code.feedback.filter((f: { worked: boolean }) => f.worked).length,
+            didNotWork: code.feedback.filter((f: { worked: boolean }) => !f.worked).length,
             successRate: code.successRate,
           },
-          recent: code.feedback.map(f => ({
+          recent: code.feedback.map((f: { worked: boolean; comment: string | null; createdAt: Date; user?: { reputation: number } | null }) => ({
             worked: f.worked,
             comment: f.comment,
             when: getRelativeTime(f.createdAt),
