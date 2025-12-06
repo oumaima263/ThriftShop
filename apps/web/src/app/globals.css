@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ThriftShop Global Styles */
+/* "Where Coupons Are King!" */
+
+:root {
+  --brand-purple: #8B5CF6;
+  --brand-teal: #14B8A6;
+  --ticket-gold: #D4A84B;
+  --ticket-cream: #F5E6D3;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1A1A2E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Coupon ticket style */
+.coupon-ticket {
+  @apply relative bg-gradient-to-br from-ticket-cream to-ticket-cream-dark;
+  @apply border-2 border-dashed border-ticket-gold rounded-xl;
+  @apply text-ticket-brown;
+}
+
+.coupon-ticket::before,
+.coupon-ticket::after {
+  content: '';
+  @apply absolute w-5 h-5 bg-dark-bg rounded-full;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.coupon-ticket::before {
+  left: -12px;
+  border-right: 2px dashed var(--ticket-gold);
+}
+
+.coupon-ticket::after {
+  right: -12px;
+  border-left: 2px dashed var(--ticket-gold);
+}
+
+/* Promo code display */
+.promo-code {
+  @apply font-mono font-bold tracking-wider;
+  @apply bg-brand-purple/10 text-brand-purple;
+  @apply px-3 py-1 rounded border border-brand-purple/20;
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-clip-text text-transparent;
+  @apply bg-gradient-to-r from-brand-purple to-brand-teal;
+}
+
+/* Glow effects */
+.glow-purple {
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.3);
+}
+
+.glow-teal {
+  box-shadow: 0 0 30px rgba(20, 184, 166, 0.3);
+}
+
+.glow-gold {
+  box-shadow: 0 0 30px rgba(212, 168, 75, 0.3);
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-brand-purple hover:bg-brand-purple-dark;
+  @apply text-white font-semibold px-6 py-3 rounded-lg;
+  @apply transition-all duration-200;
+  @apply hover:scale-105 active:scale-95;
+}
+
+.btn-secondary {
+  @apply bg-dark-surface border border-dark-border;
+  @apply text-white font-semibold px-6 py-3 rounded-lg;
+  @apply hover:border-brand-purple transition-all duration-200;
+}
+
+/* Card styles */
+.card {
+  @apply bg-dark-surface border border-dark-border rounded-2xl;
+  @apply transition-all duration-200;
+  @apply hover:border-brand-purple/50;
+}
+
+/* Success rate bar */
+.success-bar {
+  @apply h-2 rounded-full bg-dark-border overflow-hidden;
+}
+
+.success-bar-fill {
+  @apply h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-400;
+  transition: width 0.5s ease-out;
+}
+
+/* Animated hand icon */
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+.wave-hand {
+  animation: wave 1.5s ease-in-out infinite;
+  transform-origin: 70% 70%;
+}
+
+/* Stagger animation for lists */
+.stagger-item {
+  animation: slide-up 0.5s ease-out forwards;
+  opacity: 0;
+}
+
+.stagger-item:nth-child(1) { animation-delay: 0.1s; }
+.stagger-item:nth-child(2) { animation-delay: 0.2s; }
+.stagger-item:nth-child(3) { animation-delay: 0.3s; }
+.stagger-item:nth-child(4) { animation-delay: 0.4s; }
+.stagger-item:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+

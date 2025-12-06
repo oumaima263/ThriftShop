@@ -1,0 +1,47 @@
+{
+  "tabs": {
+    "home": "Home",
+    "stores": "Stores",
+    "search": "Search",
+    "favorites": "Favorites",
+    "profile": "Profile"
+  },
+  "home": {
+    "welcome": "Hello! 👋",
+    "subtitle": "Find the best promo codes across Europe",
+    "saved": "Total Saved",
+    "codesUsed": "Codes Used",
+    "featuredCodes": "Featured Codes",
+    "categories": "Categories"
+  },
+  "common": {
+    "copy": "Copy",
+    "copied": "Copied!",
+    "seeAll": "See all",
+    "codes": "codes",
+    "successRate": "success",
+    "uses": "uses"
+  },
+  "search": {
+    "placeholder": "Search stores or codes...",
+    "emptyTitle": "Search for deals",
+    "emptySubtitle": "Find promo codes for your favorite stores"
+  },
+  "favorites": {
+    "emptyTitle": "No favorites yet",
+    "emptySubtitle": "Save your favorite stores to quickly access their codes"
+  },
+  "profile": {
+    "totalSaved": "Total Saved",
+    "codesUsed": "Codes Used",
+    "tier": "Tier",
+    "settings": "Settings",
+    "language": "Language",
+    "notifications": "Notifications",
+    "help": "Help & Support",
+    "privacy": "Privacy Policy",
+    "about": "About DealDrop"
+  }
+}
+
+

@@ -1,0 +1,82 @@
+# ThriftShop Local Development Stack
+# Usage: docker-compose up -d
+# Domain: thriftshop.me
+
+version: '3.8'
+
+services:
+  # ============================================
+  # PostgreSQL Database
+  # ============================================
+  postgres:
+    image: postgres:15-alpine
+    container_name: thriftshop-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: thriftshop
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-thriftshop_secret}
+      POSTGRES_DB: thriftshop
+    ports:
+      - "127.0.0.1:5432:5432"  # Only accessible from localhost
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dealdrop"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================
+  # Redis (Caching & Queues)
+  # ============================================
+  redis:
+    image: redis:7-alpine
+    container_name: thriftshop-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"  # Only accessible from localhost
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================
+  # Adminer (Database GUI)
+  # ============================================
+  adminer:
+    image: adminer:latest
+    container_name: thriftshop-adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+      ADMINER_DESIGN: dracula
+
+  # ============================================
+  # Redis Commander (Redis GUI)
+  # ============================================
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: thriftshop-redis-gui
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
+    environment:
+      REDIS_HOSTS: local:redis:6379
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  default:
+    name: thriftshop-network
+

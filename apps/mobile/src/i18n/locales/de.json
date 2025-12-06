@@ -1,0 +1,47 @@
+{
+  "tabs": {
+    "home": "Start",
+    "stores": "Shops",
+    "search": "Suche",
+    "favorites": "Favoriten",
+    "profile": "Profil"
+  },
+  "home": {
+    "welcome": "Hallo! 👋",
+    "subtitle": "Finden Sie die besten Gutscheincodes in Europa",
+    "saved": "Gespart",
+    "codesUsed": "Codes verwendet",
+    "featuredCodes": "Empfohlene Codes",
+    "categories": "Kategorien"
+  },
+  "common": {
+    "copy": "Kopieren",
+    "copied": "Kopiert!",
+    "seeAll": "Alle anzeigen",
+    "codes": "Codes",
+    "successRate": "Erfolg",
+    "uses": "Nutzungen"
+  },
+  "search": {
+    "placeholder": "Shops oder Codes suchen...",
+    "emptyTitle": "Nach Angeboten suchen",
+    "emptySubtitle": "Finden Sie Gutscheincodes für Ihre Lieblingsshops"
+  },
+  "favorites": {
+    "emptyTitle": "Noch keine Favoriten",
+    "emptySubtitle": "Speichern Sie Ihre Lieblingsshops, um schnell auf deren Codes zuzugreifen"
+  },
+  "profile": {
+    "totalSaved": "Insgesamt gespart",
+    "codesUsed": "Codes verwendet",
+    "tier": "Stufe",
+    "settings": "Einstellungen",
+    "language": "Sprache",
+    "notifications": "Benachrichtigungen",
+    "help": "Hilfe & Support",
+    "privacy": "Datenschutz",
+    "about": "Über DealDrop"
+  }
+}
+
+

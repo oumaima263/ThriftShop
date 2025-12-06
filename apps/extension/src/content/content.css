@@ -1,0 +1,220 @@
+/* DealDrop Content Script Styles */
+
+#dealdrop-container {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  margin-top: 12px;
+  z-index: 999999;
+}
+
+.dealdrop-widget {
+  background: #0f0f23;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  max-width: 320px;
+}
+
+.dealdrop-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  cursor: pointer;
+}
+
+.dealdrop-logo {
+  font-size: 18px;
+}
+
+.dealdrop-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  flex: 1;
+}
+
+.dealdrop-badge {
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.dealdrop-toggle {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 10px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.dealdrop-body {
+  max-height: 300px;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.dealdrop-body.collapsed {
+  max-height: 0;
+}
+
+.dealdrop-codes {
+  padding: 8px;
+}
+
+.dealdrop-code {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: #1a1a2e;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  margin-bottom: 6px;
+}
+
+.dealdrop-code:last-child {
+  margin-bottom: 0;
+}
+
+.dealdrop-code-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dealdrop-code-value {
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: #6366f1;
+}
+
+.dealdrop-code-discount {
+  font-size: 12px;
+  font-weight: 600;
+  color: #10b981;
+}
+
+.dealdrop-code-rate {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+.dealdrop-apply-btn {
+  padding: 6px 14px;
+  background: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dealdrop-apply-btn:hover {
+  background: #4f46e5;
+}
+
+.dealdrop-apply-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.dealdrop-apply-btn.success {
+  background: #10b981;
+}
+
+.dealdrop-apply-btn.failed {
+  background: #ef4444;
+}
+
+.dealdrop-footer {
+  padding: 8px 12px;
+  border-top: 1px solid #334155;
+  text-align: center;
+}
+
+.dealdrop-footer a {
+  font-size: 10px;
+  color: #94a3b8;
+  text-decoration: none;
+}
+
+.dealdrop-footer a:hover {
+  color: #6366f1;
+}
+
+/* Success Notification */
+#dealdrop-notification {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999999;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.dealdrop-success {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+  color: white;
+}
+
+.dealdrop-icon {
+  font-size: 24px;
+}
+
+.dealdrop-message {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dealdrop-message strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dealdrop-message span {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.dealdrop-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.dealdrop-close:hover {
+  opacity: 1;
+}
+
+

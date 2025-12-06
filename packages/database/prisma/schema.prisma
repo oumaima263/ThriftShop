@@ -1,0 +1,827 @@
+// DealDrop Database Schema
+// Comprehensive promo code discovery, evaluation & affiliate management for Europe
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// MERCHANTS & BRANDS
+// ============================================
+
+model Merchant {
+  id              String   @id @default(cuid())
+  name            String
+  slug            String   @unique
+  domain          String   @unique
+  alternativeDomains String[] // Other domains for same merchant
+  logo            String?
+  description     String?
+  category        Category @relation(fields: [categoryId], references: [id])
+  categoryId      String
+  countries       String[] // EU country codes: ["FR", "DE", "ES", ...]
+  isActive        Boolean  @default(true)
+  
+  // Contact info for direct partnerships
+  contactEmail    String?
+  contactName     String?
+  
+  // Affiliate program info
+  affiliateNetwork  AffiliateNetwork?  @relation(fields: [affiliateNetworkId], references: [id])
+  affiliateNetworkId String?
+  affiliateProgramId String?           // ID in the affiliate network
+  commissionRate    Float?             // Average commission %
+  cookieDuration    Int?               // Days
+  hasAffiliateProgram Boolean @default(false)
+  affiliateStatus   AffiliateStatus @default(NOT_APPLIED)
+  
+  // Merchant behavior tracking
+  typicalCodeDuration Int?             // Average days codes last
+  acceptsStackedCodes Boolean @default(false)
+  hasFirstTimeOffers  Boolean @default(false)
+  
+  // Relations
+  promoCodes      PromoCode[]
+  affiliateLinks  AffiliateLink[]
+  analytics       MerchantAnalytics[]
+  scrapingConfigs ScrapingConfig[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([slug])
+  @@index([domain])
+  @@index([categoryId])
+}
+
+enum AffiliateStatus {
+  NOT_APPLIED
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+model Category {
+  id          String     @id @default(cuid())
+  name        String
+  slug        String     @unique
+  icon        String?
+  color       String?    // Hex color for UI
+  parentId    String?
+  parent      Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children    Category[] @relation("CategoryHierarchy")
+  merchants   Merchant[]
+  
+  // Translations
+  translations CategoryTranslation[]
+  
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model CategoryTranslation {
+  id          String   @id @default(cuid())
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  locale      String   // "fr", "de", "es", etc.
+  name        String
+  
+  @@unique([categoryId, locale])
+}
+
+// ============================================
+// PROMO CODES - Enhanced with Quality Metrics
+// ============================================
+
+model PromoCode {
+  id              String    @id @default(cuid())
+  code            String
+  merchant        Merchant  @relation(fields: [merchantId], references: [id])
+  merchantId      String
+  
+  // Discount info
+  discountType    DiscountType
+  discountValue   Float           // Percentage or fixed amount
+  currency        String?         // For fixed amounts: "EUR", "GBP", etc.
+  minPurchase     Float?
+  maxDiscount     Float?
+  
+  // Validity
+  validFrom       DateTime?
+  validUntil      DateTime?
+  isActive        Boolean   @default(true)
+  
+  // ============================================
+  // SOURCE TRACKING (Multiple sources possible)
+  // ============================================
+  source          CodeSource
+  sourceUrl       String?
+  sourceInfluencer String?        // YouTube channel, TikTok handle, etc.
+  sourceContext   String?         // "youtube_video", "tiktok_post", "website", etc.
+  sourcePlatform  String?         // Specific platform name
+  
+  // For user-submitted codes
+  submittedBy     User?     @relation("SubmittedCodes", fields: [submittedById], references: [id])
+  submittedById   String?
+  
+  // For email/newsletter sourced codes
+  emailSource     String?         // Newsletter name or sender
+  
+  // For podcast sourced codes
+  podcastName     String?
+  podcastEpisode  String?
+  
+  // For direct merchant codes
+  isDirectFromMerchant Boolean @default(false)
+  merchantContactName  String?
+  
+  // ============================================
+  // VERIFICATION & QUALITY METRICS
+  // ============================================
+  lastVerified    DateTime?
+  verificationStatus VerificationStatus @default(PENDING)
+  
+  // Success tracking
+  successCount    Int       @default(0)
+  failCount       Int       @default(0)
+  successRate     Float     @default(0)
+  
+  // Click/engagement tracking
+  viewCount       Int       @default(0)
+  clickCount      Int       @default(0)
+  copyCount       Int       @default(0)
+  
+  // Quality score (0-100) - Calculated from multiple factors
+  qualityScore    Float     @default(50)
+  
+  // Testing results
+  lastTestResult  TestResult?
+  lastTestDate    DateTime?
+  testCount       Int       @default(0)
+  
+  // Time-based metrics
+  discoveredAt    DateTime  @default(now())
+  publishedAt     DateTime?
+  expiryDetectedAt DateTime?
+  
+  // Processing status
+  processingStatus ProcessingStatus @default(DISCOVERED)
+  rejectionReason  String?
+  
+  // ============================================
+  // CODE CONDITIONS & RESTRICTIONS
+  // ============================================
+  description     String?
+  terms           String?
+  isExclusive     Boolean   @default(false)
+  isStackable     Boolean   @default(false)
+  isFirstTimeOnly Boolean   @default(false)
+  
+  // Product/category restrictions
+  applicableProducts   String[]  // Product IDs or names
+  applicableCategories String[]  // Category slugs
+  excludedProducts     String[]
+  excludedCategories   String[]
+  
+  // Geographic restrictions
+  applicableCountries  String[]  // Empty = all countries
+  excludedCountries    String[]
+  
+  // User restrictions
+  requiresAccount      Boolean   @default(false)
+  requiresNewsletter   Boolean   @default(false)
+  
+  // ============================================
+  // RELATIONS
+  // ============================================
+  usages          CodeUsage[]
+  feedback        CodeFeedback[]
+  testResults     CodeTestResult[]
+  translations    PromoCodeTranslation[]
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@unique([code, merchantId])
+  @@index([merchantId])
+  @@index([source])
+  @@index([isActive])
+  @@index([validUntil])
+  @@index([verificationStatus])
+  @@index([qualityScore])
+  @@index([processingStatus])
+  @@index([discoveredAt])
+}
+
+model PromoCodeTranslation {
+  id          String    @id @default(cuid())
+  promoCodeId String
+  promoCode   PromoCode @relation(fields: [promoCodeId], references: [id], onDelete: Cascade)
+  locale      String
+  description String?
+  terms       String?
+  
+  @@unique([promoCodeId, locale])
+}
+
+enum DiscountType {
+  PERCENTAGE
+  FIXED_AMOUNT
+  FREE_SHIPPING
+  FREE_GIFT
+  BUY_X_GET_Y
+  CASHBACK
+  POINTS_MULTIPLIER
+  OTHER
+}
+
+enum CodeSource {
+  // Digital channels
+  WEBSITE_SCRAPE        // RetailMeNot, Groupon, coupon sites
+  BRAND_WEBSITE         // Official brand website
+  BRAND_BLOG            // Brand's blog
+  EMAIL_NEWSLETTER      // Email newsletters
+  
+  // Social media
+  YOUTUBE               // YouTube influencer codes
+  TIKTOK                // TikTok creator codes
+  INSTAGRAM             // Instagram influencer codes
+  TWITTER               // Twitter/X posts
+  FACEBOOK              // Facebook posts/groups
+  
+  // Audio/Video
+  PODCAST               // Podcast sponsor codes
+  STREAMING             // Twitch, etc.
+  
+  // Direct sources
+  MERCHANT_DIRECT       // Direct from merchant contact
+  AFFILIATE_NETWORK     // From affiliate dashboard
+  PARTNERSHIP           // Official partnership
+  
+  // Community
+  USER_SUBMITTED        // Submitted by DealDrop users
+  COMMUNITY_FORUM       // Reddit, forums, etc.
+  
+  // Discovery
+  HIDDEN_CODE           // Found through analysis/testing
+  BROWSER_EXTENSION     // Discovered via extension users
+  
+  OTHER
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  EXPIRED
+  INVALID
+  PARTIAL           // Works for some users/products
+  CONDITIONAL       // Works with specific conditions
+}
+
+enum ProcessingStatus {
+  DISCOVERED        // Just found
+  EVALUATING        // Being reviewed
+  TESTING           // Being tested
+  APPROVED          // Ready for publication
+  PUBLISHED         // Live on site
+  REJECTED          // Did not pass quality
+  EXPIRED           // Past expiry date
+  DEACTIVATED       // Manually deactivated
+}
+
+enum TestResult {
+  SUCCESS
+  FAILURE
+  PARTIAL
+  ERROR
+  TIMEOUT
+}
+
+// ============================================
+// CODE TESTING & QUALITY ASSURANCE
+// ============================================
+
+model CodeTestResult {
+  id              String    @id @default(cuid())
+  promoCode       PromoCode @relation(fields: [promoCodeId], references: [id], onDelete: Cascade)
+  promoCodeId     String
+  
+  testType        TestType
+  result          TestResult
+  
+  // Test details
+  testedOn        String?          // Website/page tested on
+  cartValue       Float?           // Cart value used in test
+  discountApplied Float?           // Actual discount received
+  errorMessage    String?          // Error if failed
+  screenshot      String?          // Screenshot URL for proof
+  
+  // Environment
+  country         String?
+  browser         String?
+  deviceType      String?
+  
+  testedAt        DateTime  @default(now())
+  testedBy        String?          // "system", "manual", user ID
+
+  @@index([promoCodeId])
+  @@index([testedAt])
+}
+
+enum TestType {
+  AUTOMATED         // Automated browser test
+  MANUAL            // Manual team test
+  USER_REPORTED     // User feedback
+  EXTENSION_AUTO    // Auto-test via extension
+}
+
+// ============================================
+// USER FEEDBACK SYSTEM
+// ============================================
+
+model CodeFeedback {
+  id              String    @id @default(cuid())
+  promoCode       PromoCode @relation(fields: [promoCodeId], references: [id], onDelete: Cascade)
+  promoCodeId     String
+  user            User      @relation(fields: [userId], references: [id])
+  userId          String
+  
+  // Feedback type
+  feedbackType    FeedbackType
+  
+  // Details
+  worked          Boolean
+  discountReceived Float?
+  comment         String?
+  
+  // Context
+  orderValue      Float?
+  productCategory String?
+  country         String?
+  
+  // Helpfulness voting
+  helpfulCount    Int       @default(0)
+  notHelpfulCount Int       @default(0)
+  
+  createdAt       DateTime  @default(now())
+
+  @@index([promoCodeId])
+  @@index([userId])
+}
+
+enum FeedbackType {
+  WORKED
+  DID_NOT_WORK
+  EXPIRED
+  WRONG_CONDITIONS
+  PARTIAL_SUCCESS
+  OTHER
+}
+
+// ============================================
+// SCRAPING CONFIGURATION
+// ============================================
+
+model ScrapingConfig {
+  id              String   @id @default(cuid())
+  name            String
+  type            ScraperType
+  
+  // Target configuration
+  url             String?
+  merchantId      String?
+  merchant        Merchant? @relation(fields: [merchantId], references: [id])
+  
+  // Scraping rules
+  selectors       Json?            // CSS selectors for scraping
+  patterns        Json?            // Regex patterns for code extraction
+  
+  // Schedule
+  schedule        String           // Cron expression
+  priority        Int      @default(5) // 1-10, higher = more frequent
+  isActive        Boolean  @default(true)
+  
+  // Rate limiting
+  minDelayMs      Int      @default(1000)
+  maxDelayMs      Int      @default(5000)
+  maxRequestsPerHour Int   @default(60)
+  
+  // Stats
+  lastRun         DateTime?
+  lastSuccess     DateTime?
+  lastError       String?
+  codesFound      Int      @default(0)
+  totalRuns       Int      @default(0)
+  successRate     Float    @default(0)
+  
+  // Credentials (encrypted)
+  credentials     Json?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([type])
+  @@index([isActive])
+}
+
+model ScrapingRun {
+  id              String   @id @default(cuid())
+  configId        String?
+  type            ScraperType
+  
+  // Run details
+  startedAt       DateTime @default(now())
+  completedAt     DateTime?
+  status          RunStatus @default(RUNNING)
+  
+  // Results
+  codesDiscovered Int      @default(0)
+  codesNew        Int      @default(0)
+  codesDuplicate  Int      @default(0)
+  codesRejected   Int      @default(0)
+  
+  // Errors
+  errorCount      Int      @default(0)
+  errors          Json?
+  
+  // Metadata
+  pagesScraped    Int      @default(0)
+  bytesProcessed  Int      @default(0)
+
+  @@index([startedAt])
+  @@index([status])
+}
+
+enum ScraperType {
+  // Websites
+  COUPON_SITE           // Generic coupon aggregator
+  BRAND_WEBSITE         // Official brand site
+  BRAND_BLOG            // Brand blog
+  FORUM                 // Reddit, forums
+  
+  // Social media
+  YOUTUBE_CHANNEL
+  YOUTUBE_VIDEO
+  YOUTUBE_SEARCH
+  TIKTOK_PROFILE
+  TIKTOK_HASHTAG
+  INSTAGRAM_PROFILE
+  INSTAGRAM_HASHTAG
+  TWITTER_PROFILE
+  TWITTER_SEARCH
+  
+  // Email
+  EMAIL_INBOX           // Monitoring email newsletters
+  RSS_FEED
+  
+  // API
+  AFFILIATE_API         // Affiliate network API
+  MERCHANT_API          // Direct merchant API
+  
+  // Other
+  PODCAST_FEED
+  BROWSER_EXTENSION
+}
+
+enum RunStatus {
+  RUNNING
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+// ============================================
+// AFFILIATE NETWORKS & TRACKING
+// ============================================
+
+model AffiliateNetwork {
+  id              String   @id @default(cuid())
+  name            String   @unique // "CJ", "AWIN", "ShareASale", "Rakuten", "TradeDoubler"
+  slug            String   @unique
+  
+  // API configuration
+  apiEndpoint     String?
+  apiVersion      String?
+  apiKey          String?  // Encrypted
+  apiSecret       String?  // Encrypted
+  publisherId     String?  // Our publisher ID
+  
+  isActive        Boolean  @default(true)
+  
+  // Registration automation
+  registrationUrl String?
+  loginUrl        String?
+  dashboardUrl    String?
+  autoRegister    Boolean  @default(false)
+  
+  // Network-specific settings
+  linkFormat      String?  // URL template for affiliate links
+  trackingParam   String?  // e.g., "ref", "aff_id"
+  
+  // Commission info
+  defaultCommission Float?
+  paymentThreshold  Float?
+  paymentFrequency  String? // "monthly", "weekly"
+  
+  merchants       Merchant[]
+  affiliateLinks  AffiliateLink[]
+  commissions     Commission[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model AffiliateLink {
+  id              String           @id @default(cuid())
+  merchant        Merchant         @relation(fields: [merchantId], references: [id])
+  merchantId      String
+  network         AffiliateNetwork @relation(fields: [networkId], references: [id])
+  networkId       String
+  
+  originalUrl     String
+  affiliateUrl    String
+  shortCode       String           @unique
+  
+  // Tracking
+  clicks          Int      @default(0)
+  conversions     Int      @default(0)
+  revenue         Float    @default(0)
+  
+  // Link metadata
+  campaignId      String?
+  subId           String?
+  
+  isActive        Boolean  @default(true)
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([shortCode])
+  @@index([merchantId])
+}
+
+model Commission {
+  id              String           @id @default(cuid())
+  network         AffiliateNetwork @relation(fields: [networkId], references: [id])
+  networkId       String
+  
+  transactionId   String   @unique
+  orderId         String?
+  merchantName    String?
+  
+  amount          Float
+  currency        String   @default("EUR")
+  status          CommissionStatus @default(PENDING)
+  
+  // User attribution
+  userId          String?
+  user            User?    @relation(fields: [userId], references: [id])
+  promoCodeUsed   String?
+  
+  // Revenue sharing (for future)
+  userShare       Float    @default(0)
+  platformShare   Float    @default(0)
+  
+  // Dates
+  saleDate        DateTime?
+  approvedDate    DateTime?
+  paidDate        DateTime?
+  
+  createdAt       DateTime @default(now())
+
+  @@index([networkId])
+  @@index([status])
+  @@index([userId])
+}
+
+enum CommissionStatus {
+  PENDING
+  APPROVED
+  PAID
+  REJECTED
+  REVERSED
+}
+
+// ============================================
+// USERS & ACCOUNTS
+// ============================================
+
+model User {
+  id              String   @id @default(cuid())
+  email           String?  @unique
+  anonymousId     String?  @unique // For anonymous users
+  
+  // Profile
+  name            String?
+  avatar          String?
+  locale          String   @default("en")
+  country         String?  // EU country code
+  
+  // Preferences
+  preferredCategories String[]
+  favoriteStores  String[]
+  emailNotifications Boolean @default(true)
+  pushNotifications  Boolean @default(true)
+  
+  // Gamification & Rewards
+  tier            UserTier @default(BRONZE)
+  points          Int      @default(0)
+  totalSavings    Float    @default(0)
+  codesUsed       Int      @default(0)
+  codesSubmitted  Int      @default(0)
+  
+  // Reputation (for user-submitted codes)
+  reputation      Int      @default(0)
+  submissionAcceptRate Float @default(0)
+  
+  // Revenue sharing (future feature)
+  revenueShare    Float    @default(0) // 0 = no share, 0.5 = 50% cashback
+  pendingCashback Float    @default(0)
+  paidCashback    Float    @default(0)
+  
+  // Relations
+  codeUsages      CodeUsage[]
+  commissions     Commission[]
+  submittedCodes  PromoCode[] @relation("SubmittedCodes")
+  feedback        CodeFeedback[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([email])
+  @@index([anonymousId])
+}
+
+enum UserTier {
+  BRONZE    // 0-100 points
+  SILVER    // 100-500 points
+  GOLD      // 500-2000 points
+  PLATINUM  // 2000+ points
+  DIAMOND   // Top contributors
+}
+
+model CodeUsage {
+  id          String    @id @default(cuid())
+  promoCode   PromoCode @relation(fields: [promoCodeId], references: [id])
+  promoCodeId String
+  user        User      @relation(fields: [userId], references: [id])
+  userId      String
+  
+  // Context
+  platform    Platform
+  deviceType  String?   // "desktop", "mobile", "tablet"
+  browser     String?
+  country     String?
+  
+  // Usage type
+  usageType   UsageType
+  
+  // Result
+  success     Boolean?
+  savings     Float?
+  orderValue  Float?
+  
+  createdAt   DateTime  @default(now())
+
+  @@index([promoCodeId])
+  @@index([userId])
+  @@index([createdAt])
+}
+
+enum Platform {
+  WEB_EXTENSION
+  MOBILE_APP
+  WEBSITE
+}
+
+enum UsageType {
+  VIEW          // Viewed the code
+  COPY          // Copied the code
+  CLICK         // Clicked through to merchant
+  APPLY         // Actually applied at checkout
+  FEEDBACK      // Provided feedback
+}
+
+// ============================================
+// ANALYTICS & DATA (for B2B sales)
+// ============================================
+
+model MerchantAnalytics {
+  id              String   @id @default(cuid())
+  merchant        Merchant @relation(fields: [merchantId], references: [id])
+  merchantId      String
+  date            DateTime @db.Date
+  
+  // Anonymized metrics
+  totalCodeViews  Int      @default(0)
+  totalCodeCopies Int      @default(0)
+  totalCodeClicks Int      @default(0)
+  totalCodeUsages Int      @default(0)
+  successfulUsages Int     @default(0)
+  estimatedSavings Float   @default(0)
+  
+  // Code performance
+  topPerformingCodes Json?  // Array of code IDs with metrics
+  avgSuccessRate    Float?
+  
+  // Demographics (anonymized)
+  countryBreakdown Json?   // { "FR": 45, "DE": 30, ... }
+  deviceBreakdown  Json?   // { "desktop": 60, "mobile": 40 }
+  platformBreakdown Json?  // { "extension": 70, "mobile": 20, "web": 10 }
+  
+  createdAt       DateTime @default(now())
+
+  @@unique([merchantId, date])
+  @@index([date])
+}
+
+model GlobalAnalytics {
+  id              String   @id @default(cuid())
+  date            DateTime @db.Date @unique
+  
+  // Overall metrics
+  totalCodesDiscovered Int @default(0)
+  totalCodesPublished  Int @default(0)
+  totalCodesRejected   Int @default(0)
+  totalCodesExpired    Int @default(0)
+  
+  // Usage metrics
+  totalViews      Int      @default(0)
+  totalCopies     Int      @default(0)
+  totalClicks     Int      @default(0)
+  totalSuccesses  Int      @default(0)
+  
+  // Savings
+  totalEstimatedSavings Float @default(0)
+  
+  // Users
+  activeUsers     Int      @default(0)
+  newUsers        Int      @default(0)
+  
+  // Source breakdown
+  sourceBreakdown Json?    // { "YOUTUBE": 100, "WEBSITE_SCRAPE": 500, ... }
+  
+  createdAt       DateTime @default(now())
+
+  @@index([date])
+}
+
+// ============================================
+// TRANSLATIONS SYSTEM
+// ============================================
+
+model Translation {
+  id          String   @id @default(cuid())
+  key         String
+  locale      String
+  value       String
+  namespace   String   @default("common") // "common", "web", "extension", "mobile"
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([key, locale, namespace])
+  @@index([locale])
+  @@index([namespace])
+}
+
+// ============================================
+// SYSTEM CONFIGURATION
+// ============================================
+
+model SystemConfig {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       Json
+  description String?
+  
+  updatedAt   DateTime @updatedAt
+}
+
+// ============================================
+// AUDIT LOG
+// ============================================
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  action      String   // "code.created", "code.published", etc.
+  entityType  String   // "PromoCode", "Merchant", etc.
+  entityId    String
+  
+  userId      String?
+  details     Json?
+  
+  ipAddress   String?
+  userAgent   String?
+  
+  createdAt   DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}

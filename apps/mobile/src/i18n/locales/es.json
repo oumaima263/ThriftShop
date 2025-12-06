@@ -1,0 +1,47 @@
+{
+  "tabs": {
+    "home": "Inicio",
+    "stores": "Tiendas",
+    "search": "Buscar",
+    "favorites": "Favoritos",
+    "profile": "Perfil"
+  },
+  "home": {
+    "welcome": "¡Hola! 👋",
+    "subtitle": "Encuentra los mejores códigos promocionales en Europa",
+    "saved": "Ahorrado",
+    "codesUsed": "Códigos usados",
+    "featuredCodes": "Códigos destacados",
+    "categories": "Categorías"
+  },
+  "common": {
+    "copy": "Copiar",
+    "copied": "¡Copiado!",
+    "seeAll": "Ver todo",
+    "codes": "códigos",
+    "successRate": "éxito",
+    "uses": "usos"
+  },
+  "search": {
+    "placeholder": "Buscar tiendas o códigos...",
+    "emptyTitle": "Buscar ofertas",
+    "emptySubtitle": "Encuentra códigos promocionales para tus tiendas favoritas"
+  },
+  "favorites": {
+    "emptyTitle": "Aún sin favoritos",
+    "emptySubtitle": "Guarda tus tiendas favoritas para acceder rápidamente a sus códigos"
+  },
+  "profile": {
+    "totalSaved": "Total ahorrado",
+    "codesUsed": "Códigos usados",
+    "tier": "Nivel",
+    "settings": "Configuración",
+    "language": "Idioma",
+    "notifications": "Notificaciones",
+    "help": "Ayuda y soporte",
+    "privacy": "Política de privacidad",
+    "about": "Acerca de DealDrop"
+  }
+}
+
+

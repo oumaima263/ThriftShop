@@ -1,0 +1,190 @@
+/* DealDrop Brand Colors
+ * Based on "Thrift Shop" retro coupon aesthetic
+ * "Where Coupons Are King!"
+ */
+
+:root {
+  /* Primary Brand Colors */
+  --brand-purple: #8B5CF6;
+  --brand-purple-dark: #6D28D9;
+  --brand-purple-light: #A78BFA;
+  
+  --brand-teal: #14B8A6;
+  --brand-teal-dark: #0D9488;
+  --brand-teal-light: #2DD4BF;
+  
+  /* Coupon Ticket Colors */
+  --ticket-gold: #D4A84B;
+  --ticket-gold-dark: #B8922F;
+  --ticket-cream: #F5E6D3;
+  --ticket-cream-dark: #E8D5C4;
+  --ticket-brown: #78716C;
+  
+  /* UI Colors - Dark Mode */
+  --bg-dark: #0F0F23;
+  --bg-dark-secondary: #1A1A2E;
+  --bg-dark-tertiary: #252540;
+  
+  --text-primary: #E2E8F0;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  
+  --border-dark: #334155;
+  --border-light: #475569;
+  
+  /* UI Colors - Light Mode */
+  --bg-light: #FAF5F0;
+  --bg-light-secondary: #FFFFFF;
+  --bg-light-tertiary: #F5E6D3;
+  
+  --text-dark: #1E293B;
+  --text-dark-secondary: #475569;
+  
+  /* Semantic Colors */
+  --success: #10B981;
+  --success-light: #34D399;
+  --success-dark: #059669;
+  
+  --warning: #F59E0B;
+  --warning-light: #FBBF24;
+  --warning-dark: #D97706;
+  
+  --error: #EF4444;
+  --error-light: #F87171;
+  --error-dark: #DC2626;
+  
+  --info: #3B82F6;
+  --info-light: #60A5FA;
+  --info-dark: #2563EB;
+  
+  /* Gradients */
+  --gradient-brand: linear-gradient(135deg, var(--brand-purple) 0%, var(--brand-teal) 100%);
+  --gradient-ticket: linear-gradient(135deg, var(--ticket-cream) 0%, var(--ticket-cream-dark) 100%);
+  --gradient-gold: linear-gradient(135deg, var(--ticket-gold) 0%, var(--ticket-gold-dark) 100%);
+  --gradient-dark: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-dark-secondary) 100%);
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.4);
+  --shadow-glow-purple: 0 0 20px rgba(139, 92, 246, 0.3);
+  --shadow-glow-teal: 0 0 20px rgba(20, 184, 166, 0.3);
+  --shadow-glow-gold: 0 0 20px rgba(212, 168, 75, 0.3);
+  
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+  
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+/* Dark mode (default) */
+[data-theme="dark"] {
+  --bg: var(--bg-dark);
+  --bg-secondary: var(--bg-dark-secondary);
+  --bg-tertiary: var(--bg-dark-tertiary);
+  --text: var(--text-primary);
+  --text-alt: var(--text-secondary);
+  --border: var(--border-dark);
+}
+
+/* Light mode */
+[data-theme="light"] {
+  --bg: var(--bg-light);
+  --bg-secondary: var(--bg-light-secondary);
+  --bg-tertiary: var(--bg-light-tertiary);
+  --text: var(--text-dark);
+  --text-alt: var(--text-dark-secondary);
+  --border: #E2E8F0;
+}
+
+/* Coupon Ticket Component */
+.coupon-ticket {
+  background: var(--gradient-ticket);
+  border: 2px dashed var(--ticket-gold);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.5rem;
+  position: relative;
+  font-family: 'Courier New', 'Courier', monospace;
+  color: var(--ticket-brown);
+  box-shadow: var(--shadow-md);
+}
+
+.coupon-ticket::before,
+.coupon-ticket::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: var(--bg);
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.coupon-ticket::before {
+  left: -12px;
+  border-right: 2px dashed var(--ticket-gold);
+}
+
+.coupon-ticket::after {
+  right: -12px;
+  border-left: 2px dashed var(--ticket-gold);
+}
+
+/* Promo Code Display */
+.promo-code {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  background: rgba(139, 92, 246, 0.1);
+  color: var(--brand-purple);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+/* Success Badge */
+.badge-success {
+  background: var(--success);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-full);
+}
+
+/* Expiring Soon Badge */
+.badge-expiring {
+  background: var(--warning);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-full);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Hand Icon Animation */
+.hand-coupon-icon {
+  animation: triumph 2s ease-in-out infinite;
+}
+
+@keyframes triumph {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(-3deg); }
+  75% { transform: translateY(-5px) rotate(3deg); }
+}
+
+
