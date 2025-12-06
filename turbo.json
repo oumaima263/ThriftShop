@@ -1,7 +1,7 @@
 {
   "$schema": "https://turbo.build/schema.json",
   "globalDependencies": ["**/.env.*local"],
-  "pipeline": {
+  "tasks": {
     "build": {
       "dependsOn": ["^build"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"]
@@ -11,6 +11,7 @@
       "persistent": true
     },
     "lint": {},
+    "typecheck": {},
     "test": {},
     "start": {
       "dependsOn": ["build"]
