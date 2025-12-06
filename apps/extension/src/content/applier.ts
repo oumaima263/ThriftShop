@@ -133,38 +133,93 @@ export class PromoCodeApplier {
   private checkSuccess(): boolean {
     const pageText = document.body.innerText.toLowerCase();
     
-    // Success indicators
+    // Success indicators (multi-language)
     const successPatterns = [
-      'code applied',
-      'discount applied',
-      'coupon applied',
-      'promo applied',
-      'code accepté',
-      'réduction appliquée',
-      'gutschein eingelöst',
-      'código aplicado',
-      'codice applicato',
-      'korting toegepast',
-      'saved',
-      'économisé',
-      'gespart',
-      'ahorrado',
+      // English
+      'code applied', 'discount applied', 'coupon applied', 'promo applied',
+      'successfully applied', 'code accepted', 'voucher applied', 'savings applied',
+      'you saved', 'discount added', 'promotion applied', 'code redeemed',
+      // French
+      'code accepté', 'réduction appliquée', 'code appliqué', 'coupon appliqué',
+      'économisé', 'remise appliquée', 'bon appliqué', 'code validé',
+      // German
+      'gutschein eingelöst', 'code eingelöst', 'rabatt angewendet', 'gespart',
+      'code akzeptiert', 'erfolgreich eingelöst', 'rabattcode aktiviert',
+      // Spanish
+      'código aplicado', 'cupón aplicado', 'descuento aplicado', 'ahorrado',
+      'código aceptado', 'promoción aplicada', 'código canjeado',
+      // Italian
+      'codice applicato', 'sconto applicato', 'buono applicato', 'risparmiato',
+      'codice accettato', 'promozione applicata', 'coupon applicato',
+      // Dutch
+      'korting toegepast', 'code toegepast', 'bespaard', 'voucher toegepast',
+      'kortingscode geaccepteerd', 'actie toegepast',
+      // Portuguese
+      'cupom aplicado', 'código aplicado', 'desconto aplicado', 'economizou',
+      'código aceito', 'promoção aplicada', 'vale aplicado',
+      // Polish
+      'kod zastosowany', 'rabat naliczony', 'kupon zastosowany', 'zaoszczędzono',
+      // Swedish
+      'kod tillämpad', 'rabatt tillämpad', 'sparat', 'kampanjkod aktiverad',
+      // Danish
+      'kode anvendt', 'rabat tilføjet', 'sparet', 'rabatkode aktiveret',
+      // Norwegian
+      'kode brukt', 'rabatt lagt til', 'spart', 'kampanjekode aktivert',
+      // Finnish
+      'koodi käytetty', 'alennus lisätty', 'säästit', 'tarjouskoodi aktivoitu',
+      // Czech
+      'kód použit', 'sleva uplatněna', 'ušetřeno', 'kupón aktivován',
+      // Hungarian
+      'kód alkalmazva', 'kedvezmény hozzáadva', 'megtakarítás', 'kupon aktiválva',
+      // Romanian
+      'cod aplicat', 'reducere aplicată', 'economisit', 'cupon activat',
+      // Greek
+      'κωδικός εφαρμόστηκε', 'έκπτωση προστέθηκε', 'εξοικονομήσατε',
     ];
     
-    // Failure indicators
+    // Failure indicators (multi-language)
     const failurePatterns = [
-      'invalid code',
-      'expired code',
-      'code not valid',
-      'code incorrect',
-      'code expiré',
-      'ungültiger code',
-      'código inválido',
-      'codice non valido',
-      'ongeldige code',
-      'not applicable',
-      'minimum purchase',
-      'does not apply',
+      // English
+      'invalid code', 'expired code', 'code not valid', 'incorrect code',
+      'not applicable', 'minimum purchase', 'does not apply', 'code not found',
+      'already used', 'cannot be applied', 'not eligible', 'invalid coupon',
+      'expired coupon', 'code has expired', 'promo code invalid',
+      // French
+      'code incorrect', 'code expiré', 'code invalide', 'code non valide',
+      'achat minimum', 'ne s\'applique pas', 'code introuvable', 'déjà utilisé',
+      // German
+      'ungültiger code', 'code abgelaufen', 'code nicht gültig', 'mindestbestellwert',
+      'nicht anwendbar', 'bereits verwendet', 'code nicht gefunden',
+      // Spanish
+      'código inválido', 'código expirado', 'código incorrecto', 'compra mínima',
+      'no aplicable', 'ya utilizado', 'código no encontrado', 'cupón inválido',
+      // Italian
+      'codice non valido', 'codice scaduto', 'codice errato', 'acquisto minimo',
+      'non applicabile', 'già utilizzato', 'codice non trovato',
+      // Dutch
+      'ongeldige code', 'code verlopen', 'code niet geldig', 'minimale bestelling',
+      'niet van toepassing', 'al gebruikt', 'code niet gevonden',
+      // Portuguese
+      'código inválido', 'código expirado', 'código incorreto', 'compra mínima',
+      'não aplicável', 'já utilizado', 'código não encontrado',
+      // Polish
+      'nieprawidłowy kod', 'kod wygasł', 'minimalne zamówienie', 'już użyty',
+      // Swedish
+      'ogiltig kod', 'koden har gått ut', 'minsta köp', 'redan använd',
+      // Danish
+      'ugyldig kode', 'koden er udløbet', 'minimumskøb', 'allerede brugt',
+      // Norwegian
+      'ugyldig kode', 'koden har utløpt', 'minimumskjøp', 'allerede brukt',
+      // Finnish
+      'virheellinen koodi', 'koodi vanhentunut', 'minimitilaus', 'jo käytetty',
+      // Czech
+      'neplatný kód', 'kód vypršel', 'minimální objednávka', 'již použito',
+      // Hungarian
+      'érvénytelen kód', 'lejárt kód', 'minimum rendelés', 'már felhasználva',
+      // Romanian
+      'cod invalid', 'cod expirat', 'comandă minimă', 'deja utilizat',
+      // Greek
+      'μη έγκυρος κωδικός', 'ο κωδικός έληξε', 'ελάχιστη αγορά', 'ήδη χρησιμοποιημένος',
     ];
     
     // Check for failure first (more specific)
