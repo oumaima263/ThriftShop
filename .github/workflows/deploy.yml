@@ -48,8 +48,7 @@ jobs:
         run: pnpm check:extension-locales
 
       - name: QA – mobile & Safari assets
-        run: pnpm check:mobile-assets || echo "⚠️ Mobile assets missing - add before store submission"
-        continue-on-error: true
+        run: pnpm check:mobile-assets
 
       - name: Sync files to Hostinger (rsync)
         uses: burnett01/rsync-deployments@7.0.2
