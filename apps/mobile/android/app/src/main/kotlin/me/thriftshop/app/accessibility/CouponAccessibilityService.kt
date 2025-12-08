@@ -2,19 +2,28 @@ package me.thriftshop.app.accessibility
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Toast
+import androidx.core.app.NotificationCompat
 import kotlinx.coroutines.*
 import org.json.JSONArray
+import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.Date
+import me.thriftshop.app.accessibility.ConversionTracker
 
 /**
  * CouponAccessibilityService
@@ -275,12 +284,15 @@ class CouponAccessibilityService : AccessibilityService() {
                     val bestCoupon = coupons.first() // Already sorted by quality
                     Log.i(TAG, "💰 Best coupon: ${bestCoupon.code} (${bestCoupon.discountValue}% off)")
                     
+                    // ✅ NOUVEAU : Récupérer lien d'affiliation
+                    val affiliateUrl = fetchAffiliateLink(domain, bestCoupon.id)
+                    
                     // Show notification to user
-                    showCouponAvailableNotification(bestCoupon)
+                    showCouponAvailableNotification(bestCoupon, affiliateUrl, domain)
                     
                     // Auto-inject if setting is enabled
                     if (shouldAutoInject()) {
-                        injectCouponCode(node, bestCoupon.code)
+                        injectCouponCode(node, bestCoupon.code, affiliateUrl, domain)
                     }
                 } else {
                     Log.d(TAG, "😕 No coupons available for $domain")
@@ -294,7 +306,7 @@ class CouponAccessibilityService : AccessibilityService() {
     /**
      * Inject coupon code into the input field
      */
-    private fun injectCouponCode(node: AccessibilityNodeInfo, code: String): Boolean {
+    private fun injectCouponCode(node: AccessibilityNodeInfo, code: String, affiliateUrl: String?, domain: String): Boolean {
         Log.d(TAG, "💉 Attempting to inject code: $code")
         
         // Method 1: ACTION_SET_TEXT (preferred)
@@ -305,6 +317,11 @@ class CouponAccessibilityService : AccessibilityService() {
         if (node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, arguments)) {
             Log.i(TAG, "✅ Code injected successfully via ACTION_SET_TEXT")
             showToast("ThriftShop: Code '$code' applied!")
+            
+            // ✅ NOUVEAU : Afficher notification avec lien d'affiliation
+            if (affiliateUrl != null) {
+                showAffiliateNotification(code, affiliateUrl, domain)
+            }
             return true
         }
         
@@ -319,6 +336,17 @@ class CouponAccessibilityService : AccessibilityService() {
             if (node.performAction(AccessibilityNodeInfo.ACTION_PASTE)) {
                 Log.i(TAG, "✅ Code injected successfully via ACTION_PASTE")
                 showToast("ThriftShop: Code '$code' applied!")
+                
+                // ✅ NOUVEAU : Afficher notification avec lien d'affiliation
+                if (affiliateUrl != null) {
+                    showAffiliateNotification(code, affiliateUrl, domain)
+                }
+                
+                // ✅ Start monitoring for purchase completion
+                serviceScope.launch {
+                    monitorPurchaseCompletion(domain, bestCoupon.id)
+                }
+                
                 return true
             }
         }
@@ -383,6 +411,7 @@ class CouponAccessibilityService : AccessibilityService() {
             (0 until jsonArray.length()).map { i ->
                 val obj = jsonArray.getJSONObject(i)
                 CouponData(
+                    id = obj.optString("id", ""),
                     code = obj.getString("code"),
                     description = obj.optString("description", ""),
                     discountType = obj.optString("discountType", "PERCENTAGE"),
@@ -417,9 +446,150 @@ class CouponAccessibilityService : AccessibilityService() {
         return false // Default to manual confirmation
     }
 
-    private fun showCouponAvailableNotification(coupon: CouponData) {
-        // TODO: Show overlay notification with coupon details
+    /**
+     * Fetch affiliate link for a coupon
+     */
+    private suspend fun fetchAffiliateLink(domain: String, codeId: String?): String? {
+        if (codeId.isNullOrEmpty()) return null
+        
+        return withContext(Dispatchers.IO) {
+            try {
+                val url = URL("$API_BASE_URL/api/affiliate/auto-apply/$domain?codeId=$codeId")
+                val connection = url.openConnection() as HttpURLConnection
+                connection.requestMethod = "GET"
+                connection.setRequestProperty("Content-Type", "application/json")
+                connection.connectTimeout = 5000
+                connection.readTimeout = 5000
+                
+                val responseCode = connection.responseCode
+                if (responseCode == HttpURLConnection.HTTP_OK) {
+                    val response = connection.inputStream.bufferedReader().use { it.readText() }
+                    val json = JSONObject(response)
+                    if (json.getBoolean("success")) {
+                        val data = json.getJSONObject("data")
+                        return@withContext data.optString("trackingUrl", null)
+                    }
+                }
+                null
+            } catch (e: Exception) {
+                Log.e(TAG, "❌ Error fetching affiliate link: ${e.message}")
+                null
+            }
+        }
+    }
+
+    /**
+     * Show notification when coupon is available (before auto-apply)
+     */
+    private fun showCouponAvailableNotification(coupon: CouponData, affiliateUrl: String?, domain: String) {
         Log.i(TAG, "📢 Coupon available: ${coupon.code} - ${coupon.description}")
+        
+        // Create notification channel if needed
+        createNotificationChannel()
+        
+        // Build notification with deep link to affiliate URL
+        val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        
+        val intent = if (affiliateUrl != null) {
+            Intent(Intent.ACTION_VIEW, Uri.parse(affiliateUrl))
+        } else {
+            Intent(Intent.ACTION_VIEW, Uri.parse("https://$domain"))
+        }
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        
+        val pendingIntent = PendingIntent.getActivity(
+            this,
+            0,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        
+        val notification = NotificationCompat.Builder(this, "thriftshop_coupons")
+            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setContentTitle("💚 Code promo disponible: ${coupon.code}")
+            .setContentText("${coupon.description} - Cliquez pour finaliser via ThriftShop")
+            .setStyle(NotificationCompat.BigTextStyle()
+                .bigText("Soutenez ThriftShop en passant par notre lien affilié, aucun changement pour vous"))
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setContentIntent(pendingIntent)
+            .setAutoCancel(true)
+            .build()
+        
+        notificationManager.notify(coupon.code.hashCode(), notification)
+    }
+
+    /**
+     * Show notification after code is auto-applied (with affiliate link)
+     */
+    private fun showAffiliateNotification(code: String, affiliateUrl: String, domain: String) {
+        createNotificationChannel()
+        
+        val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(affiliateUrl))
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        
+        val pendingIntent = PendingIntent.getActivity(
+            this,
+            0,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        
+        val notification = NotificationCompat.Builder(this, "thriftshop_coupons")
+            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setContentTitle("✅ Code appliqué: $code")
+            .setContentText("Soutenez ThriftShop - Finaliser via notre lien")
+            .setStyle(NotificationCompat.BigTextStyle()
+                .bigText("Soutenez ThriftShop en passant par notre lien affilié, aucun changement pour vous"))
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setContentIntent(pendingIntent)
+            .setAutoCancel(true)
+            .build()
+        
+        notificationManager.notify(code.hashCode() + 1000, notification)
+    }
+    
+    /**
+     * Monitor for purchase completion and report conversion
+     */
+    private suspend fun monitorPurchaseCompletion(domain: String, codeId: String?) {
+        delay(5000) // Wait 5 seconds after code application
+        
+        // Check for affiliate cookie
+        val cookieCheck = ConversionTracker.checkAffiliateCookie(domain)
+        
+        // Report conversion
+        ConversionTracker.reportConversion(
+            context = this,
+            domain = domain,
+            codeId = codeId,
+            orderValue = null,
+            savings = null,
+            hadAffiliateCookie = cookieCheck.hasCookie,
+            affiliateNetworkId = cookieCheck.networkId,
+            cookieDetectedAt = if (cookieCheck.hasCookie) Date() else null
+        )
+        
+        Log.i(TAG, "📊 Conversion monitoring started for $domain")
+    }
+
+    /**
+     * Create notification channel for Android O+
+     */
+    private fun createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                "thriftshop_coupons",
+                "ThriftShop Codes",
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                description = "Notifications pour les codes promo ThriftShop"
+            }
+            
+            val notificationManager = getSystemService(NotificationManager::class.java)
+            notificationManager.createNotificationChannel(channel)
+        }
     }
 
     private fun showToast(message: String) {
@@ -440,6 +610,7 @@ class CouponAccessibilityService : AccessibilityService() {
     // ============================================================
 
     data class CouponData(
+        val id: String = "",
         val code: String,
         val description: String,
         val discountType: String,
@@ -447,5 +618,8 @@ class CouponAccessibilityService : AccessibilityService() {
         val successRate: Double
     )
 }
+
+
+
 
 

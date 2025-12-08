@@ -213,3 +213,6 @@ If asked to justify permissions:
 | `host_permissions: *://*/*` | To work on any shopping website |
 
 
+
+
+

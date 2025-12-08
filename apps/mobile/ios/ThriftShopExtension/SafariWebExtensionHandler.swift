@@ -99,9 +99,8 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
                 self.cacheCoupons(coupons, for: domain)
                 self.respond(with: ["coupons": coupons], context: context)
             } else {
-                self.logger.warning("⚠️ No coupons found, returning mock data")
-                let mockCoupons = self.getMockCoupons()
-                self.respond(with: ["coupons": mockCoupons], context: context)
+                self.logger.warning("⚠️ No coupons found, returning empty array")
+                self.respond(with: ["coupons": []], context: context)
             }
         }
     }
@@ -254,34 +253,6 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
         }
     }
 
-    // MARK: - Mock Data
-
-    /// Get mock coupons for testing
-    private func getMockCoupons() -> [[String: Any]] {
-        return [
-            [
-                "code": "MACKLEMORE20",
-                "description": "Code de test - 20% de réduction",
-                "discountType": "PERCENTAGE",
-                "discountValue": 20,
-                "successRate": 0.95
-            ],
-            [
-                "code": "THRIFT10",
-                "description": "Code de test - 10€ de réduction",
-                "discountType": "FIXED_AMOUNT",
-                "discountValue": 10,
-                "successRate": 0.88
-            ],
-            [
-                "code": "FREESHIP",
-                "description": "Livraison gratuite",
-                "discountType": "FREE_SHIPPING",
-                "discountValue": 0,
-                "successRate": 0.92
-            ]
-        ]
-    }
 
     // MARK: - Response Helper
 
@@ -293,5 +264,8 @@ class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
         context.completeRequest(returningItems: [response], completionHandler: nil)
     }
 }
+
+
+
 
 

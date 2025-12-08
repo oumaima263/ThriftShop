@@ -50,9 +50,9 @@
         "origin": false
       },
       "eas": {
-        "projectId": "your-project-id"
+        "projectId": "c53f959f-9e8f-420e-bb34-1ae5c91b1c8a"
       }
-    }
+    },
+    "owner": "qalamsoftware"
   }
 }
-

@@ -45,11 +45,15 @@ export class CodeProcessor {
         return { approved: false, published: false, reason: 'Could not identify merchant' };
       }
 
-      // Step 2: Check for duplicates
+      // Step 2: Check for duplicates (case-insensitive)
+      const normalizedCode = code.code.toUpperCase().trim();
       const existing = await prisma.promoCode.findFirst({
         where: {
-          code: code.code,
           merchantId: merchant.id,
+          OR: [
+            { code: normalizedCode },
+            { code: code.code }, // Also check original case
+          ],
         },
       });
 
@@ -74,10 +78,10 @@ export class CodeProcessor {
         return { approved: false, published: false, reason: qualityCheck.reason };
       }
 
-      // Step 4: Create code entry
+      // Step 4: Create code entry (normalize code to uppercase)
       const newCode = await prisma.promoCode.create({
         data: {
-          code: code.code,
+          code: normalizedCode,
           merchantId: merchant.id,
           source: code.source as any,
           sourceUrl: code.sourceUrl,
@@ -199,16 +203,19 @@ export class CodeProcessor {
    * Quick quality check before processing
    */
   private quickQualityCheck(code: DiscoveredCode): { passed: boolean; reason?: string } {
+    // Normalize code first
+    const normalized = code.code.toUpperCase().trim();
+    
     // Code format check
-    if (code.code.length < 3) {
+    if (normalized.length < 3) {
       return { passed: false, reason: 'Code too short' };
     }
 
-    if (code.code.length > 20) {
+    if (normalized.length > 20) {
       return { passed: false, reason: 'Code too long' };
     }
 
-    if (!/^[A-Z0-9_-]+$/i.test(code.code)) {
+    if (!/^[A-Z0-9_-]+$/.test(normalized)) {
       return { passed: false, reason: 'Invalid code format' };
     }
 
@@ -242,6 +249,7 @@ export class CodeProcessor {
     return (reliability[newSource] || 0) > (reliability[existingSource] || 0);
   }
 }
+
 
 
 

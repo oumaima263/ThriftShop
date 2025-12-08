@@ -21,7 +21,8 @@ Google / Chrome Web Store reviewers).
 |----------|-------------|---------------|
 | `NEXT_PUBLIC_AWIN_PUBLISHER_ID` | AWIN Publisher ID | `2687410` ✅ |
 | `NEXT_PUBLIC_CJ_PUBLISHER_ID` | CJ Affiliate Publisher ID | (pending) |
-| `NEXT_PUBLIC_AMAZON_TAG` | Amazon Associates Tag | (pending) |
+| `NEXT_PUBLIC_AMAZON_TAG` | Amazon Associates Tag (FR) | `1475147513584-21` ✅ |
+| `NEXT_PUBLIC_TRADEDOUBLER_PUBLISHER_ID` | TradeDoubler Publisher ID | `2457457` ✅ |
 
 ### Database & API
 
@@ -51,7 +52,7 @@ ADMIN_JWT_SECRET="change-this-in-production"
 # Affiliate IDs
 NEXT_PUBLIC_AWIN_PUBLISHER_ID="2687410"
 NEXT_PUBLIC_CJ_PUBLISHER_ID=""
-NEXT_PUBLIC_AMAZON_TAG=""
+NEXT_PUBLIC_AMAZON_TAG="1475147513584-21"
 ```
 
 

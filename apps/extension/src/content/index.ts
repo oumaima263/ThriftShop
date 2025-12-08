@@ -6,6 +6,7 @@
 import { detectPromoCodeInput, injectDealDropUI } from './detector';
 import { PromoCodeApplier } from './applier';
 import type { PromoCode } from '@dealdrop/shared';
+import { monitorPurchaseCompletion } from './conversionTracker';
 
 // State
 let currentCodes: PromoCode[] = [];
@@ -55,6 +56,36 @@ async function init() {
         if (settings.autoApply) {
           // Auto-apply best code
           await autoApplyBestCode();
+          
+          // ✅ NEW: Guarantee affiliate cookie after code is applied
+          if (currentCodes.length > 0) {
+            const bestCode = currentCodes[0];
+            
+            // Get affiliate link
+            try {
+              const affiliateResponse = await chrome.runtime.sendMessage({
+                type: 'GET_AFFILIATE_LINK',
+                payload: { 
+                  domain,
+                  codeId: bestCode.id
+                },
+              });
+              
+              if (affiliateResponse?.trackingUrl) {
+                // Import and use affiliate guarantee system
+                const { guaranteeAffiliateCookie } = await import('./affiliateGuarantee');
+                
+                await guaranteeAffiliateCookie({
+                  trackingUrl: affiliateResponse.trackingUrl,
+                  merchantName: domain,
+                  code: bestCode,
+                  promoInput: promoInput,
+                });
+              }
+            } catch (error) {
+              console.warn('Failed to get affiliate link:', error);
+            }
+          }
         }
       }
     }
@@ -134,6 +165,34 @@ async function handleApplyCode(code: PromoCode): Promise<boolean> {
   
   if (success) {
     showSuccessNotification(code);
+    
+    const domain = window.location.hostname.replace('www.', '');
+    
+    // ✅ NOUVEAU : Garantir cookie d'affiliation après application manuelle
+    try {
+      const affiliateResponse = await chrome.runtime.sendMessage({
+        type: 'GET_AFFILIATE_LINK',
+        payload: { 
+          domain,
+          codeId: code.id
+        },
+      });
+      
+      if (affiliateResponse?.trackingUrl && promoInput) {
+        const { guaranteeAffiliateCookie } = await import('./affiliateGuarantee');
+        await guaranteeAffiliateCookie({
+          trackingUrl: affiliateResponse.trackingUrl,
+          merchantName: domain,
+          code: code,
+          promoInput: promoInput,
+        });
+      }
+    } catch (error) {
+      console.warn('Failed to guarantee affiliate cookie after manual apply:', error);
+    }
+    
+    // ✅ Start monitoring for purchase completion
+    await monitorPurchaseCompletion(domain, code.id);
   }
   
   return success;
@@ -173,6 +232,10 @@ async function autoApplyBestCode(): Promise<void> {
       });
       
       showSuccessNotification(code);
+      
+      // ✅ Start monitoring for purchase completion
+      await monitorPurchaseCompletion(domain, code.id);
+      
       break;
     }
     
@@ -242,6 +305,9 @@ if (document.readyState === 'loading') {
 } else {
   init();
 }
+
+
+
 
 
 

@@ -25,3 +25,6 @@ Add the following images before submitting to app stores:
 3. Place files in this directory
 4. Run `pnpm check:mobile-assets` to verify
 
+
+
+

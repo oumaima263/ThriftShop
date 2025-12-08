@@ -18,6 +18,7 @@ import { feedbackRouter } from './routes/feedback';
 import { affiliateRouter } from './routes/affiliate';
 import { analyticsRouter } from './routes/analytics';
 import trackingRouter from './routes/tracking';
+import { conversionRouter } from './routes/conversion';
 import adminRouter from './routes/admin';
 import { errorHandler } from './middleware/errorHandler';
 import { rateLimiter } from './middleware/rateLimiter';
@@ -69,6 +70,7 @@ app.use('/api/feedback', feedbackRouter);
 app.use('/api/affiliate', affiliateRouter);
 app.use('/api/analytics', analyticsRouter);
 app.use('/api/tracking', trackingRouter);
+app.use('/api/conversion', conversionRouter);
 app.use('/api/admin', adminRouter);
 
 // Error handling

@@ -237,3 +237,6 @@ function formatDiscount(coupon) {
 document.addEventListener('DOMContentLoaded', init);
 
 
+
+
+

@@ -23,17 +23,19 @@ export function Hero() {
             <span className="text-sm font-medium text-amber-400">Nouveau! En version Beta</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-6 leading-tight">
-            <span className="font-bangers text-brand-purple">Pop Some Tags!</span>
+          <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-tight">
+            <span className="bg-gradient-to-r from-brand-purple via-brand-pink to-brand-teal bg-clip-text text-transparent">
+              Ne Ratez Plus
+            </span>
             <br />
-            <span className="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
-              Never Miss a Discount
+            <span className="text-white">
+              Aucune Réduction
             </span>
           </h1>
 
-          <p className="text-lg md:text-xl text-gray-400 mb-8 max-w-lg mx-auto lg:mx-0">
-            ThriftShop trouve et applique automatiquement les meilleurs codes promo 
-            sur tous vos sites marchands préférés. Extension navigateur + App mobile.
+          <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            ThriftShop trouve et applique <strong className="text-white">automatiquement</strong> les meilleurs codes promo 
+            sur <strong className="text-white">tous vos sites marchands</strong>. Extension + App mobile.
           </p>
 
           {/* Download buttons */}
@@ -144,8 +146,8 @@ export function Hero() {
               </div>
             </div>
             
-            {/* ThriftShop notification */}
-            <div className="absolute -bottom-4 -right-4 bg-gradient-to-r from-brand-purple to-brand-pink p-4 rounded-xl shadow-lg animate-pulse">
+            {/* ThriftShop notification (positioned below card to avoid overlap) */}
+            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-4 bg-gradient-to-r from-brand-purple to-brand-pink p-4 rounded-xl shadow-lg animate-pulse pointer-events-none">
               <div className="flex items-center gap-3 text-white">
                 <span className="text-2xl">🎉</span>
                 <div>

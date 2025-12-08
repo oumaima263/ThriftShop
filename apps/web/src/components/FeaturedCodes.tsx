@@ -29,10 +29,20 @@ export function FeaturedCodes() {
   useEffect(() => {
     async function fetchCodes() {
       try {
-        const res = await fetch('/api/codes/featured');
+        const res = await fetch('/api/codes?sortBy=success&limit=12');
         if (res.ok) {
           const data = await res.json();
-          setCodes(data.codes || []);
+          // Sort: exclusive + high success rate first
+          const sorted = (data.data?.codes || []).sort((a: FeaturedCode, b: FeaturedCode) => {
+            // Exclusive codes with high success rate get priority
+            if (a.isExclusive && !b.isExclusive && a.successRate >= 0.7) return -1;
+            if (!a.isExclusive && b.isExclusive && b.successRate >= 0.7) return 1;
+            // Then sort by success rate
+            if (b.successRate !== a.successRate) return b.successRate - a.successRate;
+            // Then by quality
+            return (b.qualityScore || 0) - (a.qualityScore || 0);
+          });
+          setCodes(sorted);
         } else {
           // API not ready yet, show empty state
           setCodes([]);
@@ -47,10 +57,33 @@ export function FeaturedCodes() {
     fetchCodes();
   }, []);
 
-  const copyCode = async (id: string, code: string) => {
+  const copyCode = async (id: string, code: string, merchantDomain: string) => {
     await navigator.clipboard.writeText(code);
     setCopiedId(id);
     setTimeout(() => setCopiedId(null), 2000);
+    
+    // ✅ NOUVEAU : Utiliser le système intelligent (Alternative 3 → 4 → 6)
+    try {
+      const response = await fetch(`/api/affiliate/auto-apply/${merchantDomain}?codeId=${id}`);
+      const data = await response.json();
+      
+      if (data.success && data.data?.trackingUrl) {
+        // Trouver l'élément du code
+        const codeElement = document.querySelector(`[data-code-id="${id}"]`);
+        if (codeElement) {
+          // Utiliser le système intelligent
+          const { guaranteeAffiliateCookie } = await import('@/lib/affiliateGuarantee');
+          await guaranteeAffiliateCookie({
+            trackingUrl: data.data.trackingUrl,
+            merchantDomain: merchantDomain,
+            codeId: id,
+            codeElement: codeElement as HTMLElement,
+          });
+        }
+      }
+    } catch (error) {
+      console.warn('Failed to guarantee affiliate cookie:', error);
+    }
   };
 
   const getSourceIcon = (source: string) => {
@@ -73,13 +106,16 @@ export function FeaturedCodes() {
         {/* Section header */}
         <div className="flex items-center justify-between mb-12">
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-2">
-              🔥 Codes Promo du Moment
+            <h2 className="text-4xl md:text-5xl font-black mb-3 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+              Codes Promo Vérifiés
             </h2>
-            <p className="text-gray-400">Codes vérifiés et mis à jour en temps réel</p>
+            <p className="text-lg text-gray-400">Mis à jour en temps réel • Taux de réussite affiché</p>
           </div>
-          <Link href="/codes" className="hidden md:block text-brand-purple hover:text-brand-purple-light transition">
-            Voir tous les codes →
+          <Link href="/codes" className="hidden md:flex items-center gap-2 text-brand-purple hover:text-brand-purple-light transition font-semibold">
+            Voir tous les codes
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
           </Link>
         </div>
 
@@ -119,65 +155,84 @@ export function FeaturedCodes() {
 
         {/* Codes grid */}
         {!loading && codes.length > 0 && (
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {codes.map((item, index) => (
             <div
               key={item.id}
-              className="coupon-ticket p-6 stagger-item"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              data-code-id={item.id}
+              className={`group relative bg-white rounded-2xl border-2 transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] ${
+                item.isExclusive 
+                  ? 'border-amber-400 shadow-lg shadow-amber-400/20' 
+                  : item.successRate >= 0.8
+                  ? 'border-emerald-400 shadow-lg shadow-emerald-400/20'
+                  : 'border-gray-200 hover:border-brand-purple'
+              }`}
+              style={{ animationDelay: `${index * 0.05}s` }}
             >
-              {/* Header */}
-              <div className="flex items-start justify-between mb-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-lg bg-white p-1 shadow-md">
-                    <Image
-                      src={item.merchant.logo}
-                      alt={item.merchant.name}
-                      width={40}
-                      height={40}
-                      className="rounded"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-lg text-gray-800">{item.merchant.name}</h3>
-                    <div className="flex items-center gap-2 text-sm text-gray-600">
-                      {getSourceIcon(item.source)}
-                      {item.sourceInfluencer && <span>{item.sourceInfluencer}</span>}
-                    </div>
-                  </div>
-                </div>
-                
+              {/* Badges */}
+              <div className="absolute top-4 right-4 flex gap-2">
                 {item.isExclusive && (
-                  <span className="bg-brand-purple text-white text-xs font-bold px-2 py-1 rounded">
-                    EXCLUSIVE
+                  <span className="bg-gradient-to-r from-amber-400 to-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg flex items-center gap-1">
+                    <span>⭐</span> EXCLUSIVE
+                  </span>
+                )}
+                {item.successRate >= 0.8 && (
+                  <span className="bg-gradient-to-r from-emerald-400 to-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+                    {Math.round(item.successRate * 100)}% ✓
                   </span>
                 )}
               </div>
 
+              {/* Header */}
+              <div className="flex items-center gap-4 mb-6 pt-2">
+                <div className="w-16 h-16 rounded-xl bg-gray-50 p-2 shadow-sm flex-shrink-0">
+                  <Image
+                    src={item.merchant.logo}
+                    alt={item.merchant.name}
+                    width={48}
+                    height={48}
+                    className="rounded-lg object-contain"
+                  />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-bold text-xl text-gray-900 mb-1 truncate">{item.merchant.name}</h3>
+                  <div className="flex items-center gap-2 text-sm text-gray-500">
+                    {getSourceIcon(item.source)}
+                    {item.sourceInfluencer && <span className="truncate">{item.sourceInfluencer}</span>}
+                  </div>
+                </div>
+              </div>
+
               {/* Code & Discount */}
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <div className="text-3xl font-mono font-bold text-brand-purple mb-1">
+              <div className="mb-6">
+                <div className="bg-gradient-to-r from-brand-purple/10 to-brand-pink/10 rounded-xl p-4 mb-4 border border-brand-purple/20">
+                  <div className="text-4xl font-mono font-black text-brand-purple mb-2 tracking-wider text-center">
                     {item.code}
                   </div>
-                  <div className="text-xl font-bold text-emerald-600">
+                  <div className="text-2xl font-black text-emerald-600 text-center">
                     {formatDiscount(item.discountType, item.discountValue)}
                   </div>
                 </div>
                 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
                   <button
-                    onClick={() => copyCode(item.id, item.code)}
-                    className={`flex items-center gap-2 px-3 py-2 rounded-lg font-semibold transition-all ${
+                    onClick={() => copyCode(item.id, item.code, item.merchant.domain)}
+                    className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold transition-all ${
                       copiedId === item.id
-                        ? 'bg-emerald-500 text-white'
-                        : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                        ? 'bg-emerald-500 text-white shadow-lg'
+                        : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
                     }`}
                   >
                     {copiedId === item.id ? (
-                      <Check size={18} />
+                      <>
+                        <Check size={20} />
+                        <span>Copié!</span>
+                      </>
                     ) : (
-                      <Copy size={18} />
+                      <>
+                        <Copy size={20} />
+                        <span>Copier</span>
+                      </>
                     )}
                   </button>
                   
@@ -186,42 +241,55 @@ export function FeaturedCodes() {
                     href={`/go/${item.merchant.domain}?code=${item.code}`}
                     target="_blank"
                     rel="noopener"
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold bg-brand-purple text-white hover:bg-brand-purple-dark transition-all"
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold bg-gradient-to-r from-brand-purple to-brand-pink text-white hover:shadow-lg hover:scale-105 transition-all"
                   >
-                    🛒 Shop Now
+                    <span>🛒</span>
+                    <span>Shop Now</span>
                   </a>
                 </div>
               </div>
 
               {/* Description */}
-              <p className="text-gray-600 text-sm mb-4">{item.description}</p>
+              {item.description && (
+                <p className="text-gray-600 text-sm mb-6 line-clamp-2">{item.description}</p>
+              )}
 
               {/* Footer */}
-              <div className="flex items-center justify-between text-sm">
-                <div className="flex items-center gap-4">
-                  {/* Success rate */}
-                  <div className="flex items-center gap-1">
-                    <div className="success-bar w-16">
+              <div className="pt-4 border-t border-gray-200">
+                <div className="flex items-center justify-between mb-3">
+                  {/* Success rate with progress bar */}
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-xs font-semibold text-gray-500 uppercase">Taux de réussite</span>
+                      <span className={`text-sm font-bold ${
+                        item.successRate >= 0.8 ? 'text-emerald-600' : 
+                        item.successRate >= 0.6 ? 'text-yellow-600' : 
+                        'text-gray-500'
+                      }`}>
+                        {Math.round(item.successRate * 100)}%
+                      </span>
+                    </div>
+                    <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
                       <div
-                        className="success-bar-fill"
-                        style={{ width: `${item.successRate * 100}%` }}
+                        className={`h-full rounded-full transition-all ${
+                          item.successRate >= 0.8 ? 'bg-gradient-to-r from-emerald-400 to-emerald-500' :
+                          item.successRate >= 0.6 ? 'bg-gradient-to-r from-yellow-400 to-yellow-500' :
+                          'bg-gradient-to-r from-gray-400 to-gray-500'
+                        }`}
+                        style={{ width: `${Math.min(item.successRate * 100, 100)}%` }}
                       />
                     </div>
-                    <span className="text-emerald-600 font-medium">
-                      {Math.round(item.successRate * 100)}%
-                    </span>
                   </div>
-                  
-                  {/* Usage count */}
-                  <span className="text-gray-500">
-                    {item.usageCount.toLocaleString()} uses
-                  </span>
                 </div>
-
-                {/* Expiry */}
-                <div className="flex items-center gap-1 text-amber-600">
-                  <Clock size={14} />
-                  <span>{item.expiresIn}</span>
+                
+                <div className="flex items-center justify-between text-xs text-gray-500">
+                  <span>💚 {item.usageCount.toLocaleString()} utilisations</span>
+                  {item.expiresIn && (
+                    <div className="flex items-center gap-1">
+                      <Clock size={12} />
+                      <span>{item.expiresIn}</span>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

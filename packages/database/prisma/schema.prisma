@@ -51,6 +51,7 @@ model Merchant {
   analytics       MerchantAnalytics[]
   scrapingConfigs ScrapingConfig[]
   merchantNetworks MerchantNetwork[]  // All networks this merchant is on
+  conversionLogs  ConversionLog[]
   
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
@@ -205,6 +206,7 @@ model PromoCode {
   feedback        CodeFeedback[]
   testResults     CodeTestResult[]
   translations    PromoCodeTranslation[]
+  conversionLogs ConversionLog[]
   
   createdAt       DateTime  @default(now())
   updatedAt       DateTime  @updatedAt
@@ -693,6 +695,7 @@ model User {
   commissions     Commission[]
   submittedCodes  PromoCode[] @relation("SubmittedCodes")
   feedback        CodeFeedback[]
+  conversionLogs  ConversionLog[]
   
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
@@ -1005,6 +1008,81 @@ enum ErrorStatus {
   FIXED
   WONT_FIX
   DUPLICATE
+}
+
+// ============================================
+// CONVERSION LOGS (tracking paiements sans cookie affilié)
+// ============================================
+
+model ConversionLog {
+  id              String   @id @default(cuid())
+  
+  // Merchant info
+  merchantId      String?
+  merchant        Merchant? @relation(fields: [merchantId], references: [id])
+  domain          String
+  
+  // User context
+  userId          String?
+  user            User?    @relation(fields: [userId], references: [id])
+  sessionId       String?
+  platform        VisitPlatform
+  
+  // Conversion details
+  codeId          String?   // Code promo utilisé
+  code            PromoCode? @relation(fields: [codeId], references: [id])
+  orderValue      Float?   // Valeur de la commande (si disponible)
+  savings         Float?   // Économies réalisées
+  
+  // Cookie status
+  hadAffiliateCookie Boolean @default(false) // Si le cookie affilié était présent
+  affiliateNetworkId String? // Réseau affilié qui aurait dû être utilisé
+  cookieDetectedAt   DateTime? // Quand le cookie a été détecté (si présent)
+  
+  // Detection method
+  detectionMethod  ConversionDetectionMethod
+  
+  // Additional context
+  userAgent       String?
+  ipAddress       String?  // Anonymisé (derniers octets masqués)
+  country         String?
+  deviceType      String?
+  
+  // Metadata
+  metadata        Json?    // Informations supplémentaires
+  
+  // Status
+  status          ConversionLogStatus @default(NEW)
+  reviewedAt      DateTime?
+  reviewedBy      String?
+  notes           String?
+  
+  createdAt       DateTime @default(now())
+
+  @@index([merchantId])
+  @@index([domain])
+  @@index([platform])
+  @@index([status])
+  @@index([hadAffiliateCookie])
+  @@index([createdAt])
+  @@index([userId])
+}
+
+enum ConversionDetectionMethod {
+  EXTENSION_AUTO_APPLY    // Extension a auto-appliqué le code
+  MOBILE_ACCESSIBILITY   // App mobile via Accessibility Service
+  MOBILE_KEYBOARD         // App mobile via Custom Keyboard
+  WEB_MANUAL             // Utilisateur web a appliqué manuellement
+  API_WEBHOOK            // Webhook depuis le réseau affilié
+  MANUAL_REPORT          // Signalement manuel
+}
+
+enum ConversionLogStatus {
+  NEW              // Nouveau log, non vérifié
+  VERIFIED         // Vérifié - conversion réelle sans cookie
+  FALSE_POSITIVE   // Faux positif (cookie était présent)
+  INVESTIGATING     // En cours d'investigation
+  RESOLVED         // Résolu (cookie ajouté, problème corrigé)
 }
 
 // ============================================

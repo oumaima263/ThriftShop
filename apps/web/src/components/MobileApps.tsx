@@ -70,23 +70,13 @@ export function MobileApps() {
                   </div>
                 </div>
 
-                {/* Recent codes */}
+                {/* Recent codes - Will be populated from real user data */}
                 <div className="mb-4">
                   <h4 className="text-sm font-semibold text-gray-400 mb-2">Codes récents</h4>
                   <div className="space-y-2">
-                    {[
-                      { store: 'Zalando', code: 'SAVE20', saved: '18€' },
-                      { store: 'Nike', code: 'WINTER25', saved: '35€' },
-                      { store: 'ASOS', code: 'FREESHIP', saved: '5€' },
-                    ].map((item, i) => (
-                      <div key={i} className="flex items-center justify-between bg-dark-surface rounded-lg p-3">
-                        <div>
-                          <div className="font-semibold text-sm">{item.store}</div>
-                          <code className="text-xs text-brand-purple">{item.code}</code>
-                        </div>
-                        <span className="text-emerald-400 font-bold">-{item.saved}</span>
-                      </div>
-                    ))}
+                    <div className="flex items-center justify-center bg-dark-surface rounded-lg p-3 text-gray-500 text-sm">
+                      Vos codes récents apparaîtront ici
+                    </div>
                   </div>
                 </div>
 

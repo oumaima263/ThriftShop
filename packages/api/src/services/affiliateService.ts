@@ -58,7 +58,7 @@ const NETWORK_CONFIGS: Record<string, NetworkConfig> = {
   },
   AMAZON: {
     name: 'Amazon Associates',
-    linkFormat: 'https://www.amazon.{domain}/dp/{product_id}?tag={publisher_id}',
+    linkFormat: '{encoded_url}{separator}tag={publisher_id}',
     signupUrl: 'https://affiliate-program.amazon.com/',
     regions: ['GLOBAL'],
   },
@@ -82,6 +82,11 @@ interface AffiliateClickData {
 /**
  * Generate affiliate link for a merchant URL
  */
+/**
+ * Generate affiliate link with Network Optimizer
+ * Ensures we always use the best network (highest net commission)
+ * AND that our link is the last clicked (cookie guarantee)
+ */
 export async function generateAffiliateLink(
   merchantId: string,
   originalUrl: string,
@@ -92,6 +97,15 @@ export async function generateAffiliateLink(
   shortCode: string;
   disclosure: string;
 }> {
+  // IMPORTANT: Use Network Optimizer to find the BEST network
+  // This ensures we get the highest net commission
+  let bestNetwork = null;
+  try {
+    const { findBestNetwork } = await import('./networkOptimizer');
+    bestNetwork = await findBestNetwork(merchantId);
+  } catch (error) {
+    console.warn('Network Optimizer not available, using merchant default network');
+  }
   // Get merchant with affiliate info
   const merchant = await prisma.merchant.findUnique({
     where: { id: merchantId },
@@ -117,7 +131,21 @@ export async function generateAffiliateLink(
     };
   }
 
-  const network = merchant.affiliateNetwork;
+  // Use best network from Network Optimizer (if available)
+  // Otherwise fallback to merchant's primary network
+  const network = bestNetwork 
+    ? await prisma.affiliateNetwork.findUnique({ where: { id: bestNetwork.networkId } })
+    : merchant.affiliateNetwork;
+  
+  if (!network) {
+    return {
+      affiliateUrl: originalUrl,
+      isAffiliate: false,
+      shortCode: '',
+      disclosure: '',
+    };
+  }
+
   const networkConfig = NETWORK_CONFIGS[network.name];
 
   if (!networkConfig) {
@@ -130,12 +158,18 @@ export async function generateAffiliateLink(
   }
 
   // Generate affiliate URL
-  const affiliateUrl = networkConfig.linkFormat
+  let affiliateUrl = networkConfig.linkFormat
     .replace('{publisher_id}', network.publisherId || '')
     .replace('{merchant_id}', merchant.affiliateProgramId || '')
     .replace('{program_id}', merchant.affiliateProgramId || '')
     .replace('{encoded_url}', encodeURIComponent(originalUrl))
     .replace('{domain}', extractDomain(originalUrl));
+  
+  // Special handling for Amazon - add tag parameter to original URL
+  if (network.name === 'Amazon Associates' && network.publisherId) {
+    const separator = originalUrl.includes('?') ? '&' : '?';
+    affiliateUrl = `${originalUrl}${separator}tag=${network.publisherId}`;
+  }
 
   // Generate short tracking code
   const shortCode = nanoid(8);
@@ -377,5 +411,8 @@ function extractDomain(url: string): string {
     return 'com';
   }
 }
+
+
+
 
 

@@ -134,7 +134,10 @@ respects user privacy at all times.
 ## 📧 Contact for Questions
 
 If Google Play requests additional information:
-- Email: privacy@thriftshop.me
+- Email: contact@qalamsoftware.com
 - Developer: Qalam Software
+
+
+
 
 

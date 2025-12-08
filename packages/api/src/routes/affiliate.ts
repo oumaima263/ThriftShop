@@ -65,6 +65,30 @@ affiliateRouter.post('/click', async (req, res, next) => {
 });
 
 /**
+ * GET /api/affiliate/auto-apply/:domain
+ * Get affiliate link for auto-apply scenarios (used by extension)
+ * Returns trackingUrl that guarantees affiliate cookie
+ */
+affiliateRouter.get('/auto-apply/:domain', async (req, res, next) => {
+  try {
+    const { domain } = req.params;
+    const { codeId } = req.query;
+    
+    const result = await getShopLink(domain, codeId as string | undefined);
+    
+    res.json({
+      success: true,
+      data: {
+        trackingUrl: result.isAffiliate ? result.url : null,
+        disclosure: result.disclosure,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
  * GET /api/affiliate/shop/:domain
  * Get shop link for a merchant domain (used by extension)
  */

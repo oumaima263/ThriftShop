@@ -87,6 +87,37 @@ async function main() {
         isActive: false,
       },
     }),
+    prisma.affiliateNetwork.upsert({
+      where: { name: 'Amazon Associates' },
+      update: {
+        publisherId: '1475147513584-21',
+        isActive: true,
+      },
+      create: {
+        name: 'Amazon Associates',
+        slug: 'amazon',
+        publisherId: '1475147513584-21', // Amazon FR tag
+        registrationUrl: 'https://affiliate-program.amazon.com/',
+        linkFormat: '{encoded_url}{separator}tag={publisher_id}',
+        isActive: true, // ✅ Configured with publisher ID 1475147513584-21 (Amazon FR)
+      },
+    }),
+    prisma.affiliateNetwork.upsert({
+      where: { name: 'TradeDoubler' },
+      update: {
+        publisherId: '2457457',
+        isActive: true,
+      },
+      create: {
+        name: 'TradeDoubler',
+        slug: 'tradedoubler',
+        publisherId: '2457457', // Publisher ID from TradeDoubler dashboard
+        registrationUrl: 'https://www.tradedoubler.com/en/publishers/',
+        linkFormat: 'https://clk.tradedoubler.com/click?p={publisher_id}&a={merchant_id}&url={encoded_url}',
+        isActive: true, // ✅ Configured with publisher ID 2457457
+        // Tokens stored in credentials field (VOUCHERS, UTS, CONVERSIONS, PRODUCTS)
+      },
+    }),
   ]);
 
   console.log(`Created ${networks.length} affiliate networks`);
@@ -175,10 +206,19 @@ async function main() {
 
   // Create sample promo codes
   console.log('Creating promo codes...');
-  const zalandoMerchant = merchants.find(m => m.slug === 'zalando')!;
-  const asosMerchant = merchants.find(m => m.slug === 'asos')!;
-  const nikeMerchant = merchants.find(m => m.slug === 'nike')!;
-  const hmMerchant = merchants.find(m => m.slug === 'hm')!;
+  // Use merchants directly from the array (order: zalando, asos, nike, hm, amazon.de)
+  const [zalandoMerchant, asosMerchant, nikeMerchant, hmMerchant] = merchants;
+
+  // Verify all merchants exist
+  if (!zalandoMerchant || !asosMerchant || !nikeMerchant || !hmMerchant) {
+    console.error('❌ Error: Some merchants not found');
+    console.error('Merchants created:', merchants.length);
+    console.error('Zalando:', zalandoMerchant?.slug || 'NOT FOUND');
+    console.error('ASOS:', asosMerchant?.slug || 'NOT FOUND');
+    console.error('Nike:', nikeMerchant?.slug || 'NOT FOUND');
+    console.error('H&M:', hmMerchant?.slug || 'NOT FOUND');
+    throw new Error('Cannot create promo codes: merchants not found');
+  }
 
   const codes = await Promise.all([
     prisma.promoCode.upsert({

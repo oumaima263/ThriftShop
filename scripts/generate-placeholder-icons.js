@@ -135,3 +135,6 @@ safariIcons.forEach(size => {
 console.log('\n🎉 All placeholder icons generated!');
 console.log('⚠️  Replace these with actual branded images before store submission.');
 
+
+
+

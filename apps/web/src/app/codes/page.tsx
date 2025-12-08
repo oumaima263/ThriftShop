@@ -1,130 +1,60 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Copy, Check, Clock, ExternalLink, Search, Filter } from 'lucide-react';
 
-// All available codes (will be fetched from API in production)
-const ALL_CODES = [
-  {
-    id: '1',
-    code: 'SAVE20',
-    merchant: { name: 'Zalando', domain: 'zalando.com', logo: 'https://logo.clearbit.com/zalando.com' },
-    discountType: 'PERCENTAGE',
-    discountValue: 20,
-    description: '20% off your first order',
-    category: 'Fashion',
-    successRate: 0.96,
-    expiresIn: '2 days',
-  },
-  {
-    id: '2',
-    code: 'FREESHIP',
-    merchant: { name: 'ASOS', domain: 'asos.com', logo: 'https://logo.clearbit.com/asos.com' },
-    discountType: 'FREE_SHIPPING',
-    discountValue: 0,
-    description: 'Free shipping on all orders',
-    category: 'Fashion',
-    successRate: 0.99,
-    expiresIn: '5 days',
-  },
-  {
-    id: '3',
-    code: 'WINTER25',
-    merchant: { name: 'Nike', domain: 'nike.com', logo: 'https://logo.clearbit.com/nike.com' },
-    discountType: 'PERCENTAGE',
-    discountValue: 25,
-    description: 'Winter sale extra 25% off',
-    category: 'Sports',
-    successRate: 0.93,
-    expiresIn: '12 hours',
-  },
-  {
-    id: '4',
-    code: 'DEAL15',
-    merchant: { name: 'H&M', domain: 'hm.com', logo: 'https://logo.clearbit.com/hm.com' },
-    discountType: 'PERCENTAGE',
-    discountValue: 15,
-    description: '15% off everything',
-    category: 'Fashion',
-    successRate: 0.88,
-    expiresIn: '3 days',
-  },
-  {
-    id: '5',
-    code: 'ADIDAS30',
-    merchant: { name: 'Adidas', domain: 'adidas.com', logo: 'https://logo.clearbit.com/adidas.com' },
-    discountType: 'PERCENTAGE',
-    discountValue: 30,
-    description: '30% off outlet items',
-    category: 'Sports',
-    successRate: 0.91,
-    expiresIn: '1 week',
-  },
-  {
-    id: '6',
-    code: 'BEAUTY20',
-    merchant: { name: 'Sephora', domain: 'sephora.fr', logo: 'https://logo.clearbit.com/sephora.com' },
-    discountType: 'PERCENTAGE',
-    discountValue: 20,
-    description: '20% off on selected brands',
-    category: 'Beauty',
-    successRate: 0.85,
-    expiresIn: '4 days',
-  },
-  {
-    id: '7',
-    code: 'TECH10',
-    merchant: { name: 'Fnac', domain: 'fnac.com', logo: 'https://logo.clearbit.com/fnac.com' },
-    discountType: 'FIXED',
-    discountValue: 10,
-    description: '10€ off orders over 50€',
-    category: 'Electronics',
-    successRate: 0.82,
-    expiresIn: '6 days',
-  },
-  {
-    id: '8',
-    code: 'CDISCOUNT15',
-    merchant: { name: 'Cdiscount', domain: 'cdiscount.com', logo: 'https://logo.clearbit.com/cdiscount.com' },
-    discountType: 'PERCENTAGE',
-    discountValue: 15,
-    description: '15% off electronics',
-    category: 'Electronics',
-    successRate: 0.79,
-    expiresIn: '2 days',
-  },
-  {
-    id: '9',
-    code: 'SHEIN35',
-    merchant: { name: 'Shein', domain: 'shein.com', logo: 'https://logo.clearbit.com/shein.com' },
-    discountType: 'PERCENTAGE',
-    discountValue: 35,
-    description: '35% off first order',
-    category: 'Fashion',
-    successRate: 0.94,
-    expiresIn: '3 days',
-  },
-  {
-    id: '10',
-    code: 'BOOKING10',
-    merchant: { name: 'Booking.com', domain: 'booking.com', logo: 'https://logo.clearbit.com/booking.com' },
-    discountType: 'PERCENTAGE',
-    discountValue: 10,
-    description: '10% off hotel stays',
-    category: 'Travel',
-    successRate: 0.87,
-    expiresIn: '1 week',
-  },
-];
-
-const CATEGORIES = ['All', 'Fashion', 'Electronics', 'Beauty', 'Sports', 'Travel', 'Food'];
+interface Code {
+  id: string;
+  code: string;
+  merchant: { name: string; domain: string; logo: string };
+  discountType: string;
+  discountValue: number;
+  description: string;
+  category?: string;
+  successRate: number;
+  expiresIn?: string;
+  validUntil?: string;
+}
 
 export default function CodesPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [codes, setCodes] = useState<Code[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [categories, setCategories] = useState<string[]>(['All']);
+
+  useEffect(() => {
+    async function fetchCodes() {
+      try {
+        setLoading(true);
+        const response = await fetch('/api/codes?limit=100');
+        const data = await response.json();
+        
+        if (data.success && data.data?.codes) {
+          setCodes(data.data.codes);
+          
+          // Extract unique categories
+          const uniqueCategories = new Set<string>(['All']);
+          data.data.codes.forEach((code: Code) => {
+            if (code.category) {
+              uniqueCategories.add(code.category);
+            }
+          });
+          setCategories(Array.from(uniqueCategories));
+        }
+      } catch (error) {
+        console.error('Failed to fetch codes:', error);
+        setCodes([]);
+      } finally {
+        setLoading(false);
+      }
+    }
+    
+    fetchCodes();
+  }, []);
 
   const copyCode = async (id: string, code: string) => {
     await navigator.clipboard.writeText(code);
@@ -138,7 +68,22 @@ export default function CodesPage() {
     return `${value}€`;
   };
 
-  const filteredCodes = ALL_CODES.filter(code => {
+  const getExpiresIn = (validUntil?: string): string => {
+    if (!validUntil) return 'No expiry';
+    const expiry = new Date(validUntil);
+    const now = new Date();
+    const diff = expiry.getTime() - now.getTime();
+    const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+    
+    if (days < 0) return 'Expired';
+    if (days === 0) return 'Today';
+    if (days === 1) return '1 day';
+    if (days < 7) return `${days} days`;
+    const weeks = Math.floor(days / 7);
+    return `${weeks} week${weeks > 1 ? 's' : ''}`;
+  };
+
+  const filteredCodes = codes.filter(code => {
     const matchesSearch = code.merchant.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          code.code.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesCategory = selectedCategory === 'All' || code.category === selectedCategory;
@@ -172,7 +117,7 @@ export default function CodesPage() {
 
           {/* Categories */}
           <div className="flex gap-2 overflow-x-auto pb-2">
-            {CATEGORIES.map(cat => (
+            {categories.map(cat => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
@@ -191,9 +136,18 @@ export default function CodesPage() {
         {/* Results count */}
         <p className="text-gray-500 mb-6">{filteredCodes.length} codes found</p>
 
+        {/* Loading state */}
+        {loading && (
+          <div className="text-center py-12">
+            <div className="animate-spin text-4xl mb-4">⏳</div>
+            <p className="text-gray-400">Chargement des codes...</p>
+          </div>
+        )}
+
         {/* Codes Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filteredCodes.map((item) => (
+        {!loading && (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filteredCodes.map((item) => (
             <div
               key={item.id}
               className="bg-dark-surface border border-dark-border rounded-xl p-5 hover:border-brand-purple/50 transition"
@@ -245,7 +199,7 @@ export default function CodesPage() {
                 <div className="flex items-center gap-3 text-sm">
                   <span className="text-emerald-400">{Math.round(item.successRate * 100)}% success</span>
                   <span className="text-amber-500 flex items-center gap-1">
-                    <Clock size={14} /> {item.expiresIn}
+                    <Clock size={14} /> {getExpiresIn(item.validUntil)}
                   </span>
                 </div>
                 
@@ -259,10 +213,11 @@ export default function CodesPage() {
               </div>
             </div>
           ))}
-        </div>
+          </div>
+        )}
 
         {/* Empty state */}
-        {filteredCodes.length === 0 && (
+        {!loading && filteredCodes.length === 0 && (
           <div className="text-center py-12">
             <div className="text-6xl mb-4">🔍</div>
             <h3 className="text-xl font-semibold text-white mb-2">No codes found</h3>
@@ -273,4 +228,7 @@ export default function CodesPage() {
     </main>
   );
 }
+
+
+
 

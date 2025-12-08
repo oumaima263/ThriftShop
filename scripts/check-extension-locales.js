@@ -59,3 +59,6 @@ if (issues.length > 0) {
 console.log('✅ All extension locale files contain the expected keys.');
 
 
+
+
+

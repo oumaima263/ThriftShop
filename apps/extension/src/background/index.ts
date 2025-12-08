@@ -1,275 +1,212 @@
 /**
- * DealDrop Extension - Background Service Worker
- * Handles API communication, code caching, and affiliate tracking
+ * ThriftShop Extension - Background Service Worker
+ * Handles API calls, message routing, and background tasks
  */
 
-import { API_BASE_URL, CACHE_DURATION_MS } from '../config';
-import type { PromoCode, Merchant } from '@dealdrop/shared';
+import { API_BASE_URL } from '../config';
 
-// Types
-interface CachedCodes {
-  codes: PromoCode[];
-  timestamp: number;
-  merchant: string;
-}
+// Cache for codes (domain -> codes)
+const codesCache = new Map<string, { codes: any[]; timestamp: number }>();
+const CACHE_DURATION = 60 * 1000; // 1 minute
 
-// Cache storage
-const codeCache = new Map<string, CachedCodes>();
-
-// Initialize extension
-chrome.runtime.onInstalled.addListener(async (details) => {
-  console.log('🎯 DealDrop installed:', details.reason);
-  
-  // Set default settings
-  await chrome.storage.local.set({
-    autoApply: true,
-    showNotifications: true,
-    locale: navigator.language.split('-')[0] || 'en',
-    totalSavings: 0,
-    codesApplied: 0,
-  });
-  
-  // Setup periodic code validation alarm (every minute)
-  chrome.alarms.create('validateCodes', { periodInMinutes: 1 });
-});
-
-// Handle alarms
-chrome.alarms.onAlarm.addListener(async (alarm) => {
-  if (alarm.name === 'validateCodes') {
-    await validateCachedCodes();
-  }
-});
-
-// Listen for messages from content scripts and popup
+/**
+ * Handle messages from content scripts and popup
+ */
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  handleMessage(message, sender).then(sendResponse);
+  handleMessage(message, sender)
+    .then(response => sendResponse({ success: true, ...response }))
+    .catch(error => sendResponse({ success: false, error: error.message }));
+  
   return true; // Keep channel open for async response
 });
 
-async function handleMessage(
-  message: { type: string; payload?: any },
-  sender: chrome.runtime.MessageSender
-): Promise<any> {
-  switch (message.type) {
+async function handleMessage(message: any, sender: chrome.runtime.MessageSender) {
+  const { type, payload } = message;
+
+  switch (type) {
     case 'GET_CODES':
-      return getCodesForMerchant(message.payload.domain);
+      return await getCodes(payload.domain);
     
-    case 'VERIFY_CODE':
-      return verifyCode(message.payload.code, message.payload.merchantId);
-    
-    case 'TRACK_USAGE':
-      return trackCodeUsage(message.payload);
+    case 'GET_AFFILIATE_LINK':
+      return await getAffiliateLink(payload.domain, payload.codeId);
     
     case 'GET_SETTINGS':
-      return chrome.storage.local.get([
-        'autoApply',
-        'showNotifications',
-        'locale',
-        'totalSavings',
-        'codesApplied',
-      ]);
+      return await getSettings();
     
     case 'UPDATE_SETTINGS':
-      return chrome.storage.local.set(message.payload);
+      return await updateSettings(payload);
     
     case 'GET_STATS':
-      return getStats();
+      return await getStats();
     
-    // Store code from ThriftShop website for auto-fill
-    case 'THRIFTSHOP_STORE_CODE':
-      return storePendingCode(message.payload.code, message.payload.merchant);
+    case 'TRACK_USAGE':
+      return await trackUsage(payload);
     
-    // Get pending code for auto-fill
-    case 'GET_PENDING_CODE':
-      return getPendingCode();
-    
-    // Mark code as applied
-    case 'MARK_CODE_APPLIED':
-      return markCodeApplied();
+    case 'TRACK_EVENT':
+      return await trackEvent(payload);
     
     default:
-      console.warn('Unknown message type:', message.type);
-      return { error: 'Unknown message type' };
+      throw new Error(`Unknown message type: ${type}`);
   }
 }
 
 /**
- * Store a pending code to be auto-filled
+ * GET_CODES - Fetch promo codes for a domain
  */
-async function storePendingCode(code: string, merchant: string): Promise<{ success: boolean }> {
-  await chrome.storage.local.set({
-    pendingCode: {
-      code,
-      merchant,
-      timestamp: Date.now(),
-      applied: false,
-    }
-  });
-  console.log('💾 Stored pending code:', code, 'for', merchant);
-  return { success: true };
-}
-
-/**
- * Get pending code for auto-fill
- */
-async function getPendingCode(): Promise<{ code: string; merchant: string } | null> {
-  const result = await chrome.storage.local.get('pendingCode');
-  const pending = result.pendingCode;
-  
-  if (!pending) return null;
-  
-  // Check if expired (30 minutes)
-  if (Date.now() - pending.timestamp > 30 * 60 * 1000) {
-    await chrome.storage.local.remove('pendingCode');
-    return null;
-  }
-  
-  // Check if already applied
-  if (pending.applied) return null;
-  
-  return { code: pending.code, merchant: pending.merchant };
-}
-
-/**
- * Mark code as applied
- */
-async function markCodeApplied(): Promise<{ success: boolean }> {
-  const result = await chrome.storage.local.get('pendingCode');
-  if (result.pendingCode) {
-    result.pendingCode.applied = true;
-    await chrome.storage.local.set({ pendingCode: result.pendingCode });
-    return { success: true };
-  }
-  return { success: false };
-}
-
-/**
- * Fetch promo codes for a merchant domain
- */
-async function getCodesForMerchant(domain: string): Promise<{ codes: PromoCode[]; merchant?: Merchant }> {
-  // Check cache first
-  const cached = codeCache.get(domain);
-  if (cached && Date.now() - cached.timestamp < CACHE_DURATION_MS) {
-    console.log(`📦 Cache hit for ${domain}`);
+async function getCodes(domain: string) {
+  // Check cache
+  const cached = codesCache.get(domain);
+  if (cached && Date.now() - cached.timestamp < CACHE_DURATION) {
     return { codes: cached.codes };
   }
-  
+
   try {
-    const response = await fetch(`${API_BASE_URL}/codes/merchant/${encodeURIComponent(domain)}`);
-    
-    if (!response.ok) {
-      throw new Error(`API error: ${response.status}`);
-    }
-    
+    const response = await fetch(`${API_BASE_URL}/codes/merchant/${domain}`);
     const data = await response.json();
     
+    const codes = data.data?.codes || [];
+    
     // Update cache
-    codeCache.set(domain, {
-      codes: data.codes,
+    codesCache.set(domain, {
+      codes,
       timestamp: Date.now(),
-      merchant: domain,
     });
     
-    // Update badge if codes found
-    if (data.codes.length > 0) {
-      await updateBadge(data.codes.length);
-    }
-    
-    return data;
+    return { codes };
   } catch (error) {
     console.error('Failed to fetch codes:', error);
+    // Return cached data if available, even if expired
+    if (cached) {
+      return { codes: cached.codes };
+    }
     return { codes: [] };
   }
 }
 
 /**
- * Verify a promo code works
+ * GET_AFFILIATE_LINK - Get affiliate link for auto-apply scenarios
  */
-async function verifyCode(code: string, merchantId: string): Promise<{ valid: boolean }> {
+async function getAffiliateLink(domain: string, codeId?: string) {
   try {
-    const response = await fetch(`${API_BASE_URL}/codes/verify`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code, merchantId }),
-    });
+    const url = codeId 
+      ? `${API_BASE_URL}/affiliate/auto-apply/${domain}?codeId=${codeId}`
+      : `${API_BASE_URL}/affiliate/auto-apply/${domain}`;
     
-    return response.json();
+    const response = await fetch(url);
+    const data = await response.json();
+    
+    return {
+      trackingUrl: data.data?.trackingUrl || null,
+      disclosure: data.data?.disclosure || null,
+    };
   } catch (error) {
-    console.error('Failed to verify code:', error);
-    return { valid: false };
+    console.error('Failed to fetch affiliate link:', error);
+    return {
+      trackingUrl: null,
+      disclosure: null,
+    };
   }
 }
 
 /**
- * Track when a code is used
+ * GET_SETTINGS - Get user settings
  */
-async function trackCodeUsage(payload: {
-  codeId: string;
-  success: boolean;
-  savings?: number;
-  orderValue?: number;
-}): Promise<void> {
-  try {
-    // Update local stats
-    const stats = await chrome.storage.local.get(['totalSavings', 'codesApplied']);
-    
-    if (payload.success) {
-      await chrome.storage.local.set({
-        totalSavings: (stats.totalSavings || 0) + (payload.savings || 0),
-        codesApplied: (stats.codesApplied || 0) + 1,
+async function getSettings() {
+  return new Promise((resolve) => {
+    chrome.storage.local.get([
+      'autoApply',
+      'showNotifications',
+      'locale',
+      'analytics',
+      'supportThriftShop',
+      'affiliateAutoSupport',
+    ], (result) => {
+      resolve({
+        autoApply: result.autoApply !== false, // Default: true
+        showNotifications: result.showNotifications !== false, // Default: true
+        locale: result.locale || 'en',
+        analytics: result.analytics !== false, // Default: true
+        supportThriftShop: result.supportThriftShop !== false, // Default: true
+        affiliateAutoSupport: result.affiliateAutoSupport !== false, // Default: true
       });
-    }
-    
-    // Send to API
-    await fetch(`${API_BASE_URL}/codes/usage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        ...payload,
-        platform: 'WEB_EXTENSION',
-        timestamp: new Date().toISOString(),
-      }),
     });
+  });
+}
+
+/**
+ * UPDATE_SETTINGS - Update user settings
+ */
+async function updateSettings(settings: any) {
+  return new Promise((resolve) => {
+    chrome.storage.local.set(settings, () => {
+      resolve({ success: true });
+    });
+  });
+}
+
+/**
+ * GET_STATS - Get user statistics
+ */
+async function getStats() {
+  return new Promise((resolve) => {
+    chrome.storage.local.get(['totalSavings', 'codesApplied'], (result) => {
+      resolve({
+        totalSavings: result.totalSavings || 0,
+        codesApplied: result.codesApplied || 0,
+      });
+    });
+  });
+}
+
+/**
+ * TRACK_USAGE - Track code usage
+ */
+async function trackUsage(payload: any) {
+  try {
+    // Store locally
+    chrome.storage.local.get(['totalSavings', 'codesApplied'], (result) => {
+      chrome.storage.local.set({
+        totalSavings: (result.totalSavings || 0) + (payload.savings || 0),
+        codesApplied: (result.codesApplied || 0) + 1,
+      });
+    });
+    
+    // Send to API (optional, for analytics)
+    // await fetch(`${API_BASE_URL}/tracking/usage`, {
+    //   method: 'POST',
+    //   headers: { 'Content-Type': 'application/json' },
+    //   body: JSON.stringify(payload),
+    // });
+    
+    return { success: true };
   } catch (error) {
     console.error('Failed to track usage:', error);
+    return { success: false };
   }
 }
 
 /**
- * Update extension badge with code count
+ * TRACK_EVENT - Track custom events
  */
-async function updateBadge(count: number): Promise<void> {
-  await chrome.action.setBadgeText({ text: count > 0 ? count.toString() : '' });
-  await chrome.action.setBadgeBackgroundColor({ color: '#10B981' }); // Green
+async function trackEvent(payload: any) {
+  try {
+    // Store locally or send to API
+    console.log('Event tracked:', payload);
+    return { success: true };
+  } catch (error) {
+    console.error('Failed to track event:', error);
+    return { success: false };
+  }
 }
 
-/**
- * Validate cached codes periodically
- */
-async function validateCachedCodes(): Promise<void> {
-  console.log('🔄 Validating cached codes...');
-  // This would call the API to check for expired codes
-  // For now, just clear old cache entries
+// Clear cache periodically
+setInterval(() => {
   const now = Date.now();
-  for (const [domain, cached] of codeCache.entries()) {
-    if (now - cached.timestamp > CACHE_DURATION_MS) {
-      codeCache.delete(domain);
+  for (const [domain, cached] of codesCache.entries()) {
+    if (now - cached.timestamp > CACHE_DURATION) {
+      codesCache.delete(domain);
     }
   }
-}
+}, 5 * 60 * 1000); // Every 5 minutes
 
-/**
- * Get user statistics
- */
-async function getStats(): Promise<{ totalSavings: number; codesApplied: number }> {
-  const stats = await chrome.storage.local.get(['totalSavings', 'codesApplied']);
-  return {
-    totalSavings: stats.totalSavings || 0,
-    codesApplied: stats.codesApplied || 0,
-  };
-}
-
-console.log('🎯 DealDrop background service worker started');
-
-
-
+console.log('✅ ThriftShop background service worker loaded');

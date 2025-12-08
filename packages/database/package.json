@@ -14,11 +14,20 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "db:generate": "prisma generate",
-    "db:push": "prisma db push",
-    "db:migrate": "prisma migrate dev",
-    "db:studio": "prisma studio",
-    "db:seed": "tsx prisma/seed.ts"
+    "postinstall": "prisma generate --schema=./prisma/schema.prisma",
+    "db:generate": "prisma generate --schema=./prisma/schema.prisma",
+    "db:push": "prisma db push --schema=./prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema=./prisma/schema.prisma",
+    "db:studio": "prisma studio --schema=./prisma/schema.prisma",
+    "db:seed": "tsx prisma/seed.ts",
+    "db:seed:scraping": "tsx prisma/seed-scraping.ts",
+    "db:seed:all": "tsx prisma/seed.ts && tsx prisma/seed-scraping.ts",
+    "db:check": "tsx prisma/check-seed.ts",
+    "db:check:duplicates": "tsx prisma/check-duplicates.ts",
+    "db:check:errors": "tsx prisma/check-errors.ts"
+  },
+  "prisma": {
+    "schema": "./prisma/schema.prisma"
   },
   "dependencies": {
     "@prisma/client": "^5.7.0",

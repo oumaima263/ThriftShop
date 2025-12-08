@@ -141,11 +141,26 @@ body {
   background: var(--bg-secondary);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  transition: border-color 0.2s;
+  transition: all 0.2s;
 }
 
 .code-item:hover {
   border-color: var(--primary);
+}
+
+.code-item-exclusive {
+  border-color: var(--warning);
+  border-width: 2px;
+  background: rgba(245, 158, 11, 0.05);
+}
+
+.code-item-high-success {
+  border-color: var(--success);
+}
+
+.code-item-exclusive.code-item-high-success {
+  border-color: var(--warning);
+  box-shadow: 0 0 0 1px var(--success);
 }
 
 .code-info {
@@ -154,6 +169,32 @@ body {
   gap: 4px;
   flex: 1;
   min-width: 0;
+}
+
+.code-header-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.code-badge {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.code-badge-exclusive {
+  background: var(--warning);
+  color: white;
+}
+
+.code-badge-success {
+  background: var(--success);
+  color: white;
 }
 
 .code-value {
@@ -182,9 +223,35 @@ body {
   text-overflow: ellipsis;
 }
 
+.code-rate-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.code-rate-bar {
+  width: 50px;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.code-rate-fill {
+  height: 100%;
+  background: var(--success);
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+.code-rate-fill-high {
+  background: #22c55e;
+}
+
 .code-rate {
   font-size: 11px;
   color: var(--text-muted);
+  font-weight: 600;
 }
 
 .copy-btn {
@@ -206,6 +273,33 @@ body {
 
 .copy-btn.copied {
   background: var(--success);
+}
+
+.code-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.shop-btn {
+  padding: 8px 12px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.shop-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(99, 102, 241, 0.3);
 }
 
 /* No Codes */
@@ -278,6 +372,9 @@ body {
 .popup-footer a:hover {
   color: var(--primary);
 }
+
+
+
 
 
 

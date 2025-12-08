@@ -215,3 +215,6 @@ eas submit --platform android
 - [ ] Data Safety rempli
 - [ ] Privacy Policy URL : https://thriftshop.me/privacy
 
+
+
+

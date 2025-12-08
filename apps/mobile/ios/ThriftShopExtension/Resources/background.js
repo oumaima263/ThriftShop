@@ -96,9 +96,8 @@ async function handleGetCoupons(message, sender) {
   } catch (error) {
     console.error('❌ ThriftShop BG: Error fetching coupons', error);
     
-    // Return mock data for testing
-    const mockCoupons = getMockCoupons(domain);
-    return { coupons: mockCoupons, source: 'mock' };
+    // Return empty array instead of mock data
+    return { coupons: [], source: 'error' };
   }
 }
 
@@ -151,36 +150,6 @@ async function fetchFromAPI(domain) {
   return data.codes || data || [];
 }
 
-/**
- * Mock coupons for testing
- */
-function getMockCoupons(domain) {
-  console.log('🎭 ThriftShop BG: Returning mock coupons for testing');
-  
-  return [
-    {
-      code: 'MACKLEMORE20',
-      description: 'Code de test - 20% de réduction',
-      discountType: 'PERCENTAGE',
-      discountValue: 20,
-      successRate: 0.95
-    },
-    {
-      code: 'THRIFT10',
-      description: 'Code de test - 10€ de réduction',
-      discountType: 'FIXED_AMOUNT',
-      discountValue: 10,
-      successRate: 0.88
-    },
-    {
-      code: 'FREESHIP',
-      description: 'Livraison gratuite',
-      discountType: 'FREE_SHIPPING',
-      discountValue: 0,
-      successRate: 0.92
-    }
-  ];
-}
 
 /**
  * Cache coupons for a domain
@@ -290,5 +259,8 @@ browserAPI.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
 });
 
 console.log('✅ ThriftShop: Background service worker initialized');
+
+
+
 
 

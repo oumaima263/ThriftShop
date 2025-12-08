@@ -1,23 +1,62 @@
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, Image } from 'react-native';
+import { useState, useEffect } from 'react';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity, Image, ActivityIndicator } from 'react-native';
 import { Link } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-const MOCK_STORES = [
-  { id: '1', name: 'Zalando', slug: 'zalando', domain: 'zalando.com', codesCount: 12, logo: 'https://logo.clearbit.com/zalando.com' },
-  { id: '2', name: 'ASOS', slug: 'asos', domain: 'asos.com', codesCount: 8, logo: 'https://logo.clearbit.com/asos.com' },
-  { id: '3', name: 'Nike', slug: 'nike', domain: 'nike.com', codesCount: 15, logo: 'https://logo.clearbit.com/nike.com' },
-  { id: '4', name: 'Adidas', slug: 'adidas', domain: 'adidas.com', codesCount: 9, logo: 'https://logo.clearbit.com/adidas.com' },
-  { id: '5', name: 'Amazon', slug: 'amazon', domain: 'amazon.com', codesCount: 25, logo: 'https://logo.clearbit.com/amazon.com' },
-  { id: '6', name: 'H&M', slug: 'hm', domain: 'hm.com', codesCount: 7, logo: 'https://logo.clearbit.com/hm.com' },
-];
+interface Store {
+  id: string;
+  name: string;
+  slug: string;
+  domain: string;
+  codesCount: number;
+  logo: string;
+}
 
 export default function StoresScreen() {
   const { t } = useTranslation();
+  const [stores, setStores] = useState<Store[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchStores() {
+      try {
+        const response = await fetch('https://api.thriftshop.me/api/merchants?limit=100');
+        const data = await response.json();
+        
+        if (data.success && data.data) {
+          setStores(data.data.map((m: any) => ({
+            id: m.id,
+            name: m.name,
+            slug: m.slug,
+            domain: m.domain,
+            codesCount: m.codesCount || 0,
+            logo: m.logo || `https://logo.clearbit.com/${m.domain}`,
+          })));
+        }
+      } catch (error) {
+        console.error('Failed to fetch stores:', error);
+        setStores([]);
+      } finally {
+        setLoading(false);
+      }
+    }
+    
+    fetchStores();
+  }, []);
+
+  if (loading) {
+    return (
+      <View style={[styles.container, styles.center]}>
+        <ActivityIndicator size="large" color="#6366f1" />
+        <Text style={styles.loadingText}>{t('common.loading')}</Text>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
       <FlatList
-        data={MOCK_STORES}
+        data={stores}
         keyExtractor={(item) => item.id}
         numColumns={2}
         contentContainerStyle={styles.list}
@@ -33,6 +72,11 @@ export default function StoresScreen() {
             </TouchableOpacity>
           </Link>
         )}
+        ListEmptyComponent={
+          <View style={styles.center}>
+            <Text style={styles.emptyText}>{t('common.noStores') || 'No stores available'}</Text>
+          </View>
+        }
       />
     </View>
   );
@@ -42,6 +86,20 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#0f0f23',
+  },
+  center: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 40,
+  },
+  loadingText: {
+    color: '#94a3b8',
+    marginTop: 12,
+  },
+  emptyText: {
+    color: '#94a3b8',
+    fontSize: 16,
   },
   list: {
     padding: 16,
@@ -78,6 +136,9 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
 });
+
+
+
 
 
 

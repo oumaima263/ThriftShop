@@ -209,6 +209,32 @@
       </div>
     </div>
     
+    <div class="section">
+      <h2>Support ThriftShop</h2>
+      
+      <div class="setting">
+        <div class="setting-info">
+          <h3>Soutenez ThriftShop automatiquement</h3>
+          <p>Activez pour garantir que ThriftShop reçoit une commission lors de vos achats (gratuit pour vous)</p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="supportThriftShop" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      
+      <div class="setting">
+        <div class="setting-info">
+          <h3>Support automatique des liens affiliés</h3>
+          <p>Essaie d'intercepter les boutons checkout pour garantir le cookie d'affiliation (Alternative 3)</p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="affiliateAutoSupport" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+    
     <div class="footer">
       <p>ThriftShop v1.0.0 • <a href="https://thriftshop.me/privacy">Privacy Policy</a> • <a href="https://thriftshop.me/support">Support</a></p>
     </div>
@@ -216,11 +242,13 @@
   
   <script>
     // Load settings
-    chrome.storage.local.get(['autoApply', 'showNotifications', 'locale', 'analytics'], (result) => {
+    chrome.storage.local.get(['autoApply', 'showNotifications', 'locale', 'analytics', 'supportThriftShop', 'affiliateAutoSupport'], (result) => {
       document.getElementById('autoApply').checked = result.autoApply !== false;
       document.getElementById('showNotifications').checked = result.showNotifications !== false;
       document.getElementById('locale').value = result.locale || 'en';
       document.getElementById('analytics').checked = result.analytics !== false;
+      document.getElementById('supportThriftShop').checked = result.supportThriftShop !== false;
+      document.getElementById('affiliateAutoSupport').checked = result.affiliateAutoSupport !== false;
     });
     
     // Save settings on change
@@ -231,6 +259,8 @@
           showNotifications: document.getElementById('showNotifications').checked,
           locale: document.getElementById('locale').value,
           analytics: document.getElementById('analytics').checked,
+          supportThriftShop: document.getElementById('supportThriftShop').checked,
+          affiliateAutoSupport: document.getElementById('affiliateAutoSupport').checked,
         });
       });
     });

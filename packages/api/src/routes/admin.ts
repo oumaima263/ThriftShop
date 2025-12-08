@@ -373,6 +373,184 @@ router.get('/errors/stats', authMiddleware, async (req: AuthRequest, res: Respon
 });
 
 // ============================================
+// CONVERSION LOGS (paiements sans cookie affilié)
+// ============================================
+
+router.get('/conversions', authMiddleware, async (req: AuthRequest, res: Response) => {
+  try {
+    const { 
+      page = '1', 
+      limit = '50',
+      domain,
+      platform,
+      status,
+      hadCookie,
+      from,
+      to,
+    } = req.query;
+
+    const where: any = {};
+    
+    if (domain) where.domain = { contains: domain as string };
+    if (platform) where.platform = platform;
+    if (status) where.status = status;
+    if (hadCookie !== undefined) where.hadAffiliateCookie = hadCookie === 'true';
+    if (from) where.createdAt = { ...where.createdAt, gte: new Date(from as string) };
+    if (to) where.createdAt = { ...where.createdAt, lte: new Date(to as string) };
+
+    const [conversions, total] = await Promise.all([
+      prisma.conversionLog.findMany({
+        where,
+        include: {
+          merchant: {
+            select: { name: true, domain: true, logo: true },
+          },
+          code: {
+            select: { code: true, discountType: true, discountValue: true },
+          },
+          user: {
+            select: { email: true, name: true },
+          },
+        },
+        orderBy: { createdAt: 'desc' },
+        skip: (parseInt(page as string) - 1) * parseInt(limit as string),
+        take: parseInt(limit as string),
+      }),
+      prisma.conversionLog.count({ where }),
+    ]);
+
+    res.json({
+      conversions: conversions.map(c => ({
+        id: c.id,
+        domain: c.domain,
+        merchant: c.merchant ? {
+          name: c.merchant.name,
+          domain: c.merchant.domain,
+          logo: c.merchant.logo,
+        } : null,
+        platform: c.platform,
+        code: c.code ? {
+          code: c.code.code,
+          discount: `${c.code.discountValue}${c.code.discountType === 'PERCENTAGE' ? '%' : '€'}`,
+        } : null,
+        orderValue: c.orderValue,
+        savings: c.savings,
+        hadAffiliateCookie: c.hadAffiliateCookie,
+        detectionMethod: c.detectionMethod,
+        status: c.status,
+        country: c.country,
+        deviceType: c.deviceType,
+        createdAt: c.createdAt,
+        reviewedAt: c.reviewedAt,
+        notes: c.notes,
+      })),
+      pagination: {
+        page: parseInt(page as string),
+        limit: parseInt(limit as string),
+        total,
+        pages: Math.ceil(total / parseInt(limit as string)),
+      },
+    });
+  } catch (error) {
+    console.error('Conversions error:', error);
+    res.status(500).json({ error: 'Failed to get conversions' });
+  }
+});
+
+// Conversion stats
+router.get('/conversions/stats', authMiddleware, async (req: AuthRequest, res: Response) => {
+  try {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const weekAgo = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000);
+    const monthAgo = new Date(today.getTime() - 30 * 24 * 60 * 60 * 1000);
+
+    const [
+      total,
+      withoutCookie,
+      withCookie,
+      todayCount,
+      weekCount,
+      monthCount,
+      byPlatform,
+      byDomain,
+      totalLostRevenue,
+    ] = await Promise.all([
+      prisma.conversionLog.count(),
+      prisma.conversionLog.count({ where: { hadAffiliateCookie: false } }),
+      prisma.conversionLog.count({ where: { hadAffiliateCookie: true } }),
+      prisma.conversionLog.count({ where: { createdAt: { gte: today } } }),
+      prisma.conversionLog.count({ where: { createdAt: { gte: weekAgo } } }),
+      prisma.conversionLog.count({ where: { createdAt: { gte: monthAgo } } }),
+      prisma.conversionLog.groupBy({
+        by: ['platform'],
+        _count: { id: true },
+        where: { hadAffiliateCookie: false },
+        orderBy: { _count: { id: 'desc' } },
+      }),
+      prisma.conversionLog.groupBy({
+        by: ['domain'],
+        _count: { id: true },
+        _sum: { orderValue: true },
+        where: { hadAffiliateCookie: false },
+        orderBy: { _count: { id: 'desc' } },
+        take: 20,
+      }),
+      prisma.conversionLog.aggregate({
+        where: { hadAffiliateCookie: false },
+        _sum: { orderValue: true },
+      }),
+    ]);
+
+    res.json({
+      total,
+      withoutCookie,
+      withCookie,
+      cookieRate: total > 0 ? (withCookie / total) * 100 : 0,
+      today: todayCount,
+      week: weekCount,
+      month: monthCount,
+      byPlatform: byPlatform.map(p => ({
+        platform: p.platform,
+        count: p._count.id,
+      })),
+      topDomains: byDomain.map(d => ({
+        domain: d.domain,
+        count: d._count.id,
+        totalValue: d._sum.orderValue || 0,
+      })),
+      estimatedLostRevenue: totalLostRevenue._sum.orderValue || 0,
+    });
+  } catch (error) {
+    console.error('Conversion stats error:', error);
+    res.status(500).json({ error: 'Failed to get conversion stats' });
+  }
+});
+
+// Update conversion status
+router.patch('/conversions/:id', authMiddleware, async (req: AuthRequest, res: Response) => {
+  try {
+    const { id } = req.params;
+    const { status, notes } = req.body;
+
+    const conversion = await prisma.conversionLog.update({
+      where: { id },
+      data: {
+        status,
+        notes,
+        reviewedAt: status !== 'NEW' ? new Date() : null,
+        reviewedBy: req.admin?.email,
+      },
+    });
+
+    res.json({ conversion });
+  } catch (error) {
+    console.error('Update conversion error:', error);
+    res.status(500).json({ error: 'Failed to update conversion' });
+  }
+});
+
+// ============================================
 // AFFILIATE OPPORTUNITIES
 // ============================================
 
@@ -510,4 +688,7 @@ router.post('/setup', async (req: Request, res: Response) => {
 });
 
 export default router;
+
+
+
 

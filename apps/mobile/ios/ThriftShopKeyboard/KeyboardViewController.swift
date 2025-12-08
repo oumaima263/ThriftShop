@@ -248,6 +248,9 @@ class KeyboardViewController: UIInputViewController {
     @objc private func insertCode(_ sender: UIButton) {
         guard let code = sender.accessibilityIdentifier else { return }
         
+        // Find the code object
+        guard let promoCode = availableCodes.first(where: { $0.code == code }) else { return }
+        
         // Insert the code into the text field
         textDocumentProxy.insertText(code)
         
@@ -258,8 +261,77 @@ class KeyboardViewController: UIInputViewController {
         // Track usage (via App Group)
         trackCodeUsage(code)
         
+        // ✅ NOUVEAU : Récupérer lien d'affiliation et afficher bouton
+        fetchAffiliateLinkAndShowButton(for: promoCode)
+        
         // Hide suggestions after insertion
         hideSuggestions()
+    }
+    
+    // ✅ NOUVEAU : Récupérer lien d'affiliation et afficher bouton
+    private func fetchAffiliateLinkAndShowButton(for code: PromoCode) {
+        guard let merchant = currentMerchant else { return }
+        
+        // Fetch affiliate link from API
+        let apiURL = "https://api.thriftshop.me/api/affiliate/auto-apply/\(merchant)?codeId=\(code.code)"
+        guard let url = URL(string: apiURL) else { return }
+        
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.timeoutInterval = 5.0
+        
+        URLSession.shared.dataTask(with: request) { [weak self] data, response, error in
+            guard let self = self,
+                  let data = data,
+                  let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  let success = json["success"] as? Bool,
+                  success,
+                  let dataDict = json["data"] as? [String: Any],
+                  let affiliateUrl = dataDict["trackingUrl"] as? String else {
+                return
+            }
+            
+            // Show button in keyboard
+            DispatchQueue.main.async {
+                self.showAffiliateButton(url: affiliateUrl, code: code.code)
+            }
+        }.resume()
+    }
+    
+    // ✅ NOUVEAU : Afficher bouton "Finaliser via ThriftShop" dans le clavier
+    private func showAffiliateButton(url: String, code: String) {
+        // Add button to suggestions bar
+        let button = UIButton(type: .system)
+        button.setTitle("💚 Finaliser via ThriftShop", for: .normal)
+        button.titleLabel?.font = .systemFont(ofSize: 12, weight: .semibold)
+        button.backgroundColor = UIColor(red: 139/255, green: 92/255, blue: 246/255, alpha: 1)
+        button.setTitleColor(.white, for: .normal)
+        button.layer.cornerRadius = 8
+        
+        button.addAction(UIAction { [weak self] _ in
+            // Open affiliate link in Safari
+            if let url = URL(string: url) {
+                self?.openURL(url)
+            }
+        }, for: .touchUpInside)
+        
+        // Add to suggestions view
+        suggestionsView.addArrangedSubview(button)
+        suggestionsView.isHidden = false
+    }
+    
+    // Helper to open URL (requires App Group configuration)
+    private func openURL(_ url: URL) {
+        // Open via App Group shared container
+        if let sharedDefaults = UserDefaults(suiteName: "group.me.thriftshop.app") {
+            sharedDefaults.set(url.absoluteString, forKey: "pendingAffiliateURL")
+            sharedDefaults.synchronize()
+        }
+        
+        // Try to open via extension context
+        if let extensionContext = self.extensionContext {
+            extensionContext.open(url, completionHandler: nil)
+        }
     }
     
     @objc private func showAllCodes() {
@@ -302,4 +374,7 @@ struct CachedCode: Codable {
     let merchant: String
     let successRate: Int
 }
+
+
+
 

@@ -1,0 +1,12 @@
+appId: me.thriftshop.app
+---
+- launchApp
+- waitFor:
+    visible: "home.welcome"
+    timeout: 8000
+- tapOn: "SAVE20"
+- waitForAnimationToEnd
+
+
+
+

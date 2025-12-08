@@ -61,66 +61,113 @@ async function runScrapingCycle() {
   };
 
   try {
-    // Get active scraping configs
+    // Get active scraping configs - limit to high priority first
     const configs = await prisma.scrapingConfig.findMany({
       where: { isActive: true },
       orderBy: { priority: 'desc' },
+      take: 50, // Limit to 50 configs per cycle to avoid overwhelming
     });
 
-    console.log(`📋 Found ${configs.length} active scraping configs`);
+    console.log(`📋 Processing ${configs.length} high-priority scraping configs (out of all active)`);
 
-    // Run scrapers in parallel with rate limiting
-    const promises = configs.map(async (config: ScrapingConfig) => {
-      try {
-        const codes = await runScraper(config);
-        stats.discovered += codes.length;
+    // Process in batches to avoid overwhelming the system
+    const batchSize = 10;
+    for (let i = 0; i < configs.length; i += batchSize) {
+      const batch = configs.slice(i, i + batchSize);
+      
+      const promises = batch.map(async (config: ScrapingConfig) => {
+        try {
+          // Add delay between requests
+          await new Promise(resolve => setTimeout(resolve, Math.random() * 1000 + 500));
+          
+          const codes = await runScraper(config);
+          stats.discovered += codes.length;
 
-        // Process each discovered code
-        for (const code of codes) {
-          try {
-            const processed = await processor.processCode(code);
-            stats.evaluated++;
+          // Process each discovered code
+          for (const code of codes) {
+            try {
+              const processed = await processor.processCode(code);
+              stats.evaluated++;
 
-            if (processed.approved) {
-              stats.approved++;
-              if (processed.published) {
-                stats.published++;
+              if (processed.approved) {
+                stats.approved++;
+                if (processed.published) {
+                  stats.published++;
+                }
+              } else {
+                stats.rejected++;
               }
-            } else {
-              stats.rejected++;
+            } catch (error: any) {
+              stats.errors++;
+              const errorMsg = error?.message || String(error);
+              console.error(`❌ Error processing code: ${errorMsg}`);
+              if (error?.stack) {
+                console.error(`   Stack: ${error.stack.split('\n').slice(0, 2).join(' ')}`);
+              }
+              
+              // Log error to database (via API call if available)
+              // Note: Direct import not possible due to package structure
+              // Errors are logged via console and stored in scrapingConfig.lastError
             }
-          } catch (error) {
-            stats.errors++;
-            console.error(`Error processing code: ${error}`);
+          }
+
+          // Update config stats
+          await prisma.scrapingConfig.update({
+            where: { id: config.id },
+            data: {
+              lastRun: new Date(),
+              lastSuccess: new Date(),
+              totalRuns: { increment: 1 },
+              codesFound: { increment: codes.length },
+              successRate: { 
+                set: config.totalRuns > 0 
+                  ? (config.codesFound / config.totalRuns) 
+                  : 0 
+              },
+            },
+          });
+        } catch (error: any) {
+          stats.errors++;
+          const errorMessage = error?.message || String(error);
+          const errorStack = error?.stack ? error.stack.split('\n').slice(0, 2).join(' ') : '';
+          const fullError = `${errorMessage} ${errorStack}`.substring(0, 500);
+          
+          console.error(`❌ Error scraping ${config.name || config.url}:`);
+          console.error(`   ${errorMessage.substring(0, 200)}`);
+          if (errorStack) {
+            console.error(`   Stack: ${errorStack}`);
+          }
+          
+          // Error is logged to scrapingConfig.lastError and can be synced to ErrorLog via admin API
+          
+          try {
+            await prisma.scrapingConfig.update({
+              where: { id: config.id },
+              data: {
+                lastRun: new Date(),
+                lastError: fullError,
+                totalRuns: { increment: 1 },
+              },
+            });
+          } catch (updateError) {
+            console.error(`❌ Failed to update config ${config.id}:`, updateError);
           }
         }
+      });
 
-        // Update config stats
-        await prisma.scrapingConfig.update({
-          where: { id: config.id },
-          data: {
-            lastRun: new Date(),
-            lastSuccess: new Date(),
-            totalRuns: { increment: 1 },
-            codesFound: { increment: codes.length },
-          },
-        });
-      } catch (error) {
-        stats.errors++;
-        await prisma.scrapingConfig.update({
-          where: { id: config.id },
-          data: {
-            lastRun: new Date(),
-            lastError: String(error),
-          },
-        });
+      await Promise.allSettled(promises);
+      
+      // Small delay between batches
+      if (i + batchSize < configs.length) {
+        await new Promise(resolve => setTimeout(resolve, 2000));
       }
-    });
+    }
 
-    await Promise.allSettled(promises);
-
-  } catch (error) {
-    console.error('Scraping cycle error:', error);
+  } catch (error: any) {
+    console.error('❌ Scraping cycle error:', error?.message || error);
+    if (error?.stack) {
+      console.error('Stack:', error.stack.split('\n').slice(0, 5).join('\n'));
+    }
     stats.errors++;
   }
 
@@ -158,32 +205,52 @@ async function runScrapingCycle() {
  * Run a specific scraper based on config type
  */
 async function runScraper(config: ScrapingConfig): Promise<any[]> {
-  switch (config.type) {
-    case 'YOUTUBE_CHANNEL':
-    case 'YOUTUBE_VIDEO':
-    case 'YOUTUBE_SEARCH':
-      return scrapers.youtube.scrape(config);
-    
-    case 'TIKTOK_PROFILE':
-    case 'TIKTOK_HASHTAG':
-      return scrapers.tiktok.scrape(config);
-    
-    case 'COUPON_SITE':
-    case 'BRAND_WEBSITE':
-    case 'BRAND_BLOG':
-    case 'FORUM':
-      return scrapers.websites.scrape(config);
-    
-    case 'EMAIL_INBOX':
-      return scrapers.email.scrape(config);
-    
-    case 'INSTAGRAM_HASHTAG':
-    case 'INSTAGRAM_PROFILE':
-      return scrapers.instagram.scrape(config);
-    
-    default:
-      console.warn(`Unknown scraper type: ${config.type}`);
-      return [];
+  try {
+    switch (config.type) {
+      case 'YOUTUBE_CHANNEL':
+      case 'YOUTUBE_VIDEO':
+      case 'YOUTUBE_SEARCH':
+        return await scrapers.youtube.scrape(config).catch(err => {
+          console.error(`YouTube scraper error for ${config.name}:`, err?.message || err);
+          return [];
+        });
+      
+      case 'TIKTOK_PROFILE':
+      case 'TIKTOK_HASHTAG':
+        return await scrapers.tiktok.scrape(config).catch(err => {
+          console.error(`TikTok scraper error for ${config.name}:`, err?.message || err);
+          return [];
+        });
+      
+      case 'COUPON_SITE':
+      case 'BRAND_WEBSITE':
+      case 'BRAND_BLOG':
+      case 'FORUM':
+        return await scrapers.websites.scrape(config).catch(err => {
+          console.error(`Website scraper error for ${config.name}:`, err?.message || err);
+          return [];
+        });
+      
+      case 'EMAIL_INBOX':
+        return await scrapers.email.scrape(config).catch(err => {
+          console.error(`Email scraper error for ${config.name}:`, err?.message || err);
+          return [];
+        });
+      
+      case 'INSTAGRAM_HASHTAG':
+      case 'INSTAGRAM_PROFILE':
+        return await scrapers.instagram.scrape(config).catch(err => {
+          console.error(`Instagram scraper error for ${config.name}:`, err?.message || err);
+          return [];
+        });
+      
+      default:
+        console.warn(`Unknown scraper type: ${config.type}`);
+        return [];
+    }
+  } catch (error: any) {
+    console.error(`Unexpected error in runScraper for ${config.name}:`, error?.message || error);
+    return [];
   }
 }
 

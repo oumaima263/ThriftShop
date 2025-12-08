@@ -311,26 +311,41 @@ export default function AdminDashboard() {
             { id: 'dashboard', icon: BarChart3, label: 'Dashboard' },
             { id: 'visits', icon: Globe, label: 'Visits' },
             { id: 'opportunities', icon: TrendingUp, label: 'Opportunities' },
-            { id: 'errors', icon: AlertTriangle, label: 'Errors' },
+            { id: 'errors', icon: AlertTriangle, label: 'Errors', href: '/admin/errors' },
+            { id: 'conversions', icon: DollarSign, label: 'Conversions', href: '/admin/conversions' },
           ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
-              className={`
-                flex items-center gap-2 px-4 py-3 border-b-2 transition
-                ${activeTab === tab.id 
-                  ? 'border-purple-500 text-purple-400' 
-                  : 'border-transparent text-gray-400 hover:text-white'}
-              `}
-            >
-              <tab.icon size={18} />
-              {tab.label}
-              {tab.id === 'errors' && stats?.errors?.new > 0 && (
-                <span className="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">
-                  {stats.errors.new}
-                </span>
-              )}
-            </button>
+            {(tab as any).href ? (
+              <Link
+                key={tab.id}
+                href={(tab as any).href}
+                className={`
+                  flex items-center gap-2 px-4 py-3 border-b-2 transition
+                  border-transparent text-gray-400 hover:text-white
+                `}
+              >
+                <tab.icon size={18} />
+                {tab.label}
+              </Link>
+            ) : (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as any)}
+                className={`
+                  flex items-center gap-2 px-4 py-3 border-b-2 transition
+                  ${activeTab === tab.id 
+                    ? 'border-purple-500 text-purple-400' 
+                    : 'border-transparent text-gray-400 hover:text-white'}
+                `}
+              >
+                <tab.icon size={18} />
+                {tab.label}
+                {tab.id === 'errors' && stats?.errors?.new > 0 && (
+                  <span className="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">
+                    {stats.errors.new}
+                  </span>
+                )}
+              </button>
+            )}
           ))}
         </div>
       </nav>
@@ -692,4 +707,7 @@ function ErrorsTab({ errors, onUpdateStatus }: {
     </div>
   );
 }
+
+
+
 

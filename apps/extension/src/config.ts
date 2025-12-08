@@ -42,7 +42,7 @@ export const AFFILIATE_CONFIG = {
     format: 'https://www.anrdoezrs.net/links/{publisherId}/type/dlg/?u={url}',
   },
   amazon: {
-    tag: '', // TODO: Add Amazon Associates tag when available
+    tag: '1475147513584-21', // Amazon Associates Publisher ID
     format: '{url}?tag={tag}',
   },
 };

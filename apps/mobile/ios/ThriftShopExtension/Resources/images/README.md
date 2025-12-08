@@ -28,3 +28,6 @@ Add the following icons before submitting to Safari Gallery:
 3. Place files in this directory
 4. Run `pnpm check:mobile-assets` to verify
 
+
+
+

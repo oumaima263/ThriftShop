@@ -12,25 +12,34 @@ export function Stats() {
   });
 
   useEffect(() => {
-    // TODO: Fetch real stats from API
-    // For now, show actual counts from our database seed
-    // These are REAL numbers, not inflated marketing numbers
-    
     const fetchStats = async () => {
       try {
-        // When API is ready:
-        // const response = await fetch('/api/stats');
-        // const data = await response.json();
+        // Fetch real stats from API
+        const [codesRes, merchantsRes, analyticsRes] = await Promise.all([
+          fetch('/api/codes?limit=1'),
+          fetch('/api/merchants?limit=1'),
+          fetch('/api/analytics/public'),
+        ]);
         
-        // For now, use actual seeded data counts
+        const codesData = await codesRes.json();
+        const merchantsData = await merchantsRes.json();
+        const analyticsData = await analyticsRes.json();
+        
         setStats({
-          totalCodes: 5, // Actual codes in seed
-          merchants: 5, // Actual merchants in seed
-          countries: 15, // EU countries we target
+          totalCodes: codesData.data?.pagination?.total || analyticsData.data?.activeCodesNow || 0,
+          merchants: merchantsData.data?.pagination?.total || analyticsData.data?.merchantsCovered || 0,
+          countries: 15, // EU countries we target (fixed)
           isLoading: false,
         });
       } catch (error) {
-        setStats(prev => ({ ...prev, isLoading: false }));
+        console.error('Failed to fetch stats:', error);
+        // Fallback to 0 if API fails
+        setStats({
+          totalCodes: 0,
+          merchants: 0,
+          countries: 15,
+          isLoading: false,
+        });
       }
     };
 

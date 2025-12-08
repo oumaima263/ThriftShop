@@ -114,7 +114,8 @@ export async function getCodesForAutoApply(
   // Sort by user benefit (not affiliate commission!)
   const sortedCodes = sortCodesByUserBenefit(codes as any, 'quality');
 
-  // Generate affiliate link for this merchant
+  // IMPORTANT: Generate affiliate link with Network Optimizer
+  // This ensures we use the BEST network (highest net commission)
   const affiliateResult = await generateAffiliateLink(
     merchant.id,
     `https://${merchant.domain}`,
@@ -140,6 +141,9 @@ export async function getCodesForAutoApply(
     affiliateInfo: {
       isAffiliate: affiliateResult.isAffiliate,
       disclosure: affiliateResult.disclosure,
+      // CRITICAL: Always provide trackingUrl when auto-applying
+      // Extension/App must redirect user to this URL before checkout
+      // to ensure our affiliate cookie is the last one
       trackingUrl: affiliateResult.isAffiliate ? affiliateResult.affiliateUrl : undefined,
     },
   };
