@@ -18,6 +18,7 @@ interface FeaturedCode {
   usageCount: number;
   isExclusive: boolean;
   expiresIn: string;
+  qualityScore?: number;
 }
 
 export function FeaturedCodes() {

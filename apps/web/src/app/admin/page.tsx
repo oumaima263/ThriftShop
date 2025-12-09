@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { 
   BarChart3, 
   AlertTriangle, 
@@ -313,8 +314,8 @@ export default function AdminDashboard() {
             { id: 'opportunities', icon: TrendingUp, label: 'Opportunities' },
             { id: 'errors', icon: AlertTriangle, label: 'Errors', href: '/admin/errors' },
             { id: 'conversions', icon: DollarSign, label: 'Conversions', href: '/admin/conversions' },
-          ].map((tab) => (
-            {(tab as any).href ? (
+          ].map((tab) => 
+            (tab as any).href ? (
               <Link
                 key={tab.id}
                 href={(tab as any).href}
@@ -339,14 +340,14 @@ export default function AdminDashboard() {
               >
                 <tab.icon size={18} />
                 {tab.label}
-                {tab.id === 'errors' && stats?.errors?.new > 0 && (
+                {tab.id === 'errors' && stats?.errors?.new && stats.errors.new > 0 && (
                   <span className="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full">
                     {stats.errors.new}
                   </span>
                 )}
               </button>
-            )}
-          ))}
+            )
+          )}
         </div>
       </nav>
 

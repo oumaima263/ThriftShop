@@ -39,7 +39,7 @@ Le fichier sera nommé : `thriftshop-{version}-{buildNumber}.aab`
 
 **Format pour Google Play Console (copier-coller directement) :**
 
-```
+    ```
 <en-US>
 🎫 Auto-apply promo codes while shopping
 🔍 Find codes for your favorite stores
@@ -76,7 +76,7 @@ thriftshop.me | contact@qalamsoftware.fr
 🌍 Mehrsprachige Unterstützung
 💚 Unterstützen Sie uns über Affiliate-Links (keine zusätzlichen Kosten)
 
-Aktivieren Sie den Barrierefreiheitsdienst für automatisches Ausfüllen. Durchsuchen Sie Codes, suchen Sie Geschäfte, speichern Sie Favoriten. Synchronisiert mit Web & Chrome-Erweiterung.
+Aktivieren Sie den Barrierefreiheitsdienst für automatisches Ausfüllen. Durchsuchen Sie Codes, suchen Sie Geschäfte, speichern Sie Favoriten. 
 
 thriftshop.me | contact@qalamsoftware.fr
 
@@ -194,20 +194,6 @@ thriftshop.me | contact@qalamsoftware.fr
 
 </fi-FI>
 
-<ro-RO>
-🎫 Aplicare automată a codurilor promoționale
-🔍 Găsește coduri pentru magazinele tale preferate
-📱 Tastatură personalizată sugerează coduri în orice aplicație
-⚡ Coduri verificate în fiecare minut
-🌍 Suport multilingv
-💚 Sprijină-ne prin linkuri de afiliere (fără costuri suplimentare)
-
-Activează serviciul de accesibilitate pentru completare automată. Navighează coduri, caută magazine, salvează favorite. Sincronizat cu web și extensia Chrome.
-
-thriftshop.me | contact@qalamsoftware.fr
-
-</ro-RO>
-
 <hu-HU>
 🎫 Promóciós kódok automatikus alkalmazása
 🔍 Keressen kódokat kedvenc üzleteihez
@@ -230,7 +216,7 @@ thriftshop.me | contact@qalamsoftware.fr
 🌍 Υποστήριξη πολλών γλωσσών
 💚 Υποστηρίξτε μας μέσω συνεργατικών συνδέσμων (χωρίς επιπλέον κόστος)
 
-Ενεργοποιήστε την υπηρεσία προσβασιμότητας για αυτόματη συμπλήρωση. Περιηγηθείτε σε κωδικούς, αναζητήστε καταστήματα, αποθηκεύστε αγαπημένα. Συγχρονισμένο με web και επέκταση Chrome.
+Ενεργοποιήστε την υπηρεσία προσβασιμότητας για αυτόματη συμπλήρωση. Περιηγηθείτε σε κωδικούς, αναζητήστε καταστήματα, 
 
 thriftshop.me | contact@qalamsoftware.fr
 
@@ -284,9 +270,16 @@ thriftshop.me | contact@qalamsoftware.fr
 
 ## Processus de Release
 
+> ⚠️ **IMPORTANT** : Voir le guide complet dans [`GOOGLE_PLAY_RELEASE.md`](./GOOGLE_PLAY_RELEASE.md) pour résoudre les erreurs courantes.
+
+### Étapes Rapides
+
 1. **Vérifier la version** dans `apps/mobile/app.json` :
    ```json
-   "version": "1.0.0"
+   "version": "1.0.0",
+   "android": {
+     "versionCode": 2  // ← Doit être > à la dernière version publiée
+   }
    ```
 
 2. **Lancer le build** :
@@ -296,16 +289,19 @@ thriftshop.me | contact@qalamsoftware.fr
    ```
 
 3. **Attendre la fin du build** (15-30 minutes)
+   - Surveiller sur : https://expo.dev/accounts/qalamsoftware/projects/thriftshop/builds
 
 4. **Télécharger le .aab** depuis le dashboard EAS
 
 5. **Uploader sur Google Play Console** :
    - Aller sur https://play.google.com/console
    - Sélectionner l'app ThriftShop
-   - Créer une nouvelle release
-   - Uploader le fichier .aab
-   - Ajouter les notes de version ci-dessus
-   - Soumettre pour review
+   - Aller dans "Tests internes" (ou "Production")
+   - **Créer une release**
+   - **IMPORTANT** : D'abord uploader le fichier .aab (section "App bundles et APK")
+   - Ensuite ajouter les notes de version ci-dessus
+   - Remplir la déclaration d'identifiant publicitaire (si première fois)
+   - Sauvegarder et publier
 
 6. **Vérifier les métadonnées** :
    - Titre : ThriftShop - Codes Promo Automatiques
@@ -314,18 +310,36 @@ thriftshop.me | contact@qalamsoftware.fr
    - Catégorie : Shopping
    - Contenu : Tout public
 
+### ⚠️ Erreurs Courantes
+
+- **"Vous devez importer un APK ou un Android App Bundle"** → Uploader le .aab AVANT de créer la release
+- **"Le code de version X a déjà été utilisé"** → Incrémenter `versionCode` dans `app.json`
+- **Avertissement identifiant publicitaire** → Déclarer "Non, mon application n'utilise pas d'identifiant publicitaire"
+
+Voir [`GOOGLE_PLAY_RELEASE.md`](./GOOGLE_PLAY_RELEASE.md) pour les solutions détaillées.
+
 ## Informations Techniques
 
 - **Package Name** : `me.thriftshop.app`
-- **Version Code** : Auto-incrémenté par EAS
+- **Version Code** : Défini dans `app.json` → `android.versionCode` (actuellement: 2)
+- **Version Name** : Défini dans `app.json` → `version` (actuellement: "1.0.0")
 - **Min SDK** : 24 (Android 7.0)
 - **Target SDK** : 34 (Android 14)
 - **Build Type** : App Bundle (.aab)
 - **Signing** : Géré par EAS (Google Play App Signing)
 
+### ⚠️ Important : Version Code
+
+**Le `versionCode` doit être incrémenté à chaque release sur Google Play Store.**
+
+- Si vous avez déjà publié avec `versionCode: 1`, utilisez `versionCode: 2` pour la prochaine release
+- Le `versionCode` doit toujours être supérieur au précédent
+- Modifier dans `apps/mobile/app.json` → `android.versionCode`
+
 ## Checklist Pre-Release
 
-- [ ] Version mise à jour dans `app.json`
+- [ ] **Version mise à jour dans `app.json`** (`version` et `android.versionCode`)
+- [ ] **`versionCode` incrémenté** (doit être > au précédent sur Play Store)
 - [ ] Tous les tests passent (`pnpm test`)
 - [ ] Linting OK (`pnpm lint`)
 - [ ] Build local réussi
@@ -333,4 +347,23 @@ thriftshop.me | contact@qalamsoftware.fr
 - [ ] Screenshots à jour (si nécessaire)
 - [ ] Politique de confidentialité accessible
 - [ ] Support email configuré
+
+### 🔢 Incrémenter le Version Code
+
+**Si vous avez l'erreur "Le code de version X a déjà été utilisé" :**
+
+1. Ouvrir `apps/mobile/app.json`
+2. Trouver `android.versionCode`
+3. Incrémenter la valeur (ex: 1 → 2, 2 → 3, etc.)
+4. Sauvegarder et rebuilder
+
+```json
+{
+  "expo": {
+    "android": {
+      "versionCode": 2  // ← Incrémenter ce nombre
+    }
+  }
+}
+```
 
