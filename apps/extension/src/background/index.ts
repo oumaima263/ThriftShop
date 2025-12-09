@@ -45,6 +45,18 @@ async function handleMessage(message: any, sender: chrome.runtime.MessageSender)
     case 'TRACK_EVENT':
       return await trackEvent(payload);
     
+    // Store code from ThriftShop website for auto-fill
+    case 'THRIFTSHOP_STORE_CODE':
+      return await storePendingCode(payload.code, payload.merchant);
+    
+    // Get pending code for auto-fill
+    case 'GET_PENDING_CODE':
+      return await getPendingCode();
+    
+    // Mark code as applied
+    case 'MARK_CODE_APPLIED':
+      return await markCodeApplied();
+    
     default:
       throw new Error(`Unknown message type: ${type}`);
   }
@@ -197,6 +209,56 @@ async function trackEvent(payload: any) {
     console.error('Failed to track event:', error);
     return { success: false };
   }
+}
+
+/**
+ * Store a pending code to be auto-filled
+ */
+async function storePendingCode(code: string, merchant: string): Promise<{ success: boolean }> {
+  await chrome.storage.local.set({
+    pendingCode: {
+      code,
+      merchant,
+      timestamp: Date.now(),
+      applied: false,
+    }
+  });
+  console.log('💾 Stored pending code:', code, 'for', merchant);
+  return { success: true };
+}
+
+/**
+ * Get pending code for auto-fill
+ */
+async function getPendingCode(): Promise<{ code: string; merchant: string } | null> {
+  const result = await chrome.storage.local.get('pendingCode');
+  const pending = result.pendingCode;
+
+  if (!pending) return null;
+
+  // Check if expired (30 minutes)
+  if (Date.now() - pending.timestamp > 30 * 60 * 1000) {
+    await chrome.storage.local.remove('pendingCode');
+    return null;
+  }
+
+  // Check if already applied
+  if (pending.applied) return null;
+
+  return { code: pending.code, merchant: pending.merchant };
+}
+
+/**
+ * Mark code as applied
+ */
+async function markCodeApplied(): Promise<{ success: boolean }> {
+  const result = await chrome.storage.local.get('pendingCode');
+  if (result.pendingCode) {
+    result.pendingCode.applied = true;
+    await chrome.storage.local.set({ pendingCode: result.pendingCode });
+    return { success: true };
+  }
+  return { success: false };
 }
 
 // Clear cache periodically
