@@ -6,10 +6,9 @@
  */
 
 import { Router, Request, Response } from 'express';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@dealdrop/database';
 
-const router = Router();
-const prisma = new PrismaClient();
+const router: Router = Router();
 
 // ============================================
 // LOG MERCHANT VISIT

@@ -46,7 +46,7 @@ describe('Admin API', () => {
       });
 
       if (response.status === 200) {
-        const data = await response.json();
+        const data = await response.json() as { token: string; user: { email: string } };
         expect(data.token).toBeDefined();
         expect(data.user.email).toBe('contact@qalamsoftware.com');
         authToken = data.token;

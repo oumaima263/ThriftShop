@@ -10,9 +10,7 @@
  * that gives US (ThriftShop) the highest commission.
  */
 
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { prisma } from '@dealdrop/database';
 
 // Network fee structure (what they take from gross commission)
 // Lower = better for us
@@ -173,7 +171,15 @@ export async function findBestNetwork(merchantId: string): Promise<BestNetworkRe
   }
 
   // Calculate net commission for each option
-  const options: MerchantNetworkOption[] = merchantNetworks.map(mn => {
+  const options: MerchantNetworkOption[] = merchantNetworks.map((mn: { 
+    id: string;
+    networkId: string;
+    programId: string;
+    commissionRate: number | null;
+    cookieDuration: number | null;
+    isActive: boolean;
+    network: { name: string };
+  }) => {
     const networkFee = NETWORK_FEES[mn.network.name]?.feePercent || 30;
     const grossCommission = mn.commissionRate || 0;
     const netCommission = grossCommission * (1 - networkFee / 100);
@@ -226,7 +232,15 @@ export async function compareNetworks(merchantId: string): Promise<{
     include: { network: true },
   });
 
-  const options: MerchantNetworkOption[] = merchantNetworks.map(mn => {
+  const options: MerchantNetworkOption[] = merchantNetworks.map((mn: { 
+    id: string;
+    networkId: string;
+    programId: string;
+    commissionRate: number | null;
+    cookieDuration: number | null;
+    isActive: boolean;
+    network: { name: string };
+  }) => {
     const networkFee = NETWORK_FEES[mn.network.name]?.feePercent || 30;
     const grossCommission = mn.commissionRate || 0;
     const netCommission = grossCommission * (1 - networkFee / 100);

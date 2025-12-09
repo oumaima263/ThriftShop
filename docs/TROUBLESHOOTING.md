@@ -122,9 +122,55 @@ The symbol "affiliateLinks" has already been declared
 
 ---
 
-### 4. Web Build Errors
+### 4. API Build Errors
 
-#### 4.1. `Module not found`
+#### 4.1. `Module '"@dealdrop/database"' declares 'PrismaClient' locally, but it is not exported`
+
+**Erreur:**
+```
+Module '"@dealdrop/database"' declares 'PrismaClient' locally, but it is not exported
+```
+
+**Solution:**
+- Utiliser `import { prisma } from '@dealdrop/database'` au lieu de `import { PrismaClient } from '@dealdrop/database'`
+- Ou utiliser directement `import { PrismaClient } from '@prisma/client'` si nécessaire
+- Vérifier que `packages/database/src/index.ts` exporte bien `PrismaClient`
+
+#### 4.2. `'data' is of type 'unknown'` dans les tests
+
+**Erreur:**
+```
+'data' is of type 'unknown'
+```
+
+**Solution:**
+- Typer explicitement: `const data = await response.json() as { success: boolean; ... }`
+- Ajouter des types pour toutes les propriétés attendues
+
+#### 4.3. `Parameter 'x' implicitly has an 'any' type`
+
+**Erreur:**
+```
+Parameter 'm' implicitly has an 'any' type
+```
+
+**Solution:**
+- Ajouter des types explicites pour tous les paramètres de `map`, `filter`, etc.
+- Exemple: `.map((m: { domain: string; _count: { id: number } }) => ...)`
+
+#### 4.4. `The inferred type of 'router' cannot be named`
+
+**Erreur:**
+```
+The inferred type of 'router' cannot be named without a reference to...
+```
+
+**Solution:**
+- Ajouter une annotation explicite: `const router: Router = Router()`
+
+### 5. Web Build Errors
+
+#### 5.1. `Module not found`
 
 **Erreur:**
 ```
@@ -139,7 +185,7 @@ Module not found: Can't resolve '@thriftshop/...'
 
 ## ✅ Checklist Pré-Push
 
-Avant chaque push, exécuter:
+**⚠️ CRITICAL: Toujours exécuter le script avant chaque push !**
 
 ```bash
 # Windows PowerShell
@@ -150,12 +196,21 @@ chmod +x scripts/pre-push-check.sh
 ./scripts/pre-push-check.sh
 ```
 
-Ou manuellement:
+Le script vérifie automatiquement:
+1. ✅ `pnpm-lock.yaml` est à jour
+2. ✅ TypeScript du scraper compile
+3. ✅ TypeScript de l'API compile
+4. ✅ Linting passe
+5. ✅ **TOUS les builds critiques** (shared, database, api, scraper, extension)
+6. ✅ Vérification finale avec turbo
+
+**Vérification manuelle (si le script n'est pas disponible):**
 
 1. ✅ `pnpm install --frozen-lockfile --dry-run` (pas d'erreur)
 2. ✅ `cd packages/scraper && pnpm tsc --noEmit` (pas d'erreur)
-3. ✅ `cd apps/extension && pnpm build` (build réussi)
-4. ✅ `cd apps/web && pnpm build` (build réussi, optionnel)
+3. ✅ `cd packages/api && pnpm tsc --noEmit` (pas d'erreur)
+4. ✅ `pnpm lint` (pas d'erreur)
+5. ✅ `pnpm turbo run build --filter @dealdrop/api --filter @dealdrop/scraper --filter @dealdrop/extension` (tous les builds passent)
 
 ---
 
@@ -165,24 +220,28 @@ Ou manuellement:
 
 - [ ] `pnpm-lock.yaml` est à jour
 - [ ] Pas d'erreurs TypeScript dans scraper
-- [ ] Extension build sans erreur
+- [ ] Pas d'erreurs TypeScript dans API
 - [ ] Pas de déclarations dupliquées
 - [ ] Tous les imports sont corrects
 
-### Avant chaque push:
+### Avant chaque push (OBLIGATOIRE):
 
-- [ ] Tous les tests ci-dessus passent
+- [ ] **Le script `pre-push-check.ps1` passe complètement** ⚠️
+- [ ] Tous les builds critiques passent (shared, database, api, scraper, extension)
+- [ ] Linting passe sans erreur
 - [ ] `git status` ne montre pas de fichiers critiques non commités
-- [ ] Le script `pre-push-check` passe
+- [ ] **Ne jamais push si le script échoue - ça coûte de l'argent !** 💰
 
 ---
 
 ## 📝 Notes
 
+- **Toujours** exécuter `.\scripts\pre-push-check.ps1` avant chaque push
 - **Toujours** mettre à jour `pnpm-lock.yaml` après avoir modifié un `package.json`
-- **Toujours** vérifier les types TypeScript avant de push
-- **Toujours** builder l'extension localement avant de push
-- Le CI/CD coûte de l'argent - chaque échec = perte d'argent
+- **Toujours** vérifier les types TypeScript (scraper ET API) avant de push
+- **Toujours** builder tous les packages critiques localement avant de push
+- **Le CI/CD coûte de l'argent - chaque échec = perte d'argent** 💰
+- **Ne jamais push si le script pre-push échoue** ⚠️
 
 ---
 

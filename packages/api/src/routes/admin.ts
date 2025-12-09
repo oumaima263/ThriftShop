@@ -6,12 +6,11 @@
  */
 
 import { Router, Request, Response, NextFunction } from 'express';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@dealdrop/database';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 
-const router = Router();
-const prisma = new PrismaClient();
+const router: Router = Router();
 
 const JWT_SECRET = process.env.ADMIN_JWT_SECRET || 'thriftshop-admin-secret-change-in-production';
 
@@ -160,7 +159,7 @@ router.get('/dashboard/stats', authMiddleware, async (req: AuthRequest, res: Res
         total: totalOpportunities,
         highPriority: highPriorityOpportunities,
       },
-      topMerchants: topMerchants.map(m => ({
+      topMerchants: topMerchants.map((m: { domain: string; _count: { id: number } }) => ({
         domain: m.domain,
         visits: m._count.id,
       })),
@@ -236,7 +235,7 @@ router.get('/visits/by-domain', authMiddleware, async (req: AuthRequest, res: Re
 
     // Enrich with merchant info and opportunity status
     const enriched = await Promise.all(
-      visits.map(async (v) => {
+      visits.map(async (v: { domain: string; [key: string]: any }) => {
         const [merchant, opportunity] = await Promise.all([
           prisma.merchant.findFirst({ where: { domain: { contains: v.domain } } }),
           prisma.affiliateOpportunity.findUnique({ where: { domain: v.domain } }),
@@ -361,10 +360,10 @@ router.get('/errors/stats', authMiddleware, async (req: AuthRequest, res: Respon
     ]);
 
     res.json({
-      byType: byType.map(t => ({ type: t.type, count: t._count.id })),
-      byPlatform: byPlatform.map(p => ({ platform: p.platform, count: p._count.id })),
-      byStatus: byStatus.map(s => ({ status: s.status, count: s._count.id })),
-      byDomain: byDomain.map(d => ({ domain: d.domain, count: d._count.id })),
+      byType: byType.map((t: { type: string; _count: { id: number } }) => ({ type: t.type, count: t._count.id })),
+      byPlatform: byPlatform.map((p: { platform: string; _count: { id: number } }) => ({ platform: p.platform, count: p._count.id })),
+      byStatus: byStatus.map((s: { status: string; _count: { id: number } }) => ({ status: s.status, count: s._count.id })),
+      byDomain: byDomain.map((d: { domain: string; _count: { id: number } }) => ({ domain: d.domain, count: d._count.id })),
     });
   } catch (error) {
     console.error('Error stats error:', error);
@@ -420,7 +419,7 @@ router.get('/conversions', authMiddleware, async (req: AuthRequest, res: Respons
     ]);
 
     res.json({
-      conversions: conversions.map(c => ({
+      conversions: conversions.map((c: any) => ({
         id: c.id,
         domain: c.domain,
         merchant: c.merchant ? {
@@ -510,11 +509,11 @@ router.get('/conversions/stats', authMiddleware, async (req: AuthRequest, res: R
       today: todayCount,
       week: weekCount,
       month: monthCount,
-      byPlatform: byPlatform.map(p => ({
+      byPlatform: byPlatform.map((p: { platform: string; _count: { id: number } }) => ({
         platform: p.platform,
         count: p._count.id,
       })),
-      topDomains: byDomain.map(d => ({
+      topDomains: byDomain.map((d: { domain: string; _count: { id: number }; _sum: { orderValue: number | null } }) => ({
         domain: d.domain,
         count: d._count.id,
         totalValue: d._sum.orderValue || 0,

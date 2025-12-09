@@ -26,7 +26,7 @@ describe('Tracking API', () => {
       });
 
       expect(response.status).toBe(200);
-      const data = await response.json();
+      const data = await response.json() as { success: boolean };
       expect(data.success).toBe(true);
     });
 
@@ -73,7 +73,7 @@ describe('Tracking API', () => {
       });
 
       expect(response.status).toBe(200);
-      const data = await response.json();
+      const data = await response.json() as { success: boolean };
       expect(data.success).toBe(true);
     });
 
@@ -108,7 +108,7 @@ describe('Tracking API', () => {
       });
 
       expect(response.status).toBe(200);
-      const data = await response.json();
+      const data = await response.json() as { success: boolean; processed: { visits: number; errors: number } };
       expect(data.success).toBe(true);
       expect(data.processed.visits).toBe(2);
       expect(data.processed.errors).toBe(1);
