@@ -227,7 +227,7 @@ export function Popup() {
                     <a
                       href={affiliateLinks[code.id]}
                       target="_blank"
-                      rel="noopener"
+                      rel="noopener noreferrer"
                       className="shop-btn"
                       title="Shop via ThriftShop (supports us, no extra cost for you)"
                     >

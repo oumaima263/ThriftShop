@@ -217,7 +217,7 @@ export function generateAffiliateLink(
       }
       break;
     
-    case 'amazon':
+    case 'amazon': {
       // Amazon uses simple tag parameter
       const amazonTag = process.env.EXPO_PUBLIC_AMAZON_TAG;
       if (amazonTag) {
@@ -225,6 +225,7 @@ export function generateAffiliateLink(
         isAffiliate = true;
       }
       break;
+    }
   }
   
   return {

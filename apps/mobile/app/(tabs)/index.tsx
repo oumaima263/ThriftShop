@@ -552,54 +552,6 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: '#64748b',
   },
-  affiliateMessage: {
-    marginTop: 12,
-    padding: 12,
-    backgroundColor: '#f0f9ff',
-    borderLeftWidth: 4,
-    borderLeftColor: '#8B5CF6',
-    borderRadius: 8,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-  },
-  affiliateMessageIcon: {
-    fontSize: 20,
-  },
-  affiliateMessageText: {
-    flex: 1,
-  },
-  affiliateMessageTitle: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: '#1e3a8a',
-    marginBottom: 2,
-  },
-  affiliateMessageSubtitle: {
-    fontSize: 12,
-    color: '#3b82f6',
-  },
-  affiliateMessageButton: {
-    backgroundColor: '#8B5CF6',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 6,
-  },
-  affiliateMessageButtonText: {
-    color: '#fff',
-    fontWeight: '600',
-    fontSize: 12,
-  },
-  affiliateMessageClose: {
-    width: 24,
-    height: 24,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  affiliateMessageCloseText: {
-    fontSize: 20,
-    color: '#64748b',
-  },
   codeDescription: {
     fontSize: 13,
     color: '#94a3b8',

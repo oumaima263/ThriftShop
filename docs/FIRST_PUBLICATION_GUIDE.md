@@ -245,3 +245,6 @@ Une fois l'app publiée, tu peux :
 
 **Besoin d'aide ?** Si tu rencontres un problème, vérifie les logs dans Play Console ou contacte le support Google Play.
 
+
+
+

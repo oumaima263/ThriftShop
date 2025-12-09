@@ -208,3 +208,6 @@ private suspend fun reportConversion(domain: String, codeId: String, orderValue:
 - **User IDs** : Optionnels, seulement si utilisateur connecté
 - **Session IDs** : Utilisés pour grouper les événements, pas pour tracking individuel
 
+
+
+

@@ -484,3 +484,6 @@ L'**Intégration Naturelle** est techniquement possible mais :
 
 **Meilleure approche :** Combiner iframe invisible + banner discrète + option utilisateur
 
+
+
+

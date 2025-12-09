@@ -524,7 +524,7 @@ export function injectDealDropUI(
         `).join('')}
       </div>
       <div class="dealdrop-footer">
-        <a href="https://thriftshop.me" target="_blank">Powered by ThriftShop 🎫</a>
+        <a href="https://thriftshop.me" target="_blank" rel="noopener noreferrer">Powered by ThriftShop 🎫</a>
       </div>
     </div>
   `;

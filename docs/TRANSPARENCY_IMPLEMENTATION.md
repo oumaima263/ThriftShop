@@ -174,3 +174,6 @@ Tous les scénarios utilisent maintenant le **système intelligent** avec les **
 2. **Analytics** : Tracker quel alternative est utilisée pour optimiser
 3. **A/B Testing** : Tester différents messages pour Alternative 4
 
+
+
+

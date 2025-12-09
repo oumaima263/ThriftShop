@@ -25,12 +25,28 @@ try {
     Write-Host "✅ Scraper TypeScript OK" -ForegroundColor Green
 } catch {
     Write-Host "❌ ERROR: TypeScript errors in scraper" -ForegroundColor Red
-    Write-Host "   Run: cd packages/scraper && pnpm tsc --noEmit" -ForegroundColor Yellow
+    Write-Host "   Run: cd packages/scraper; pnpm tsc --noEmit" -ForegroundColor Yellow
     $errors++
 }
 Pop-Location
 
-# 3. Check extension builds
+# 3. Check linting
+Write-Host "🔍 Checking linting..." -ForegroundColor Yellow
+try {
+    $lintOutput = pnpm lint 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "❌ ERROR: Linting failed" -ForegroundColor Red
+        Write-Host $lintOutput -ForegroundColor Yellow
+        $errors++
+    } else {
+        Write-Host "✅ Linting passed" -ForegroundColor Green
+    }
+} catch {
+    Write-Host "❌ ERROR: Linting check failed" -ForegroundColor Red
+    $errors++
+}
+
+# 4. Check extension builds
 Write-Host "📦 Checking extension build..." -ForegroundColor Yellow
 Push-Location apps/extension
 try {
