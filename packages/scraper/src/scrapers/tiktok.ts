@@ -12,6 +12,7 @@
 
 import type { ScrapingConfig } from '@prisma/client';
 import { extractCodes, CodeMatch } from '../utils/codeExtractor';
+import type { Browser } from 'puppeteer';
 import puppeteer from 'puppeteer';
 
 // TikTok-specific promo patterns
@@ -45,18 +46,19 @@ interface DiscoveredCode {
 }
 
 export class TikTokScraper {
-  private browser: puppeteer.Browser | null = null;
+  private browser: Browser | null = null;
 
   async scrape(config: ScrapingConfig): Promise<DiscoveredCode[]> {
-    const configData = config.config as any;
+    const selectors = (config.selectors as any) || {};
+    const patterns = (config.patterns as any) || {};
     const codes: DiscoveredCode[] = [];
 
     try {
       switch (config.type) {
         case 'TIKTOK_HASHTAG':
           const hashtagVideos = await this.scrapeHashtag(
-            configData.hashtag || config.target,
-            configData.maxVideos || 20
+            selectors.hashtag || config.url || '',
+            selectors.maxVideos || 20
           );
           for (const video of hashtagVideos) {
             const extracted = this.extractCodesFromVideo(video);
@@ -66,8 +68,8 @@ export class TikTokScraper {
 
         case 'TIKTOK_PROFILE':
           const profileVideos = await this.scrapeProfile(
-            config.target,
-            configData.maxVideos || 10
+            config.url || '',
+            selectors.maxVideos || 10
           );
           for (const video of profileVideos) {
             const extracted = this.extractCodesFromVideo(video);
@@ -102,9 +104,9 @@ export class TikTokScraper {
       );
 
       if (response.ok) {
-        const data = await response.json();
+        const data = await response.json() as any;
         if (data.itemList) {
-          for (const item of data.itemList) {
+          for (const item of (data.itemList as any[])) {
             videos.push({
               id: item.id,
               description: item.desc || '',
@@ -207,9 +209,9 @@ export class TikTokScraper {
       );
 
       if (response.ok) {
-        const data = await response.json();
+        const data = await response.json() as any;
         if (data.itemList) {
-          for (const item of data.itemList) {
+          for (const item of (data.itemList as any[])) {
             videos.push({
               id: item.id,
               description: item.desc || '',

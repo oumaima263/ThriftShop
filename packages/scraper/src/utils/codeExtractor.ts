@@ -358,4 +358,15 @@ export function extractCodesFromMultiple(texts: string[]): CodeMatch[] {
     .sort((a, b) => b.confidence - a.confidence);
 }
 
+/**
+ * Normalize a promo code (uppercase, remove spaces, etc.)
+ */
+export function normalizeCode(code: string): string {
+  return code
+    .toUpperCase()
+    .trim()
+    .replace(/\s+/g, '')
+    .replace(/[^A-Z0-9]/g, '');
+}
+
 export default extractCodes;

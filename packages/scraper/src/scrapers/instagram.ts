@@ -34,19 +34,23 @@ interface DiscoveredCode {
   confidence: number;
 }
 
+import type { Browser } from 'puppeteer';
+
 export class InstagramScraper {
-  private browser: puppeteer.Browser | null = null;
+  private browser: Browser | null = null;
 
   async scrape(config: ScrapingConfig): Promise<DiscoveredCode[]> {
-    const configData = config.config as any;
+    const selectors = (config.selectors as any) || {};
+    const patterns = (config.patterns as any) || {};
     const codes: DiscoveredCode[] = [];
 
     try {
       switch (config.type) {
         case 'INSTAGRAM_HASHTAG':
+          const hashtag = selectors.hashtag || patterns.hashtag || config.url?.split('/').pop()?.replace('#', '') || '';
           const hashtagPosts = await this.scrapeHashtag(
-            configData.hashtag || config.target,
-            configData.maxPosts || 15
+            hashtag,
+            selectors.maxPosts || 15
           );
           for (const post of hashtagPosts) {
             const extracted = this.extractCodesFromPost(post);
@@ -55,9 +59,10 @@ export class InstagramScraper {
           break;
 
         case 'INSTAGRAM_PROFILE':
+          const profileUrl = config.url || '';
           const profilePosts = await this.scrapeProfile(
-            config.target,
-            configData.maxPosts || 10
+            profileUrl,
+            selectors.maxPosts || 10
           );
           for (const post of profilePosts) {
             const extracted = this.extractCodesFromPost(post);
@@ -131,7 +136,7 @@ export class InstagramScraper {
 
           if (postData.caption) {
             const postId = link.split('/p/')[1]?.split('/')[0] || '';
-            const hashtags = (postData.caption.match(/#\w+/g) || []).map(h => h.slice(1));
+            const hashtags = (postData.caption.match(/#\w+/g) || []).map((h: string) => h.slice(1));
             
             posts.push({
               id: postId,
@@ -296,6 +301,8 @@ export class InstagramScraper {
 }
 
 export default InstagramScraper;
+
+
 
 
 

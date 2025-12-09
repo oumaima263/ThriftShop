@@ -154,13 +154,13 @@ export class WebsiteScraper {
       
       searchAreas.each((_, area) => {
         const text = $(area).text();
-        const foundCodes = extractCodes(text, WEBSITE_CODE_PATTERNS);
+        const foundCodes = extractCodes(text);
         
-        for (const code of foundCodes) {
+        for (const codeMatch of foundCodes) {
           const discount = this.parseDiscount(text);
           
           codes.push({
-            code: normalizeCode(code),
+            code: normalizeCode(codeMatch.code),
             source: 'BRAND_WEBSITE',
             sourceUrl: url,
             sourceContext: 'brand_official',
@@ -203,13 +203,13 @@ export class WebsiteScraper {
         const titleLower = title.toLowerCase();
         if (!promoKeywords.some(kw => titleLower.includes(kw))) return;
 
-        const foundCodes = extractCodes(content, WEBSITE_CODE_PATTERNS);
+        const foundCodes = extractCodes(content);
         
-        for (const code of foundCodes) {
+        for (const codeMatch of foundCodes) {
           const discount = this.parseDiscount(content);
           
           codes.push({
-            code: normalizeCode(code),
+            code: normalizeCode(codeMatch.code),
             source: 'BRAND_BLOG',
             sourceUrl: url,
             sourceContext: 'brand_blog',
@@ -245,13 +245,13 @@ export class WebsiteScraper {
         const postEl = $(post);
         const content = postEl.text();
         
-        const foundCodes = extractCodes(content, WEBSITE_CODE_PATTERNS);
+        const foundCodes = extractCodes(content);
         
-        for (const code of foundCodes) {
+        for (const codeMatch of foundCodes) {
           const discount = this.parseDiscount(content);
           
           codes.push({
-            code: normalizeCode(code),
+            code: normalizeCode(codeMatch.code),
             source: 'COMMUNITY_FORUM',
             sourceUrl: url,
             sourceContext: 'forum_post',
@@ -296,12 +296,12 @@ export class WebsiteScraper {
 
       // Also try pattern matching on full page
       const pageText = $('body').text();
-      const patternCodes = extractCodes(pageText, WEBSITE_CODE_PATTERNS);
+      const patternCodes = extractCodes(pageText);
       
-      for (const code of patternCodes) {
-        if (!codes.some(c => c.code === normalizeCode(code))) {
+      for (const codeMatch of patternCodes) {
+        if (!codes.some(c => c.code === normalizeCode(codeMatch.code))) {
           codes.push({
-            code: normalizeCode(code),
+            code: normalizeCode(codeMatch.code),
             source: 'WEBSITE_SCRAPE',
             sourceUrl: url,
           });

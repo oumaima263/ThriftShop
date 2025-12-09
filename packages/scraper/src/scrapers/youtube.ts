@@ -91,16 +91,18 @@ export class YouTubeScraper {
   }
 
   async scrape(config: ScrapingConfig): Promise<DiscoveredCode[]> {
-    const configData = config.config as any;
+    const selectors = (config.selectors as any) || {};
+    const patterns = (config.patterns as any) || {};
     const codes: DiscoveredCode[] = [];
 
     try {
       switch (config.type) {
         case 'YOUTUBE_SEARCH':
+          const searchQuery = selectors.searchQuery || patterns.searchQuery || '';
           const searchResults = await this.searchVideos(
-            configData.searchQuery,
-            configData.maxResults || 20,
-            configData.language
+            searchQuery,
+            selectors.maxResults || 20,
+            selectors.language
           );
           for (const video of searchResults) {
             const extracted = await this.extractCodesFromVideo(video);
@@ -109,9 +111,10 @@ export class YouTubeScraper {
           break;
 
         case 'YOUTUBE_CHANNEL':
+          const channelUrl = config.url || '';
           const channelVideos = await this.getChannelVideos(
-            config.target,
-            configData.maxResults || 10
+            channelUrl,
+            selectors.maxResults || 10
           );
           for (const video of channelVideos) {
             const extracted = await this.extractCodesFromVideo(video);
@@ -120,7 +123,7 @@ export class YouTubeScraper {
           break;
 
         case 'YOUTUBE_VIDEO':
-          const video = await this.getVideoDetails(config.target);
+          const video = await this.getVideoDetails(config.url || '');
           if (video) {
             const extracted = await this.extractCodesFromVideo(video);
             codes.push(...extracted);
@@ -170,7 +173,7 @@ export class YouTubeScraper {
       throw new Error(`YouTube API error: ${response.statusText}`);
     }
 
-    const data = await response.json();
+    const data = await response.json() as any;
     
     // Get full video details including description
     const videoIds = data.items.map((item: any) => item.id.videoId).join(',');
@@ -205,7 +208,7 @@ export class YouTubeScraper {
       return [];
     }
 
-    const data = await response.json();
+    const data = await response.json() as any;
     const videoIds = data.items.map((item: any) => item.id.videoId).join(',');
     return this.getMultipleVideoDetails(videoIds);
   }
@@ -240,7 +243,7 @@ export class YouTubeScraper {
       return [];
     }
 
-    const data = await response.json();
+    const data = await response.json() as any;
     
     return data.items.map((item: any) => ({
       id: item.id,

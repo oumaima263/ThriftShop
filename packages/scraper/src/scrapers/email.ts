@@ -52,15 +52,16 @@ export class EmailScraper {
     const fullText = `${subject} ${body}`;
     
     // Extract codes
-    const foundCodes = extractCodes(fullText, EMAIL_CODE_PATTERNS);
+    const foundCodes = extractCodes(fullText);
     
-    for (const code of foundCodes) {
+    for (const codeMatch of foundCodes) {
+      const code = normalizeCode(codeMatch.code);
       const discount = this.parseDiscount(fullText);
       const merchant = this.inferMerchant(from, subject, body);
       const expiry = this.parseExpiry(fullText);
 
       codes.push({
-        code: normalizeCode(code),
+        code: normalizeCode(codeMatch.code),
         source: 'EMAIL_NEWSLETTER',
         sourceContext: 'email_newsletter',
         emailSource: from,
@@ -178,6 +179,8 @@ export class EmailScraper {
     return exclusiveKeywords.some(kw => lowerText.includes(kw));
   }
 }
+
+
 
 
 
