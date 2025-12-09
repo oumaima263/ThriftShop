@@ -29,16 +29,16 @@ export function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
-            <Link href="/codes" className="text-gray-300 hover:text-white transition">
-              Codes
+            <Link href="/stores" className="text-gray-300 hover:text-white transition">
+              Stores
             </Link>
-            <Link href="/codes?category=Fashion" className="text-gray-300 hover:text-white transition">
-              Fashion
+            <Link href="/categories" className="text-gray-300 hover:text-white transition">
+              Categories
             </Link>
-            <Link href="/codes?category=Electronics" className="text-gray-300 hover:text-white transition">
-              Tech
+            <Link href="/submit" className="text-gray-300 hover:text-white transition">
+              Submit Code
             </Link>
-            <Link href="#extension" className="text-gray-300 hover:text-white transition">
+            <Link href="/extension" className="text-gray-300 hover:text-white transition">
               Extension
             </Link>
           </nav>
@@ -70,16 +70,16 @@ export function Header() {
         {isMenuOpen && (
           <nav className="md:hidden py-4 border-t border-dark-border">
             <div className="flex flex-col gap-4">
-              <Link href="/codes" className="text-gray-300 hover:text-white transition py-2">
-                All Codes
+              <Link href="/stores" className="text-gray-300 hover:text-white transition py-2">
+                Stores
               </Link>
-              <Link href="/codes?category=Fashion" className="text-gray-300 hover:text-white transition py-2">
-                Fashion
+              <Link href="/categories" className="text-gray-300 hover:text-white transition py-2">
+                Categories
               </Link>
-              <Link href="/codes?category=Electronics" className="text-gray-300 hover:text-white transition py-2">
-                Tech
+              <Link href="/submit" className="text-gray-300 hover:text-white transition py-2">
+                Submit Code
               </Link>
-              <Link href="#extension" className="btn-primary text-center mt-2">
+              <Link href="/extension" className="btn-primary text-center mt-2">
                 Get Extension
               </Link>
             </div>
