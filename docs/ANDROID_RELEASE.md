@@ -324,7 +324,8 @@ Voir [`GOOGLE_PLAY_RELEASE.md`](./GOOGLE_PLAY_RELEASE.md) pour les solutions dé
 - **Version Code** : Défini dans `app.json` → `android.versionCode` (actuellement: 2)
 - **Version Name** : Défini dans `app.json` → `version` (actuellement: "1.0.0")
 - **Min SDK** : 24 (Android 7.0)
-- **Target SDK** : 34 (Android 14)
+- **Compile SDK** : 35 (Android 15) - requis par Google Play
+- **Target SDK** : 35 (Android 15) - requis par Google Play
 - **Build Type** : App Bundle (.aab)
 - **Signing** : Géré par EAS (Google Play App Signing)
 

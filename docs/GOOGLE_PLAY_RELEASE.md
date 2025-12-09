@@ -199,11 +199,61 @@ Une fois le build terminé :
 
 ## 🆘 Dépannage
 
+### Erreur: "Votre appli cible actuellement le niveau d'API 34. Elle doit cibler au minimum le niveau d'API 35"
+
+**Problème :** Google Play exige maintenant API 35 (Android 15) minimum depuis août 2024.
+
+**Solution :**
+1. ✅ **Déjà corrigé** dans `apps/mobile/app.json` :
+   ```json
+   {
+     "expo": {
+       "android": {
+         "compileSdkVersion": 35,
+         "targetSdkVersion": 35
+       }
+     }
+   }
+   ```
+2. **Rebuilder l'app avec EAS** :
+   ```bash
+   cd apps/mobile
+   eas build --platform android --profile production
+   ```
+3. **Uploader le nouveau .aab** sur Google Play Console
+
+**Note :** Expo SDK 50 supporte API 35. Si vous avez des erreurs de build, vérifier que vous utilisez bien Expo SDK 50.
+
+### Avertissement: "Aucun fichier de désobscurcissement n'est associé"
+
+**Problème :** Google Play recommande d'uploader un fichier de mapping ProGuard/R8 pour faciliter le débogage des crashes.
+
+**Solution (optionnel mais recommandé) :**
+
+**Option 1 : Ignorer pour l'instant (recommandé pour la première release)**
+- ✅ Cet avertissement **n'empêche pas la publication**
+- Vous pouvez publier sans fichier de mapping
+- Vous pourrez l'ajouter plus tard si nécessaire
+
+**Option 2 : Activer R8/ProGuard (pour les releases futures)**
+1. R8 est généralement activé par défaut dans les builds de production Expo
+2. Après le build EAS, le fichier de mapping peut être téléchargé depuis les artifacts du build
+3. Dans Google Play Console :
+   - Aller dans votre release → "App bundles"
+   - Section "Fichiers de désobscurcissement"
+   - Uploader le fichier `mapping.txt` (si disponible depuis EAS)
+
+**Note :** 
+- R8 réduit la taille de l'app et obfusque le code (sécurité)
+- Le fichier de mapping permet de débugger les crashes en production
+- **Pour l'instant, vous pouvez ignorer cet avertissement et publier** ✅
+
 ### Le build EAS échoue
 
 - Vérifier les logs sur le dashboard EAS
 - S'assurer que `versionCode` est un entier valide
 - Vérifier que toutes les dépendances sont correctes
+- Vérifier que `compileSdkVersion` et `targetSdkVersion` sont définis (35 minimum)
 
 ### Le .aab ne s'upload pas
 
