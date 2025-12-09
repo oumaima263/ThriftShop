@@ -75,8 +75,6 @@ export function Popup() {
     }
   }
 
-  const [affiliateLinks, setAffiliateLinks] = useState<Record<string, string>>({});
-
   async function copyCode(code: PromoCode) {
     await navigator.clipboard.writeText(code.code);
     setCopied(code.code);
