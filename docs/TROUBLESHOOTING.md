@@ -4,25 +4,48 @@ Ce document liste toutes les erreurs courantes et leurs solutions pour éviter l
 
 ## ❌ Erreurs Fréquentes
 
-### 1. `ERR_PNPM_OUTDATED_LOCKFILE`
+### 1. `ERR_PNPM_OUTDATED_LOCKFILE` ⚠️ **PROBLÈME RÉCURRENT**
 
 **Erreur:**
 ```
-Cannot install with "frozen-lockfile" because pnpm-lock.yaml is not up to date
+ERR_PNPM_OUTDATED_LOCKFILE  Cannot install with "frozen-lockfile" because pnpm-lock.yaml is not up to date with apps/mobile/package.json
 ```
 
-**Solution:**
+**⚠️ CRITIQUE**: Cette erreur se produit **SYSTÉMATIQUEMENT** si le `pnpm-lock.yaml` n'est pas à jour avant le push. Elle coûte de l'argent en échecs CI/CD.
+
+**Cause:**
+- Modification d'un `package.json` (ajout/suppression/modification de dépendances)
+- Le `pnpm-lock.yaml` n'a pas été mis à jour avec `pnpm install`
+- Push effectué sans vérification
+
+**Solution IMMÉDIATE:**
 ```bash
+# 1. Mettre à jour le lockfile
 pnpm install
+
+# 2. Vérifier que ça fonctionne
+pnpm install --frozen-lockfile
+
+# 3. Si pas d'erreur, commiter le lockfile
 git add pnpm-lock.yaml
 git commit -m "fix: update pnpm-lock.yaml"
 git push
 ```
 
-**Vérification pré-push:**
-```bash
-pnpm install --frozen-lockfile --dry-run
+**Vérification PRÉ-PUSH (OBLIGATOIRE):**
+```powershell
+# Utiliser le script de vérification
+.\scripts\pre-push-check.ps1
+
+# Ou vérifier manuellement
+pnpm install --frozen-lockfile
+# Si erreur → NE PAS PUSHER, exécuter pnpm install d'abord
 ```
+
+**⚠️ RÈGLE D'OR**: 
+- **TOUJOURS** exécuter `.\scripts\pre-push-check.ps1` avant chaque push
+- **JAMAIS** push si le script échoue
+- **TOUJOURS** commiter `pnpm-lock.yaml` après `pnpm install`
 
 ---
 
@@ -120,6 +143,24 @@ The symbol "affiliateLinks" has already been declared
 - Supprimer la déclaration dupliquée dans `apps/extension/src/popup/Popup.tsx`
 - Vérifier qu'il n'y a qu'une seule déclaration `useState` pour `affiliateLinks`
 
+#### 3.2. `Could not load CSS 'content.css' for the script. Could not load manifest.`
+
+**Erreur (Chrome Web Store):**
+```
+Could not load CSS 'content.css' for the script. Could not load manifest.
+```
+
+**Solution:**
+- Vérifier que `content.css` est bien copié dans le dossier `dist` après le build
+- Le fichier doit être présent à `apps/extension/dist/content.css`
+- Vérifier que `vite.config.ts` copie bien le fichier CSS dans le plugin `copyStaticFiles`
+- **Tester localement avant de soumettre** :
+  1. Builder l'extension : `cd apps/extension && pnpm build:prod`
+  2. Vérifier que `dist/content.css` existe
+  3. Charger l'extension dans Chrome (chrome://extensions → Mode développeur → Charger l'extension non empaquetée → sélectionner le dossier `dist`)
+  4. Tester sur une page web pour vérifier que l'extension fonctionne
+  5. Vérifier la console Chrome (F12) pour les erreurs
+
 ---
 
 ### 4. API Build Errors
@@ -187,7 +228,7 @@ Module not found: Can't resolve '@thriftshop/...'
 
 **⚠️ CRITICAL: Toujours exécuter le script avant chaque push !**
 
-```bash
+```powershell
 # Windows PowerShell
 .\scripts\pre-push-check.ps1
 
@@ -197,12 +238,25 @@ chmod +x scripts/pre-push-check.sh
 ```
 
 Le script vérifie automatiquement:
-1. ✅ `pnpm-lock.yaml` est à jour
+1. ✅ **`pnpm-lock.yaml` est à jour** ⚠️ **CRITIQUE - Évite ERR_PNPM_OUTDATED_LOCKFILE**
 2. ✅ TypeScript du scraper compile
 3. ✅ TypeScript de l'API compile
 4. ✅ Linting passe
 5. ✅ **TOUS les builds critiques** (shared, database, api, scraper, extension)
 6. ✅ Vérification finale avec turbo
+
+**⚠️ Si le script échoue à l'étape 1 (pnpm-lock.yaml):**
+```powershell
+# 1. Mettre à jour le lockfile
+pnpm install
+
+# 2. Re-vérifier
+.\scripts\pre-push-check.ps1
+
+# 3. Si OK, commiter le lockfile
+git add pnpm-lock.yaml
+git commit -m "fix: update pnpm-lock.yaml"
+```
 
 **Vérification manuelle (si le script n'est pas disponible):**
 

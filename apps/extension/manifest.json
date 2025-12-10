@@ -49,12 +49,7 @@
     }
   ],
   
-  "web_accessible_resources": [
-    {
-      "resources": ["icons/*", "inject.js"],
-      "matches": ["<all_urls>"]
-    }
-  ],
+  "web_accessible_resources": [],
   
   "options_page": "options.html"
 }

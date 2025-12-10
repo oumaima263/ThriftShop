@@ -8,6 +8,7 @@
     "build": "vite build",
     "build:firefox": "vite build --mode firefox",
     "build:prod": "vite build --mode production",
+    "verify": "node scripts/verify-build.js",
     "lint": "eslint src --ext .ts,.tsx",
     "test": "echo 'No tests configured yet'"
   },

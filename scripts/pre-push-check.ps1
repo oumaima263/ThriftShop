@@ -11,11 +11,26 @@ Write-Host ""
 
 # 1. Check pnpm-lock.yaml is up to date
 Write-Host "📦 [1/6] Checking pnpm-lock.yaml..." -ForegroundColor Yellow
+Write-Host "  → Running: pnpm install --frozen-lockfile (dry run check)..." -ForegroundColor Gray
 try {
-    pnpm install --frozen-lockfile --dry-run 2>&1 | Out-Null
-    Write-Host "✅ pnpm-lock.yaml is up to date" -ForegroundColor Green
+    # Use --frozen-lockfile to check if lockfile is in sync
+    # This will fail if lockfile is out of date
+    $lockfileCheck = pnpm install --frozen-lockfile 2>&1 | Out-String
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "❌ ERROR: pnpm-lock.yaml is out of date!" -ForegroundColor Red
+        Write-Host "   The lockfile does not match package.json files" -ForegroundColor Red
+        Write-Host "   Solution: Run 'pnpm install' to update the lockfile" -ForegroundColor Yellow
+        Write-Host "   Then commit the updated pnpm-lock.yaml" -ForegroundColor Yellow
+        Write-Host ""
+        Write-Host "   Error details:" -ForegroundColor Yellow
+        Write-Host $lockfileCheck -ForegroundColor Red
+        $errors++
+    } else {
+        Write-Host "✅ pnpm-lock.yaml is up to date" -ForegroundColor Green
+    }
 } catch {
-    Write-Host "❌ ERROR: pnpm-lock.yaml is out of date" -ForegroundColor Red
+    Write-Host "❌ ERROR: Failed to check pnpm-lock.yaml" -ForegroundColor Red
+    Write-Host "   Error: $_" -ForegroundColor Red
     Write-Host "   Run: pnpm install" -ForegroundColor Yellow
     $errors++
 }

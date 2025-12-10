@@ -50,7 +50,16 @@ const copyStaticFiles = () => ({
       });
     }
     
-    console.log('✅ Copied manifest.json, icons, and _locales to dist/');
+    // Copy content.css
+    const contentCssPath = resolve(__dirname, 'src/content/content.css');
+    if (existsSync(contentCssPath)) {
+      copyFileSync(
+        contentCssPath,
+        resolve(distDir, 'content.css')
+      );
+    }
+    
+    console.log('✅ Copied manifest.json, icons, _locales, and content.css to dist/');
   }
 });
 

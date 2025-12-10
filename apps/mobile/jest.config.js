@@ -9,7 +9,16 @@ module.exports = {
   moduleNameMapper: {
     '\\.(png|jpg|jpeg|gif|webp|svg)$': '<rootDir>/jest/__mocks__/fileMock.js',
   },
+  // Fix: Use project-local cache directory to avoid issues with temp folder paths containing spaces
+  cacheDirectory: '<rootDir>/.jest-cache',
+  // Ensure cache directory is created
+  clearMocks: true,
+  // Use a more reliable temp directory for haste map
+  haste: {
+    enableSymlinks: false,
+  },
 };
+
 
 
 
