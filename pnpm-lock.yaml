@@ -109,6 +109,9 @@ importers:
       expo-asset:
         specifier: ~9.0.2
         version: 9.0.2(expo@50.0.21)
+      expo-build-properties:
+        specifier: ~0.10.0
+        version: 0.10.0(expo@50.0.21)
       expo-clipboard:
         specifier: ~5.0.0
         version: 5.0.1(expo@50.0.21)
@@ -6992,6 +6995,16 @@ packages:
     transitivePeerDependencies:
       - expo
       - supports-color
+    dev: false
+
+  /expo-build-properties@0.10.0(expo@50.0.21):
+    resolution: {integrity: sha512-QSon72AjbYO4xLo8GmeJ/s4oMSdbfJHI+HNFYwi/i+c+ALkGvBxlc/oyRrmPv1eDKgvO3M98ku6kGkZftxV60g==}
+    peerDependencies:
+      expo: '*'
+    dependencies:
+      ajv: 8.17.1
+      expo: 50.0.21(@babel/core@7.28.5)(@react-native/babel-preset@0.82.1)(react-native@0.73.6)(react@18.2.0)
+      semver: 7.7.3
     dev: false
 
   /expo-clipboard@5.0.1(expo@50.0.21):
