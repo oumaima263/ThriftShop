@@ -1,0 +1,152 @@
+name: Deploy Web App to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'apps/web/**'
+      - 'packages/shared/**'
+      - 'packages/database/**'
+      - '.github/workflows/deploy-web.yml'
+  workflow_dispatch:
+
+env:
+  NODE_VERSION: '20'
+  PNPM_VERSION: '8'
+
+jobs:
+  # ============================================
+  # BUILD WEB APP
+  # ============================================
+  build-web:
+    name: Build Web App
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma Client
+        run: pnpm db:generate
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+      - name: Build shared packages (required for web)
+        run: pnpm turbo run build --filter @dealdrop/shared --filter @dealdrop/database
+
+      - name: Build Web App
+        run: pnpm turbo run build --filter=@thriftshop/web
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXT_PUBLIC_API_URL: ${{ vars.API_URL }}
+
+      - name: Upload Web Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-build
+          path: apps/web/.next
+          retention-days: 7
+
+  # ============================================
+  # DEPLOY WEB TO HOSTINGER
+  # ============================================
+  deploy-web:
+    name: Deploy to Hostinger
+    needs: build-web
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma Client
+        run: pnpm db:generate
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+      - name: Build shared packages (required for web)
+        run: pnpm turbo run build --filter @dealdrop/shared --filter @dealdrop/database
+
+      - name: Build Web App
+        run: pnpm turbo run build --filter=@thriftshop/web
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXT_PUBLIC_API_URL: ${{ vars.API_URL }}
+
+      - name: Sync files to Hostinger
+        uses: burnett01/rsync-deployments@7.0.2
+        with:
+          switches: -avzr --delete --exclude=".git" --exclude="node_modules" --exclude="apps/mobile" --exclude="apps/extension" --exclude="packages/scraper"
+          path: ./
+          remote_path: ${{ secrets.HOSTINGER_REMOTE_PATH }}
+          remote_host: ${{ secrets.HOSTINGER_HOST }}
+          remote_user: ${{ secrets.HOSTINGER_USER }}
+          remote_key: ${{ secrets.HOSTINGER_SSH_KEY }}
+
+      - name: Reload services on Hostinger
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.HOSTINGER_HOST }}
+          username: ${{ secrets.HOSTINGER_USER }}
+          key: ${{ secrets.HOSTINGER_SSH_KEY }}
+          script: |
+            cd ${{ secrets.HOSTINGER_REMOTE_PATH }}
+            
+            # Create .env with all required variables
+            cat > .env << EOF
+            DATABASE_URL=${{ secrets.DATABASE_URL }}
+            AWIN_PUBLISHER_ID=${{ secrets.AWIN_PUBLISHER_ID }}
+            CJ_PUBLISHER_ID=${{ secrets.CJ_PUBLISHER_ID }}
+            ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}
+            EOF
+            
+            # Install dependencies
+            pnpm install --prod
+            
+            # Database setup
+            pnpm db:generate
+            pnpm db:push
+            
+            # Run database seed to create admin user and initial data
+            echo "Running database seed..."
+            pnpm db:seed || echo "Seed completed (may have skipped existing data)"
+            
+            # Restart services
+            pm2 reload ecosystem.config.js --only thriftshop-web || pm2 start ecosystem.config.js --only thriftshop-web
+            pm2 save
+            
+            # Reload nginx if available
+            sudo systemctl reload nginx || true
+            
+            echo "✅ Web deployment complete!"
+

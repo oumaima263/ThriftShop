@@ -298,6 +298,39 @@ Error: Cannot find module '/path/to/packages/scraper/node_modules/@dealdrop/data
   ```
 - Cela garantit que tous les packages dépendants sont buildés avant les tests
 
+#### 8.2. `Jest encountered an unexpected token` - Flow syntax dans React Native
+
+**Erreur:**
+```
+Jest encountered an unexpected token
+
+/home/runner/work/DealDrop/DealDrop/node_modules/.pnpm/@react-native+js-polyfills@0.73.1/node_modules/@react-native/js-polyfills/error-guard.js:14
+type ErrorHandler = (error: mixed, isFatal: boolean) => void;
+     ^^^^^^^^^^^^
+
+SyntaxError: Unexpected identifier 'ErrorHandler'
+```
+
+**Cause:**
+- Jest ne peut pas parser les fichiers Flow (syntaxe de types pour JavaScript) utilisés par React Native
+- Par défaut, Jest ignore `node_modules` et ne transforme pas ces fichiers
+- Les packages React Native utilisent Flow au lieu de TypeScript
+
+**Solution:**
+- Configurer `transformIgnorePatterns` dans `apps/mobile/jest.config.js` pour transformer les packages React Native
+- Utiliser `jest-expo` comme preset (déjà dans devDependencies)
+- Configuration requise :
+  ```javascript
+  module.exports = {
+    preset: 'jest-expo',
+    transformIgnorePatterns: [
+      'node_modules/(?!((jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg|@react-native/js-polyfills|@react-native/assets-registry)/)',
+    ],
+    // ... autres configs
+  };
+  ```
+- Cette configuration force Jest à transformer les packages React Native qui utilisent Flow
+
 ---
 
 ## ✅ Checklist Pré-Push

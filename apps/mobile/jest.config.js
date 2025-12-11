@@ -1,28 +1,20 @@
-/** @type {import('jest').Config} */
 module.exports = {
   preset: 'jest-expo',
-  testMatch: ['**/__tests__/**/*.(test|spec).(ts|tsx)'],
-  setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   transformIgnorePatterns: [
-    'node_modules/(?!(react-native|@react-native|expo-|@expo|@unimodules|unimodules-|@react-navigation|@testing-library|@dealdrop/shared)/)',
+    'node_modules/(?!((jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg|@react-native/js-polyfills|@react-native/assets-registry)/)',
+  ],
+  setupFilesAfterEnv: ['@testing-library/jest-native/extend-expect'],
+  moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx'],
+  testMatch: ['**/__tests__/**/*.(ts|tsx|js)', '**/*.(test|spec).(ts|tsx|js)'],
+  collectCoverageFrom: [
+    '**/*.{ts,tsx}',
+    '!**/*.d.ts',
+    '!**/node_modules/**',
+    '!**/.expo/**',
+    '!**/dist/**',
   ],
   moduleNameMapper: {
-    '\\.(png|jpg|jpeg|gif|webp|svg)$': '<rootDir>/jest/__mocks__/fileMock.js',
+    '^@/(.*)$': '<rootDir>/src/$1',
   },
-  // Fix: Use project-local cache directory to avoid issues with temp folder paths containing spaces
-  cacheDirectory: '<rootDir>/.jest-cache',
-  // Ensure cache directory is created
-  clearMocks: true,
-  // Use a more reliable temp directory for haste map
-  haste: {
-    enableSymlinks: false,
-  },
+  testEnvironment: 'node',
 };
-
-
-
-
-
-
-
-
