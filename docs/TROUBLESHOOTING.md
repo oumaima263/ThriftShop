@@ -161,6 +161,19 @@ Could not load CSS 'content.css' for the script. Could not load manifest.
   4. Tester sur une page web pour vérifier que l'extension fonctionne
   5. Vérifier la console Chrome (F12) pour les erreurs
 
+#### 3.3. `expo-build-properties` version incorrecte
+
+**Erreur:**
+```
+The lock file references expo-build-properties version 0.10.0, but this version does not exist
+```
+
+**Solution:**
+- Vérifier la version dans `apps/mobile/package.json`
+- Pour Expo SDK 50, utiliser `~0.11.1` (version recommandée)
+- Mettre à jour : `cd apps/mobile && pnpm update expo-build-properties@~0.11.1`
+- Puis : `pnpm install` à la racine pour mettre à jour le lockfile
+
 ---
 
 ### 4. API Build Errors
@@ -221,6 +234,69 @@ Module not found: Can't resolve '@thriftshop/...'
 **Solution:**
 - Vérifier que le nom du package dans `package.json` correspond
 - Utiliser `@dealdrop/...` au lieu de `@thriftshop/...` si nécessaire
+
+---
+
+### 6. GitHub Workflows Errors
+
+#### 6.1. `Unrecognized named-value: 'env'` dans les conditions `if`
+
+**Erreur:**
+```
+Invalid workflow file
+(Line: 31, Col: 9): Unrecognized named-value: 'env'. Located at position 1 within expression: env.PAUSE_MOBILE_AND_EXTENSION
+```
+
+**Solution:**
+- Les variables `env` définies au niveau du workflow ne sont **PAS** accessibles dans les conditions `if` des jobs
+- Supprimer la référence à `env.VARIABLE` dans les conditions `if` des jobs
+- Utiliser directement les variables d'événement GitHub (`github.event.*`) ou des variables de workflow (`vars.*`)
+- Exemple incorrect : `if: ${{ env.PAUSE != 'true' && ... }}`
+- Exemple correct : `if: ${{ github.event_name == 'push' }}`
+
+---
+
+### 7. Jest Cache Errors
+
+#### 7.1. `ENOENT: no such file or directory` pour le cache Jest
+
+**Erreur:**
+```
+Error: ENOENT: no such file or directory, open 'C:\Users\...\AppData\Local\Temp\jest\haste-map-...'
+```
+
+**Solution:**
+- Configurer Jest pour utiliser un cache local dans le projet
+- Ajouter dans `apps/mobile/jest.config.js` :
+  ```javascript
+  cacheDirectory: '<rootDir>/.jest-cache',
+  haste: {
+    enableSymlinks: false,
+  },
+  ```
+- Créer le dossier `.jest-cache/` dans `apps/mobile/`
+- Ajouter `.jest-cache/` au `.gitignore`
+
+---
+
+### 8. Test Errors
+
+#### 8.1. `Cannot find module '@dealdrop/database/dist/index.js'` dans les tests
+
+**Erreur:**
+```
+Error: Cannot find module '/path/to/packages/scraper/node_modules/@dealdrop/database/dist/index.js'
+```
+
+**Solution:**
+- Les tests s'exécutent avant que les dépendances ne soient buildées
+- **Dans turbo.json** : Ajouter `dependsOn: ["^build"]` à la tâche `test` (déjà fait)
+- **Dans le workflow CI** : Ajouter une étape pour builder les dépendances avant les tests :
+  ```yaml
+  - name: Build dependencies (required for tests)
+    run: pnpm turbo run build --filter @dealdrop/shared --filter @dealdrop/database
+  ```
+- Cela garantit que tous les packages dépendants sont buildés avant les tests
 
 ---
 

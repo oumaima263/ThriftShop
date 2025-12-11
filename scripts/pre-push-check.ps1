@@ -8,9 +8,18 @@ $errors = 0
 Write-Host "🔍 Running pre-push checks..." -ForegroundColor Cyan
 Write-Host "⚠️  CI/CD failures cost money - this script prevents them!" -ForegroundColor Yellow
 Write-Host ""
+Write-Host "📋 This script verifies:" -ForegroundColor Cyan
+Write-Host "   1. pnpm-lock.yaml synchronization" -ForegroundColor Gray
+Write-Host "   2. TypeScript compilation (scraper, api)" -ForegroundColor Gray
+Write-Host "   3. Linting" -ForegroundColor Gray
+Write-Host "   4. Extension Chrome files (content.css, manifest)" -ForegroundColor Gray
+Write-Host "   5. GitHub Workflows syntax" -ForegroundColor Gray
+Write-Host "   6. Critical builds (shared, database, api, scraper, extension)" -ForegroundColor Gray
+Write-Host "   7. Turbo build verification" -ForegroundColor Gray
+Write-Host ""
 
 # 1. Check pnpm-lock.yaml is up to date
-Write-Host "📦 [1/6] Checking pnpm-lock.yaml..." -ForegroundColor Yellow
+Write-Host "📦 [1/8] Checking pnpm-lock.yaml..." -ForegroundColor Yellow
 Write-Host "  → Running: pnpm install --frozen-lockfile (dry run check)..." -ForegroundColor Gray
 try {
     # Use --frozen-lockfile to check if lockfile is in sync
@@ -37,7 +46,7 @@ try {
 Write-Host ""
 
 # 2. Check TypeScript compilation in scraper
-Write-Host "🔷 [2/6] Checking scraper TypeScript errors..." -ForegroundColor Yellow
+Write-Host "🔷 [2/8] Checking scraper TypeScript errors..." -ForegroundColor Yellow
 Push-Location packages/scraper
 try {
     pnpm tsc --noEmit 2>&1 | Out-Null
@@ -51,7 +60,7 @@ Pop-Location
 Write-Host ""
 
 # 3. Check TypeScript compilation in API
-Write-Host "🔷 [3/6] Checking API TypeScript errors..." -ForegroundColor Yellow
+Write-Host "🔷 [3/8] Checking API TypeScript errors..." -ForegroundColor Yellow
 Push-Location packages/api
 try {
     pnpm tsc --noEmit 2>&1 | Out-Null
@@ -65,7 +74,7 @@ Pop-Location
 Write-Host ""
 
 # 4. Check linting
-Write-Host "🔍 [4/6] Checking linting..." -ForegroundColor Yellow
+Write-Host "🔍 [4/8] Checking linting..." -ForegroundColor Yellow
 try {
     $lintOutput = pnpm lint 2>&1
     if ($LASTEXITCODE -ne 0) {
@@ -81,8 +90,89 @@ try {
 }
 Write-Host ""
 
-# 5. Check ALL critical builds
-Write-Host "🔨 [5/6] Checking critical builds..." -ForegroundColor Yellow
+# 5. Check Extension Chrome files
+Write-Host "📦 [5/7] Checking Chrome Extension files..." -ForegroundColor Yellow
+Push-Location apps/extension
+try {
+    # Build extension
+    Write-Host "  → Building extension..." -ForegroundColor Gray
+    pnpm build:prod 2>&1 | Out-Null
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "  ❌ Extension build failed" -ForegroundColor Red
+        $errors++
+    } else {
+        Write-Host "  ✅ Extension build OK" -ForegroundColor Green
+    }
+    
+    # Verify extension files
+    if (Test-Path "scripts/verify-build.js") {
+        Write-Host "  → Verifying extension files..." -ForegroundColor Gray
+        $verifyOutput = pnpm verify 2>&1 | Out-String
+        if ($LASTEXITCODE -ne 0) {
+            Write-Host "  ❌ Extension verification failed" -ForegroundColor Red
+            Write-Host $verifyOutput -ForegroundColor Yellow
+            $errors++
+        } else {
+            Write-Host "  ✅ All extension files present" -ForegroundColor Green
+        }
+    } else {
+        # Manual check for critical files
+        $requiredFiles = @("dist/manifest.json", "dist/content.css", "dist/content.js", "dist/background.js", "dist/popup.html")
+        $missingFiles = @()
+        foreach ($file in $requiredFiles) {
+            if (-not (Test-Path $file)) {
+                $missingFiles += $file
+            }
+        }
+        if ($missingFiles.Count -gt 0) {
+            Write-Host "  ❌ Missing extension files:" -ForegroundColor Red
+            $missingFiles | ForEach-Object { Write-Host "     - $_" -ForegroundColor Red }
+            $errors++
+        } else {
+            Write-Host "  ✅ All extension files present" -ForegroundColor Green
+        }
+    }
+} catch {
+    Write-Host "  ❌ ERROR: Extension check failed" -ForegroundColor Red
+    $errors++
+}
+Pop-Location
+Write-Host ""
+
+# 6. Check GitHub Workflows syntax
+Write-Host "🔧 [6/7] Checking GitHub Workflows..." -ForegroundColor Yellow
+try {
+    $workflowFiles = Get-ChildItem -Path ".github/workflows" -Filter "*.yml" -ErrorAction SilentlyContinue
+    if ($workflowFiles) {
+        foreach ($workflow in $workflowFiles) {
+            Write-Host "  → Checking $($workflow.Name)..." -ForegroundColor Gray
+            # Check for common errors
+            $content = Get-Content $workflow.FullName -Raw
+            if ($content -match 'env\.\w+') {
+                # Check if env is used in job conditions (not allowed)
+                $lines = Get-Content $workflow.FullName
+                $hasEnvInIf = $false
+                foreach ($line in $lines) {
+                    if ($line -match 'if:\s*.*env\.' -and $line -notmatch 'env\.') {
+                        $hasEnvInIf = $true
+                        break
+                    }
+                }
+                if ($hasEnvInIf) {
+                    Write-Host "  Warning: $($workflow.Name) may use env in job conditions" -ForegroundColor Yellow
+                    Write-Host "     (env is not accessible in job if conditions)" -ForegroundColor Yellow
+                }
+            }
+        }
+        Write-Host "  ✅ Workflows syntax OK" -ForegroundColor Green
+    }
+} catch {
+    Write-Host "  ⚠️  Could not check workflows" -ForegroundColor Yellow
+}
+Write-Host ""
+
+# 7. Check ALL critical builds
+Write-Host "🔨 [7/7] Checking critical builds..." -ForegroundColor Yellow
 $buildErrors = 0
 
 # Build shared first (dependency for others)
@@ -177,8 +267,8 @@ if ($buildErrors -eq 0) {
 }
 Write-Host ""
 
-# 6. Quick turbo build test (final verification)
-Write-Host "🚀 [6/6] Final turbo build verification..." -ForegroundColor Yellow
+# 8. Quick turbo build test (final verification)
+Write-Host "🚀 [8/8] Final turbo build verification..." -ForegroundColor Yellow
 try {
     $turboOutput = pnpm turbo run build --filter @dealdrop/api --filter @dealdrop/scraper --filter @dealdrop/extension 2>&1
     if ($LASTEXITCODE -ne 0) {

@@ -18,9 +18,6 @@ on:
           - android
           - ios
 
-env:
-  PAUSE_MOBILE_AND_EXTENSION: false
-
 jobs:
   # ============================================
   # BUILD ANDROID
@@ -28,7 +25,7 @@ jobs:
   build-android:
     name: Build Android
     runs-on: ubuntu-latest
-    if: ${{ env.PAUSE_MOBILE_AND_EXTENSION != 'true' && (github.event.inputs.platform == 'all' || github.event.inputs.platform == 'android' || github.event_name == 'push') }}
+    if: ${{ (github.event.inputs.platform == 'all' || github.event.inputs.platform == 'android' || github.event_name == 'push') }}
     steps:
       - uses: actions/checkout@v4
       
@@ -72,7 +69,7 @@ jobs:
   build-ios:
     name: Build iOS
     runs-on: macos-latest
-    if: ${{ env.PAUSE_MOBILE_AND_EXTENSION != 'true' && (github.event.inputs.platform == 'all' || github.event.inputs.platform == 'ios' || github.event_name == 'push') }}
+    if: ${{ (github.event.inputs.platform == 'all' || github.event.inputs.platform == 'ios' || github.event_name == 'push') }}
     steps:
       - uses: actions/checkout@v4
       

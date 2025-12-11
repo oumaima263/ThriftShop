@@ -90,6 +90,9 @@ jobs:
         env:
           DATABASE_URL: postgresql://test:test@localhost:5432/dealdrop_test
       
+      - name: Build dependencies (required for tests)
+        run: pnpm turbo run build --filter @dealdrop/shared --filter @dealdrop/database
+      
       - name: Run migrations
         run: pnpm db:push
         env:
