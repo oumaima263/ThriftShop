@@ -1190,6 +1190,8 @@ model AnonymizedPurchaseBehavior {
   merchant        Merchant? @relation(fields: [merchantId], references: [id])
   categoryId      String?
   category        Category? @relation(fields: [categoryId], references: [id])
+  networkId       String?
+  network         AffiliateNetwork? @relation(fields: [networkId], references: [id])
   
   // Purchase behavior data
   purchaseDate    DateTime
@@ -1231,6 +1233,7 @@ model AnonymizedPurchaseBehavior {
   @@index([deviceType])
   @@index([codeUsed])
   @@index([anonymizedAt])
+  @@index([networkId])
 }
 
 // ============================================
