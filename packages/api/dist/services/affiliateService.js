@@ -57,6 +57,52 @@ exports.saveNetworkCredentials = saveNetworkCredentials;
 exports.linkMerchantToAffiliate = linkMerchantToAffiliate;
 const database_1 = require("@dealdrop/database");
 const nanoid_1 = require("nanoid");
+// Amazon Associates tags by locale/domain
+const AMAZON_TAGS = {
+    'amazon.fr': '1475147513505-21', // Amazon France
+    'amazon.es': '1475147513585-21', // Amazon Spain
+    'amazon.it': '147514751350b-21', // Amazon Italy
+    'amazon.de': '147514751350d-21', // Amazon Germany
+    'amazon.co.uk': '147514751350f-21', // Amazon UK
+    'www.amazon.fr': '1475147513505-21',
+    'www.amazon.es': '1475147513585-21',
+    'www.amazon.it': '147514751350b-21',
+    'www.amazon.de': '147514751350d-21',
+    'www.amazon.co.uk': '147514751350f-21',
+};
+/**
+ * Get Amazon Associates tag for a given URL
+ */
+function getAmazonTag(url) {
+    try {
+        const parsedUrl = new URL(url);
+        const hostname = parsedUrl.hostname.toLowerCase().replace(/^www\./, '');
+        // Check exact match first
+        if (AMAZON_TAGS[hostname]) {
+            return AMAZON_TAGS[hostname];
+        }
+        // Check with www prefix
+        if (AMAZON_TAGS[`www.${hostname}`]) {
+            return AMAZON_TAGS[`www.${hostname}`];
+        }
+        // Extract domain from hostname (e.g., amazon.fr from www.amazon.fr)
+        const domainParts = hostname.split('.');
+        if (domainParts.length >= 2) {
+            const domain = domainParts.slice(-2).join('.');
+            if (AMAZON_TAGS[domain]) {
+                return AMAZON_TAGS[domain];
+            }
+        }
+        // Default to UK tag if it's an Amazon domain but no specific match
+        if (hostname.includes('amazon.')) {
+            return AMAZON_TAGS['amazon.co.uk']; // Fallback to UK (English default)
+        }
+        return null;
+    }
+    catch {
+        return null;
+    }
+}
 // Affiliate network configurations
 const NETWORK_CONFIGS = {
     AWIN: {
@@ -172,10 +218,19 @@ async function generateAffiliateLink(merchantId, originalUrl, codeId) {
         .replace('{program_id}', merchant.affiliateProgramId || '')
         .replace('{encoded_url}', encodeURIComponent(originalUrl))
         .replace('{domain}', extractDomain(originalUrl));
-    // Special handling for Amazon - add tag parameter to original URL
-    if (network.name === 'Amazon Associates' && network.publisherId) {
-        const separator = originalUrl.includes('?') ? '&' : '?';
-        affiliateUrl = `${originalUrl}${separator}tag=${network.publisherId}`;
+    // Special handling for Amazon - use locale-specific tag based on URL domain
+    if (network.name === 'Amazon Associates') {
+        const amazonTag = getAmazonTag(originalUrl) || network.publisherId;
+        if (amazonTag) {
+            const separator = originalUrl.includes('?') ? '&' : '?';
+            // Remove existing tag parameter if present
+            const urlWithoutTag = originalUrl.replace(/[?&]tag=[^&]*/g, '');
+            const newSeparator = urlWithoutTag.includes('?') ? '&' : '?';
+            affiliateUrl = `${urlWithoutTag}${newSeparator}tag=${amazonTag}`;
+        }
+        else {
+            affiliateUrl = originalUrl;
+        }
     }
     // Generate short tracking code
     const shortCode = (0, nanoid_1.nanoid)(8);

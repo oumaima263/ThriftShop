@@ -24,6 +24,8 @@ const analytics_1 = require("./routes/analytics");
 const tracking_1 = __importDefault(require("./routes/tracking"));
 const conversion_1 = require("./routes/conversion");
 const admin_1 = __importDefault(require("./routes/admin"));
+const dataSales_1 = __importDefault(require("./routes/dataSales"));
+const user_1 = __importDefault(require("./routes/user"));
 const errorHandler_1 = require("./middleware/errorHandler");
 const rateLimiter_1 = require("./middleware/rateLimiter");
 const app = (0, express_1.default)();
@@ -59,6 +61,8 @@ app.get('/api', (req, res) => {
             analytics: '/api/analytics',
             tracking: '/api/tracking',
             admin: '/api/admin',
+            dataSales: '/api/data-sales',
+            user: '/api/user',
         },
     });
 });
@@ -71,6 +75,8 @@ app.use('/api/analytics', analytics_1.analyticsRouter);
 app.use('/api/tracking', tracking_1.default);
 app.use('/api/conversion', conversion_1.conversionRouter);
 app.use('/api/admin', admin_1.default);
+app.use('/api/data-sales', dataSales_1.default);
+app.use('/api/user', user_1.default);
 // Error handling
 app.use(errorHandler_1.errorHandler);
 app.listen(PORT, () => {

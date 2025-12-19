@@ -711,7 +711,7 @@ router.get('/data-sales/clients', authMiddleware, async (req: AuthRequest, res: 
 
     res.json({
       success: true,
-      data: clients.map((client) => ({
+      data: clients.map((client: typeof clients[number]) => ({
         ...client,
         apiSecret: undefined, // Don't expose secret
         recordsAccessedThisMonth: client.recordsAccessed,

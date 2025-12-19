@@ -16,7 +16,7 @@ import {
 } from '../services/purchaseBehaviorData';
 import { createHash } from 'crypto';
 
-const router = Router();
+const router: ReturnType<typeof Router> = Router();
 
 /**
  * Middleware: Authenticate API client

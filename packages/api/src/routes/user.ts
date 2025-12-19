@@ -7,7 +7,7 @@
 import { Router, Request, Response } from 'express';
 import { prisma } from '@dealdrop/database';
 
-const router = Router();
+const router: ReturnType<typeof Router> = Router();
 
 /**
  * POST /api/user/consent/data-collection

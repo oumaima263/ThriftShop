@@ -4,6 +4,39 @@
  *
  * Logs all errors and conversion events across the entire system
  */
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = { enumerable: true, get: function() { return m[k]; } };
+    }
+    Object.defineProperty(o, k2, desc);
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || (function () {
+    var ownKeys = function(o) {
+        ownKeys = Object.getOwnPropertyNames || function (o) {
+            var ar = [];
+            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
+            return ar;
+        };
+        return ownKeys(o);
+    };
+    return function (mod) {
+        if (mod && mod.__esModule) return mod;
+        var result = {};
+        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
+        __setModuleDefault(result, mod);
+        return result;
+    };
+})();
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.logError = logError;
 exports.logConversion = logConversion;
@@ -70,7 +103,7 @@ async function logConversion(params) {
             country = country || params.req.headers['cf-ipcountry'] ||
                 params.req.headers['x-country'];
         }
-        await database_1.prisma.conversionLog.create({
+        const conversionLog = await database_1.prisma.conversionLog.create({
             data: {
                 merchantId: params.merchantId,
                 domain: params.domain,
@@ -92,6 +125,24 @@ async function logConversion(params) {
                 status: 'NEW',
             },
         });
+        // Collect anonymized purchase behavior data (if user consented)
+        if (userId && (params.orderValue || params.savings)) {
+            try {
+                const user = await database_1.prisma.user.findUnique({
+                    where: { id: userId },
+                    select: { dataCollectionConsent: true },
+                });
+                // Only collect if user has consented
+                if (user?.dataCollectionConsent) {
+                    const { collectFromConversionLog } = await Promise.resolve().then(() => __importStar(require('./purchaseBehaviorData')));
+                    await collectFromConversionLog(conversionLog);
+                }
+            }
+            catch (error) {
+                // Non-blocking: don't fail conversion logging if data collection fails
+                console.warn('Failed to collect purchase behavior data:', error);
+            }
+        }
     }
     catch (error) {
         // Fallback to console if database logging fails

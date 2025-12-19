@@ -194,16 +194,19 @@ export async function collectFromCommission(
     return;
   }
   
-  const merchant = await prisma.merchant.findUnique({
-    where: { id: commission.merchantId || '' },
-    include: { category: true },
-  });
+  // Try to find merchant by name if available
+  const merchant = commission.merchantName 
+    ? await prisma.merchant.findFirst({
+        where: { name: { contains: commission.merchantName } },
+        include: { category: true },
+      })
+    : null;
   
-  if (!merchant) return;
+  if (!merchant) return; // Can't proceed without merchant context
   
   await collectPurchaseBehavior({
     userId: commission.userId || undefined,
-    merchantId: commission.merchantId || '',
+    merchantId: merchant.id,
     categoryId: merchant.categoryId,
     orderValue: commission.amount / 0.05, // Estimate: assume 5% commission
     discountAmount: undefined, // Not available from commission
@@ -335,7 +338,7 @@ export async function exportPurchaseBehaviorCSV(
   ];
   
   // CSV rows
-  const rows = data.map((record) => [
+  const rows = data.map((record: typeof data[number]) => [
     record.purchaseDate.toISOString().split('T')[0],
     record.merchant?.name || 'Unknown',
     record.merchant?.category?.name || 'Unknown',
@@ -368,7 +371,7 @@ export async function exportPurchaseBehaviorCSV(
   // Generate CSV
   const csv = [
     headers.join(','),
-    ...rows.map((row) => row.map((cell) => `"${cell}"`).join(',')),
+    ...rows.map((row: string[]) => row.map((cell: string) => `"${cell}"`).join(',')),
   ].join('\n');
   
   return csv;
