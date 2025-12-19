@@ -42,6 +42,10 @@ pnpm install
 # 3. Start database with Docker
 docker-compose up -d postgres redis
 
+# 3b. If Supabase is paused, switch to local database:
+# Windows: .\scripts\switch-to-local-db.ps1
+# Linux/Mac: ./scripts/switch-to-local-db.sh
+
 # 4. Configure environment variables (store links, etc.)
 # See docs/ENVIRONMENT.md for the full list, then create your own .env.local
 
@@ -231,6 +235,45 @@ pnpm --filter @thriftshop/extension build:prod
 - All user feedback is public
 
 Read more: [thriftshop.me/transparency](https://thriftshop.me/transparency)
+
+---
+
+## 🔧 Troubleshooting
+
+### Supabase Database Paused
+
+Si Supabase est en pause (projets gratuits inactifs), vous avez plusieurs options :
+
+**Option 1 : Réactiver Supabase (Production)**
+1. Aller sur https://supabase.com/dashboard
+2. Sélectionner votre projet
+3. Cliquer sur "Restore" / "Resume"
+4. Attendre 2-5 minutes
+
+**Option 2 : Utiliser Docker Local (Développement)**
+```bash
+# Windows
+.\scripts\switch-to-local-db.ps1
+
+# Linux/Mac
+./scripts/switch-to-local-db.sh
+```
+
+Voir le guide complet : [docs/SUPABASE_PAUSED.md](./docs/SUPABASE_PAUSED.md)
+
+### Database Connection Issues
+
+```bash
+# Check if Docker is running
+docker ps
+
+# Check database logs
+docker logs thriftshop-db
+
+# Test connection
+cd packages/database
+pnpm db:check
+```
 
 ---
 

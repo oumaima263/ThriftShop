@@ -40,11 +40,16 @@ Quand un utilisateur clique sur un code promo et achète quelque chose :
 
 ---
 
-### 2. **Amazon Associates** (Amazon FR)
+### 2. **Amazon Associates** (Multi-locale EU)
 
 **Comment ça marche :**
-- **Tag** : `1475147513584-21` (ton tag Amazon FR)
-- **Fonctionnement** : Direct avec Amazon, pas de réseau intermédiaire
+- **Tags par locale** :
+  - Amazon FR (Club Partenaires Amazon) : `1475147513505-21`
+  - Amazon ES (Afiliados de Amazon.es) : `1475147513585-21`
+  - Amazon IT (Programma Affiliazione di Amazon.it) : `147514751350b-21`
+  - Amazon DE (Amazon.de PartnerNet) : `147514751350d-21`
+  - Amazon UK (Amazon.co.uk Associates) : `147514751350f-21`
+- **Fonctionnement** : Le système détecte automatiquement le domaine Amazon et utilise le tag correspondant
 - **Merchants** : amazon.fr, amazon.de, amazon.es, amazon.it, amazon.co.uk
 
 **Rémunération :**
@@ -344,6 +349,20 @@ Rémunération = (Vente × Commission merchant) × 0.75
 ---
 
 **Questions ?** Consulte les dashboards de chaque réseau pour voir tes revenus en temps réel ! 💰
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

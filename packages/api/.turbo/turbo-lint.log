@@ -1,0 +1,36 @@
+
+> @dealdrop/api@1.0.0 lint D:\Documents\Projets Professionnels\Qalam Software\DealDrop\packages\api
+> eslint src --ext .ts
+
+
+D:\Documents\Projets Professionnels\Qalam Software\DealDrop\packages\api\src\__tests__\admin.test.ts
+   7:32  warning  'beforeAll' is defined but never used           @typescript-eslint/no-unused-vars
+  12:7   warning  'authToken' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\Documents\Projets Professionnels\Qalam Software\DealDrop\packages\api\src\__tests__\tracking.test.ts
+  7:32  warning  'beforeAll' is defined but never used  @typescript-eslint/no-unused-vars
+  7:43  warning  'afterAll' is defined but never used   @typescript-eslint/no-unused-vars
+
+D:\Documents\Projets Professionnels\Qalam Software\DealDrop\packages\api\src\middleware\errorHandler.ts
+  12:3  warning  'next' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\Documents\Projets Professionnels\Qalam Software\DealDrop\packages\api\src\routes\codes.ts
+    8:18  warning  'Request' is defined but never used          @typescript-eslint/no-unused-vars
+    8:27  warning  'Response' is defined but never used         @typescript-eslint/no-unused-vars
+    8:37  warning  'NextFunction' is defined but never used     @typescript-eslint/no-unused-vars
+  426:7   warning  'source' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\Documents\Projets Professionnels\Qalam Software\DealDrop\packages\api\src\routes\conversion.ts
+  95:21  warning  'platform' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\Documents\Projets Professionnels\Qalam Software\DealDrop\packages\api\src\services\affiliateService.ts
+  93:3  warning  'codeId' is defined but never used  @typescript-eslint/no-unused-vars
+
+D:\Documents\Projets Professionnels\Qalam Software\DealDrop\packages\api\src\services\codeAutoApply.ts
+  53:39  warning  'userId' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+D:\Documents\Projets Professionnels\Qalam Software\DealDrop\packages\api\src\services\loggingService.ts
+  64:7  warning  'ipAddress' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 13 problems (0 errors, 13 warnings)
+

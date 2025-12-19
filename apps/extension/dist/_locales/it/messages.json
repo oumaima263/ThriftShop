@@ -1,0 +1,135 @@
+{
+  "extension_name": {
+    "message": "ThriftShop - Codici Sconto Auto",
+    "description": "Nome dell'estensione"
+  },
+  "extension_description": {
+    "message": "Trova e applica automaticamente i migliori codici sconto. Risparmia smart, ad ogni acquisto!",
+    "description": "Descrizione dell'estensione"
+  },
+  "popup_title": {
+    "message": "ThriftShop",
+    "description": "Titolo popup"
+  },
+  "popup_tagline": {
+    "message": "Risparmia smart, ad ogni acquisto!",
+    "description": "Slogan popup"
+  },
+  "codes_available": {
+    "message": "$COUNT$ codice/i disponibile/i",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "no_codes": {
+    "message": "Nessun codice disponibile per questo sito",
+    "description": "Messaggio nessun codice"
+  },
+  "apply_best": {
+    "message": "Applica miglior codice",
+    "description": "Pulsante applica"
+  },
+  "success_rate": {
+    "message": "$RATE$% successo",
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
+  },
+  "code_applied": {
+    "message": "Codice applicato!",
+    "description": "Notifica codice applicato"
+  },
+  "code_copied": {
+    "message": "Codice copiato!",
+    "description": "Notifica codice copiato"
+  },
+  "searching": {
+    "message": "Ricerca codici...",
+    "description": "Messaggio ricerca"
+  },
+  "settings": {
+    "message": "Impostazioni",
+    "description": "Impostazioni"
+  },
+  "auto_apply": {
+    "message": "Applica automaticamente",
+    "description": "Impostazione auto-applica"
+  },
+  "notifications": {
+    "message": "Mostra notifiche",
+    "description": "Impostazione notifiche"
+  },
+  "privacy_note": {
+    "message": "Accediamo solo ai campi codice sconto. Mai alle tue password o dati bancari.",
+    "description": "Nota privacy"
+  },
+  "feedback_question": {
+    "message": "Questo codice ha funzionato?",
+    "description": "Domanda feedback"
+  },
+  "feedback_yes": {
+    "message": "Sì!",
+    "description": "Feedback sì"
+  },
+  "feedback_no": {
+    "message": "No",
+    "description": "Feedback no"
+  },
+  "total_saved": {
+    "message": "Totale risparmiato",
+    "description": "Etichetta totale risparmiato"
+  },
+  "codes_used": {
+    "message": "Codici usati",
+    "description": "Etichetta codici usati"
+  },
+  "discount_percent": {
+    "message": "$VALUE$% di sconto",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "discount_amount": {
+    "message": "$VALUE$€ di sconto",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "free_shipping": {
+    "message": "Spedizione gratuita",
+    "description": "Spedizione gratuita"
+  },
+  "extName": {
+    "message": "ThriftShop - Codici Sconto Auto",
+    "description": "Nome dell'estensione"
+  },
+  "extDescription": {
+    "message": "Trova e applica automaticamente i migliori codici sconto. Risparmia smart, ad ogni acquisto!",
+    "description": "Descrizione dell'estensione"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

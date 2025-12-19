@@ -1,0 +1,18 @@
+{
+  "/_not-found": "app/_not-found.js",
+  "/admin/conversions/page": "app/admin/conversions/page.js",
+  "/categories/page": "app/categories/page.js",
+  "/admin/page": "app/admin/page.js",
+  "/admin/errors/page": "app/admin/errors/page.js",
+  "/codes/page": "app/codes/page.js",
+  "/extension/page": "app/extension/page.js",
+  "/go/[merchant]/page": "app/go/[merchant]/page.js",
+  "/page": "app/page.js",
+  "/how-it-works/page": "app/how-it-works/page.js",
+  "/stores/page": "app/stores/page.js",
+  "/submit/page": "app/submit/page.js",
+  "/terms/page": "app/terms/page.js",
+  "/cookies/page": "app/cookies/page.js",
+  "/privacy/page": "app/privacy/page.js",
+  "/transparency/page": "app/transparency/page.js"
+}

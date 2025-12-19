@@ -12,7 +12,7 @@
 
 ### ✅ Réseaux d'Affiliation
 - [x] AWIN : Publisher ID `2687410` configuré
-- [x] Amazon Associates : Tag `1475147513584-21` (FR) configuré
+- [x] Amazon Associates : Tags configurés par locale (FR: `1475147513505-21`, ES: `1475147513585-21`, IT: `147514751350b-21`, DE: `147514751350d-21`, UK: `147514751350f-21`)
 - [x] TradeDoubler : Publisher ID `2457457` configuré (à vérifier)
 - [ ] CJ Affiliate : En attente
 

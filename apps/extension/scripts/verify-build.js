@@ -1,161 +1,142 @@
-#!/usr/bin/env node
-
 /**
- * Script de vérification des fichiers de build
- * Vérifie que tous les fichiers référencés dans manifest.json existent dans dist/
+ * Verify Build Script
+ * 
+ * Ensures all required files are present in the dist directory
+ * before submitting to Chrome Web Store
  */
 
-const fs = require('fs');
-const path = require('path');
+import { existsSync, readFileSync } from 'fs';
+import { join, resolve, dirname } from 'path';
+import { fileURLToPath } from 'url';
 
-const distDir = path.resolve(__dirname, '../dist');
-const manifestPath = path.resolve(__dirname, '../dist/manifest.json');
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
+const distDir = join(resolve(__dirname, '..'), 'dist');
 
-console.log('🔍 Vérification des fichiers de build...\n');
+const REQUIRED_FILES = [
+  'manifest.json',
+  'background.js',
+  'content.js',
+  'content.css', // ⚠️ Critical: This file must exist!
+  'popup.html',
+  'popup.js',
+  'popup.css',
+  'options.html',
+  'icon-16.png',
+  'icon-32.png',
+  'icon-48.png',
+  'icon-128.png',
+];
 
-if (!fs.existsSync(distDir)) {
-  console.error('❌ Le dossier dist/ n\'existe pas. Lancez d\'abord: pnpm build:prod');
-  process.exit(1);
-}
+const REQUIRED_DIRS = [
+  '_locales',
+];
 
-if (!fs.existsSync(manifestPath)) {
-  console.error('❌ Le fichier manifest.json n\'existe pas dans dist/');
-  process.exit(1);
-}
+function verifyBuild() {
+  console.log('🔍 Verifying extension build...\n');
+  
+  let hasErrors = false;
+  const errors = [];
+  const warnings = [];
 
-const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
-const errors = [];
-const warnings = [];
-
-// Fonction pour vérifier si un fichier existe
-function checkFile(filePath, context) {
-  const fullPath = path.resolve(distDir, filePath);
-  if (!fs.existsSync(fullPath)) {
-    errors.push(`❌ ${context}: ${filePath} n'existe pas`);
-    return false;
-  }
-  return true;
-}
-
-// Fonction pour vérifier si un dossier existe
-function checkDirectory(dirPath, context) {
-  const fullPath = path.resolve(distDir, dirPath);
-  if (!fs.existsSync(fullPath)) {
-    warnings.push(`⚠️  ${context}: Le dossier ${dirPath} n'existe pas`);
-    return false;
-  }
-  return true;
-}
-
-// Vérifier les icônes
-console.log('📸 Vérification des icônes...');
-if (manifest.icons) {
-  Object.values(manifest.icons).forEach(icon => {
-    checkFile(icon, 'Icon');
-  });
-}
-
-if (manifest.action?.default_icon) {
-  Object.values(manifest.action.default_icon).forEach(icon => {
-    checkFile(icon, 'Action icon');
-  });
-}
-
-// Vérifier le background script
-console.log('🔧 Vérification du background script...');
-if (manifest.background?.service_worker) {
-  checkFile(manifest.background.service_worker, 'Background script');
-}
-
-// Vérifier les content scripts
-console.log('📄 Vérification des content scripts...');
-if (manifest.content_scripts) {
-  manifest.content_scripts.forEach((script, index) => {
-    if (script.js) {
-      script.js.forEach(jsFile => {
-        checkFile(jsFile, `Content script JS [${index}]`);
-      });
+  // Check required files
+  console.log('📄 Checking required files:');
+  for (const file of REQUIRED_FILES) {
+    const filePath = join(distDir, file);
+    if (existsSync(filePath)) {
+      console.log(`  ✅ ${file}`);
+    } else {
+      console.log(`  ❌ ${file} - MISSING!`);
+      errors.push(`Missing required file: ${file}`);
+      hasErrors = true;
     }
-    if (script.css) {
-      script.css.forEach(cssFile => {
-        checkFile(cssFile, `Content script CSS [${index}]`);
-      });
+  }
+
+  // Check required directories
+  console.log('\n📁 Checking required directories:');
+  for (const dir of REQUIRED_DIRS) {
+    const dirPath = join(distDir, dir);
+    if (existsSync(dirPath)) {
+      console.log(`  ✅ ${dir}/`);
+    } else {
+      console.log(`  ❌ ${dir}/ - MISSING!`);
+      errors.push(`Missing required directory: ${dir}`);
+      hasErrors = true;
     }
-  });
-}
+  }
 
-// Vérifier le popup
-console.log('🎯 Vérification du popup...');
-if (manifest.action?.default_popup) {
-  checkFile(manifest.action.default_popup, 'Popup');
-}
-
-// Vérifier la page d'options
-console.log('⚙️  Vérification de la page d\'options...');
-if (manifest.options_page) {
-  checkFile(manifest.options_page, 'Options page');
-}
-
-// Vérifier les web_accessible_resources
-console.log('🌐 Vérification des web_accessible_resources...');
-if (manifest.web_accessible_resources && manifest.web_accessible_resources.length > 0) {
-  manifest.web_accessible_resources.forEach((resource, index) => {
-    if (resource.resources) {
-      resource.resources.forEach(res => {
-        // Vérifier si c'est un pattern (avec *)
-        if (res.includes('*')) {
-          const dirPath = res.replace('/*', '');
-          checkDirectory(dirPath, `Web accessible resource [${index}]`);
+  // Verify manifest.json references content.css
+  console.log('\n🔍 Verifying manifest.json:');
+  const manifestPath = join(distDir, 'manifest.json');
+  if (existsSync(manifestPath)) {
+    try {
+      const manifest = JSON.parse(readFileSync(manifestPath, 'utf-8'));
+      
+      // Check content_scripts
+      if (manifest.content_scripts && manifest.content_scripts.length > 0) {
+        const contentScript = manifest.content_scripts[0];
+        if (contentScript.css && contentScript.css.includes('content.css')) {
+          console.log('  ✅ content.css is referenced in manifest.json');
         } else {
-          checkFile(res, `Web accessible resource [${index}]`);
+          console.log('  ❌ content.css is NOT referenced in manifest.json!');
+          errors.push('manifest.json does not reference content.css in content_scripts');
+          hasErrors = true;
         }
-      });
+      } else {
+        console.log('  ⚠️  No content_scripts found in manifest.json');
+        warnings.push('No content_scripts in manifest.json');
+      }
+    } catch (error) {
+      console.log(`  ❌ Error reading manifest.json: ${error.message}`);
+      errors.push(`Error parsing manifest.json: ${error.message}`);
+      hasErrors = true;
     }
-  });
-}
+  }
 
-// Vérifier _locales
-console.log('🌍 Vérification des traductions...');
-if (manifest.default_locale) {
-  const localesDir = path.resolve(distDir, '_locales');
-  if (fs.existsSync(localesDir)) {
-    const locales = fs.readdirSync(localesDir);
-    if (locales.length === 0) {
-      warnings.push('⚠️  Le dossier _locales est vide');
+  // Verify content.css exists and is not empty
+  console.log('\n🎨 Verifying content.css:');
+  const contentCssPath = join(distDir, 'content.css');
+  if (existsSync(contentCssPath)) {
+    const content = readFileSync(contentCssPath, 'utf-8');
+    if (content.trim().length > 0) {
+      console.log('  ✅ content.css exists and is not empty');
+      console.log(`  📊 Size: ${content.length} bytes`);
+    } else {
+      console.log('  ⚠️  content.css exists but is empty');
+      warnings.push('content.css is empty');
     }
   } else {
-    warnings.push('⚠️  Le dossier _locales n\'existe pas');
+    console.log('  ❌ content.css does not exist!');
+    errors.push('content.css file is missing');
+    hasErrors = true;
+  }
+
+  // Summary
+  console.log('\n' + '='.repeat(50));
+  if (hasErrors) {
+    console.log('❌ BUILD VERIFICATION FAILED\n');
+    console.log('Errors:');
+    errors.forEach(error => console.log(`  - ${error}`));
+    if (warnings.length > 0) {
+      console.log('\nWarnings:');
+      warnings.forEach(warning => console.log(`  - ${warning}`));
+    }
+    console.log('\n⚠️  Please fix the errors before submitting to Chrome Web Store.');
+    process.exit(1);
+  } else {
+    console.log('✅ BUILD VERIFICATION PASSED\n');
+    if (warnings.length > 0) {
+      console.log('Warnings:');
+      warnings.forEach(warning => console.log(`  - ${warning}`));
+      console.log('');
+    }
+    console.log('✨ Your extension is ready to be submitted to Chrome Web Store!');
+    process.exit(0);
   }
 }
 
-// Afficher les résultats
-console.log('\n' + '='.repeat(50));
-console.log('📊 RÉSULTATS DE LA VÉRIFICATION\n');
+verifyBuild();
 
-if (errors.length === 0 && warnings.length === 0) {
-  console.log('✅ Tous les fichiers sont présents !\n');
-  process.exit(0);
-}
 
-if (errors.length > 0) {
-  console.log('❌ ERREURS (fichiers manquants):\n');
-  errors.forEach(error => console.log(`  ${error}`));
-  console.log('');
-}
 
-if (warnings.length > 0) {
-  console.log('⚠️  AVERTISSEMENTS:\n');
-  warnings.forEach(warning => console.log(`  ${warning}`));
-  console.log('');
-}
-
-if (errors.length > 0) {
-  console.log('💡 SOLUTION:');
-  console.log('  1. Vérifiez que tous les fichiers source existent');
-  console.log('  2. Vérifiez que vite.config.ts copie bien tous les fichiers nécessaires');
-  console.log('  3. Relancez: pnpm build:prod\n');
-  process.exit(1);
-}
-
-process.exit(0);
 

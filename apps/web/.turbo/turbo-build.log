@@ -1,0 +1,59 @@
+
+> @thriftshop/web@1.0.1 build D:\Documents\Projets Professionnels\Qalam Software\DealDrop\apps\web
+> next build
+
+   ▲ Next.js 14.0.4
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/17) ...
+
+ ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+
+ ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+
+ ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+
+ ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+
+ ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+
+ ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+
+ ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+   Generating static pages (4/17) 
+   Generating static pages (8/17) 
+   Generating static pages (12/17) 
+ ✓ Generating static pages (17/17) 
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    9.39 kB         109 kB
+├ ○ /_not-found                          871 B          82.8 kB
+├ ○ /admin                               6.47 kB        95.5 kB
+├ ○ /admin/conversions                   2.27 kB        84.2 kB
+├ ○ /admin/errors                        2.25 kB        84.2 kB
+├ ○ /categories                          1.31 kB        97.9 kB
+├ ○ /codes                               2.54 kB        97.2 kB
+├ ○ /cookies                             1.27 kB          96 kB
+├ ○ /extension                           340 B           102 kB
+├ λ /go/[merchant]                       1.01 kB          83 kB
+├ ○ /how-it-works                        5.9 kB          103 kB
+├ ○ /privacy                             1.27 kB          96 kB
+├ ○ /stores                              1.4 kB           98 kB
+├ ○ /submit                              1.68 kB        98.3 kB
+├ ○ /terms                               1.27 kB          96 kB
+└ ○ /transparency                        1.27 kB          96 kB
++ First Load JS shared by all            82 kB
+  ├ chunks/7133f2c1-45270cf3ac3d3a0e.js  53.3 kB
+  ├ chunks/865-bd6633bd1311b037.js       26.7 kB
+  ├ chunks/main-app-ad3a9d8827781732.js  221 B
+  └ chunks/webpack-3bb3c234fb425f03.js   1.76 kB
+
+
+○  (Static)   prerendered as static content
+λ  (Dynamic)  server-rendered on demand using Node.js
+

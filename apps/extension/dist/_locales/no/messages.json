@@ -1,0 +1,135 @@
+{
+  "extension_name": {
+    "message": "ThriftShop - Auto Rabattkoder",
+    "description": "Utvidelsesnavn"
+  },
+  "extension_description": {
+    "message": "Finn og bruk automatisk de beste rabattkodene. Spar smart, hver gang!",
+    "description": "Utvidelsens beskrivelse"
+  },
+  "popup_title": {
+    "message": "ThriftShop",
+    "description": "Popup-tittel"
+  },
+  "popup_tagline": {
+    "message": "Spar smart, hver gang!",
+    "description": "Popup-slagord"
+  },
+  "codes_available": {
+    "message": "$COUNT$ kode(r) tilgjengelig",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "no_codes": {
+    "message": "Ingen koder tilgjengelig for denne siden",
+    "description": "Ingen koder melding"
+  },
+  "apply_best": {
+    "message": "Bruk beste kode",
+    "description": "Bruk-knapp"
+  },
+  "success_rate": {
+    "message": "$RATE$% suksess",
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
+  },
+  "code_applied": {
+    "message": "Kode brukt!",
+    "description": "Kode brukt varsel"
+  },
+  "code_copied": {
+    "message": "Kode kopiert!",
+    "description": "Kode kopiert varsel"
+  },
+  "searching": {
+    "message": "Søker etter koder...",
+    "description": "Søkemelding"
+  },
+  "settings": {
+    "message": "Innstillinger",
+    "description": "Innstillinger"
+  },
+  "auto_apply": {
+    "message": "Bruk automatisk",
+    "description": "Auto-bruk innstilling"
+  },
+  "notifications": {
+    "message": "Vis varsler",
+    "description": "Varsler innstilling"
+  },
+  "privacy_note": {
+    "message": "Vi får kun tilgang til rabattkodefelt. Aldri passordene dine eller bankinformasjon.",
+    "description": "Personvernmerknad"
+  },
+  "feedback_question": {
+    "message": "Fungerte denne koden?",
+    "description": "Tilbakemeldingsspørsmål"
+  },
+  "feedback_yes": {
+    "message": "Ja!",
+    "description": "Tilbakemelding ja"
+  },
+  "feedback_no": {
+    "message": "Nei",
+    "description": "Tilbakemelding nei"
+  },
+  "total_saved": {
+    "message": "Totalt spart",
+    "description": "Totalt spart etikett"
+  },
+  "codes_used": {
+    "message": "Brukte koder",
+    "description": "Brukte koder etikett"
+  },
+  "discount_percent": {
+    "message": "$VALUE$% rabatt",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "discount_amount": {
+    "message": "$VALUE$€ rabatt",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "free_shipping": {
+    "message": "Gratis frakt",
+    "description": "Gratis frakt"
+  },
+  "extName": {
+    "message": "ThriftShop - Auto Rabattkoder",
+    "description": "Utvidelsesnavn"
+  },
+  "extDescription": {
+    "message": "Finn og bruk automatisk de beste rabattkodene. Spar smart, hver gang!",
+    "description": "Utvidelsens beskrivelse"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

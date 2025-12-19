@@ -20,6 +20,8 @@ import { analyticsRouter } from './routes/analytics';
 import trackingRouter from './routes/tracking';
 import { conversionRouter } from './routes/conversion';
 import adminRouter from './routes/admin';
+import dataSalesRouter from './routes/dataSales';
+import userRouter from './routes/user';
 import { errorHandler } from './middleware/errorHandler';
 import { rateLimiter } from './middleware/rateLimiter';
 
@@ -59,6 +61,8 @@ app.get('/api', (req, res) => {
       analytics: '/api/analytics',
       tracking: '/api/tracking',
       admin: '/api/admin',
+      dataSales: '/api/data-sales',
+      user: '/api/user',
     },
   });
 });
@@ -72,6 +76,8 @@ app.use('/api/analytics', analyticsRouter);
 app.use('/api/tracking', trackingRouter);
 app.use('/api/conversion', conversionRouter);
 app.use('/api/admin', adminRouter);
+app.use('/api/data-sales', dataSalesRouter);
+app.use('/api/user', userRouter);
 
 // Error handling
 app.use(errorHandler);

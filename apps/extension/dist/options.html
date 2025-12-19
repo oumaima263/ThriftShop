@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DealDrop Settings</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f0f23;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 40px;
+    }
+    
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+    
+    .logo {
+      font-size: 32px;
+    }
+    
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+    }
+    
+    .section {
+      background: #1a1a2e;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    
+    .section h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #6366f1;
+    }
+    
+    .setting {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #334155;
+    }
+    
+    .setting:last-child {
+      border-bottom: none;
+    }
+    
+    .setting-info h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .setting-info p {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    
+    .toggle {
+      position: relative;
+      width: 48px;
+      height: 24px;
+    }
+    
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #334155;
+      border-radius: 24px;
+      transition: 0.3s;
+    }
+    
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+    
+    .toggle input:checked + .toggle-slider {
+      background: #6366f1;
+    }
+    
+    .toggle input:checked + .toggle-slider:before {
+      transform: translateX(24px);
+    }
+    
+    select {
+      padding: 8px 12px;
+      background: #334155;
+      color: #e2e8f0;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #94a3b8;
+      font-size: 12px;
+    }
+    
+    .footer a {
+      color: #6366f1;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="logo">🎫</span>
+      <h1>ThriftShop Settings</h1>
+    </header>
+    
+    <div class="section">
+      <h2>General</h2>
+      
+      <div class="setting">
+        <div class="setting-info">
+          <h3>Auto-apply codes</h3>
+          <p>Automatically try to apply the best promo code at checkout</p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="autoApply" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      
+      <div class="setting">
+        <div class="setting-info">
+          <h3>Show notifications</h3>
+          <p>Display a notification when a code is successfully applied</p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="showNotifications" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      
+      <div class="setting">
+        <div class="setting-info">
+          <h3>Language</h3>
+          <p>Choose your preferred language</p>
+        </div>
+        <select id="locale">
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="pt">Português</option>
+          <option value="nl">Nederlands</option>
+          <option value="pl">Polski</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2>Privacy</h2>
+      
+      <div class="setting">
+        <div class="setting-info">
+          <h3>Anonymous usage data</h3>
+          <p>Help improve DealDrop by sharing anonymous usage statistics</p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="analytics" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+    
+    <div class="section">
+      <h2>Support ThriftShop</h2>
+      
+      <div class="setting">
+        <div class="setting-info">
+          <h3>Soutenez ThriftShop automatiquement</h3>
+          <p>Activez pour garantir que ThriftShop reçoit une commission lors de vos achats (gratuit pour vous)</p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="supportThriftShop" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      
+      <div class="setting">
+        <div class="setting-info">
+          <h3>Support automatique des liens affiliés</h3>
+          <p>Essaie d'intercepter les boutons checkout pour garantir le cookie d'affiliation (Alternative 3)</p>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="affiliateAutoSupport" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>ThriftShop v1.0.0 • <a href="https://thriftshop.me/privacy">Privacy Policy</a> • <a href="https://thriftshop.me/support">Support</a></p>
+    </div>
+  </div>
+  
+  <script>
+    // Load settings
+    chrome.storage.local.get(['autoApply', 'showNotifications', 'locale', 'analytics', 'supportThriftShop', 'affiliateAutoSupport'], (result) => {
+      document.getElementById('autoApply').checked = result.autoApply !== false;
+      document.getElementById('showNotifications').checked = result.showNotifications !== false;
+      document.getElementById('locale').value = result.locale || 'en';
+      document.getElementById('analytics').checked = result.analytics !== false;
+      document.getElementById('supportThriftShop').checked = result.supportThriftShop !== false;
+      document.getElementById('affiliateAutoSupport').checked = result.affiliateAutoSupport !== false;
+    });
+    
+    // Save settings on change
+    document.querySelectorAll('input, select').forEach(el => {
+      el.addEventListener('change', () => {
+        chrome.storage.local.set({
+          autoApply: document.getElementById('autoApply').checked,
+          showNotifications: document.getElementById('showNotifications').checked,
+          locale: document.getElementById('locale').value,
+          analytics: document.getElementById('analytics').checked,
+          supportThriftShop: document.getElementById('supportThriftShop').checked,
+          affiliateAutoSupport: document.getElementById('affiliateAutoSupport').checked,
+        });
+      });
+    });
+  </script>
+</body>
+</html>
+

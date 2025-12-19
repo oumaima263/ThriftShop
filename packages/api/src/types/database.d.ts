@@ -13,3 +13,17 @@ declare module '@dealdrop/database' {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+

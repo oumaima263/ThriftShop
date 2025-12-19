@@ -1,0 +1,135 @@
+{
+  "extension_name": {
+    "message": "ThriftShop - Auto Slevové Kódy",
+    "description": "Název rozšíření"
+  },
+  "extension_description": {
+    "message": "Automaticky najděte a použijte nejlepší slevové kódy. Šetřete chytře, pokaždé!",
+    "description": "Popis rozšíření"
+  },
+  "popup_title": {
+    "message": "ThriftShop",
+    "description": "Název popup"
+  },
+  "popup_tagline": {
+    "message": "Šetřete chytře, pokaždé!",
+    "description": "Slogan popup"
+  },
+  "codes_available": {
+    "message": "$COUNT$ kód(ů) k dispozici",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "no_codes": {
+    "message": "Žádné kódy pro tuto stránku",
+    "description": "Zpráva žádné kódy"
+  },
+  "apply_best": {
+    "message": "Použít nejlepší kód",
+    "description": "Tlačítko použít"
+  },
+  "success_rate": {
+    "message": "$RATE$% úspěch",
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
+  },
+  "code_applied": {
+    "message": "Kód použit!",
+    "description": "Oznámení kód použit"
+  },
+  "code_copied": {
+    "message": "Kód zkopírován!",
+    "description": "Oznámení kód zkopírován"
+  },
+  "searching": {
+    "message": "Hledám kódy...",
+    "description": "Zpráva hledání"
+  },
+  "settings": {
+    "message": "Nastavení",
+    "description": "Nastavení"
+  },
+  "auto_apply": {
+    "message": "Použít automaticky",
+    "description": "Nastavení auto-použít"
+  },
+  "notifications": {
+    "message": "Zobrazit oznámení",
+    "description": "Nastavení oznámení"
+  },
+  "privacy_note": {
+    "message": "Přistupujeme pouze k polím slevových kódů. Nikdy k vašim heslům nebo bankovním údajům.",
+    "description": "Poznámka o soukromí"
+  },
+  "feedback_question": {
+    "message": "Fungoval tento kód?",
+    "description": "Otázka zpětné vazby"
+  },
+  "feedback_yes": {
+    "message": "Ano!",
+    "description": "Zpětná vazba ano"
+  },
+  "feedback_no": {
+    "message": "Ne",
+    "description": "Zpětná vazba ne"
+  },
+  "total_saved": {
+    "message": "Celkem ušetřeno",
+    "description": "Štítek celkem ušetřeno"
+  },
+  "codes_used": {
+    "message": "Použité kódy",
+    "description": "Štítek použité kódy"
+  },
+  "discount_percent": {
+    "message": "$VALUE$% sleva",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "discount_amount": {
+    "message": "$VALUE$€ sleva",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "free_shipping": {
+    "message": "Doprava zdarma",
+    "description": "Doprava zdarma"
+  },
+  "extName": {
+    "message": "ThriftShop - Auto Slevové Kódy",
+    "description": "Název rozšíření"
+  },
+  "extDescription": {
+    "message": "Automaticky najděte a použijte nejlepší slevové kódy. Šetřete chytře, pokaždé!",
+    "description": "Popis rozšíření"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

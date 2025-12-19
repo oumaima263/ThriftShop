@@ -1,0 +1,1 @@
+{"version":3,"file":"email.d.ts","sourceRoot":"","sources":["../../src/scrapers/email.ts"],"names":[],"mappings":"AAAA;;;;;;;;;GASG;AAaH,qBAAa,YAAY;IACjB,MAAM,CAAC,MAAM,EAAE,GAAG,GAAG,OAAO,CAAC,GAAG,EAAE,CAAC;IAmBzC;;OAEG;YACW,YAAY;IAkC1B;;OAEG;YACW,WAAW;IAYzB,OAAO,CAAC,aAAa;IAoBrB,OAAO,CAAC,aAAa;IAqBrB,OAAO,CAAC,WAAW;IA+BnB,OAAO,CAAC,WAAW;CAcpB"}

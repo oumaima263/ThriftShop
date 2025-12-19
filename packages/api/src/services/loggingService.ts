@@ -113,7 +113,7 @@ export async function logConversion(params: LogConversionParams): Promise<void> 
                        (params.req.headers['x-country'] as string);
     }
 
-    await prisma.conversionLog.create({
+    const conversionLog = await prisma.conversionLog.create({
       data: {
         merchantId: params.merchantId,
         domain: params.domain,
@@ -135,6 +135,25 @@ export async function logConversion(params: LogConversionParams): Promise<void> 
         status: 'NEW',
       },
     });
+
+    // Collect anonymized purchase behavior data (if user consented)
+    if (userId && (params.orderValue || params.savings)) {
+      try {
+        const user = await prisma.user.findUnique({
+          where: { id: userId },
+          select: { dataCollectionConsent: true },
+        });
+
+        // Only collect if user has consented
+        if (user?.dataCollectionConsent) {
+          const { collectFromConversionLog } = await import('./purchaseBehaviorData');
+          await collectFromConversionLog(conversionLog);
+        }
+      } catch (error) {
+        // Non-blocking: don't fail conversion logging if data collection fails
+        console.warn('Failed to collect purchase behavior data:', error);
+      }
+    }
   } catch (error) {
     // Fallback to console if database logging fails
     console.error('Failed to log conversion to database:', error);
@@ -225,6 +244,20 @@ function extractOS(userAgent?: string): string | undefined {
   
   return undefined;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

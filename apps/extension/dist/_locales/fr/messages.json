@@ -1,0 +1,135 @@
+{
+  "extension_name": {
+    "message": "ThriftShop - Codes Promo Auto",
+    "description": "Nom de l'extension"
+  },
+  "extension_description": {
+    "message": "Trouvez et appliquez automatiquement les meilleurs codes promo. Économisez malin, à chaque achat!",
+    "description": "Description de l'extension"
+  },
+  "popup_title": {
+    "message": "ThriftShop",
+    "description": "Titre du popup"
+  },
+  "popup_tagline": {
+    "message": "Économisez malin, à chaque achat!",
+    "description": "Slogan du popup"
+  },
+  "codes_available": {
+    "message": "$COUNT$ code(s) disponible(s)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "no_codes": {
+    "message": "Aucun code disponible pour ce site",
+    "description": "Message aucun code"
+  },
+  "apply_best": {
+    "message": "Appliquer le meilleur code",
+    "description": "Bouton appliquer"
+  },
+  "success_rate": {
+    "message": "$RATE$% de réussite",
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
+  },
+  "code_applied": {
+    "message": "Code appliqué!",
+    "description": "Notification code appliqué"
+  },
+  "code_copied": {
+    "message": "Code copié!",
+    "description": "Notification code copié"
+  },
+  "searching": {
+    "message": "Recherche de codes...",
+    "description": "Message de recherche"
+  },
+  "settings": {
+    "message": "Paramètres",
+    "description": "Paramètres"
+  },
+  "auto_apply": {
+    "message": "Appliquer automatiquement",
+    "description": "Paramètre auto-apply"
+  },
+  "notifications": {
+    "message": "Afficher les notifications",
+    "description": "Paramètre notifications"
+  },
+  "privacy_note": {
+    "message": "Nous n'accédons qu'aux champs de code promo. Jamais à vos mots de passe ou infos bancaires.",
+    "description": "Note de confidentialité"
+  },
+  "feedback_question": {
+    "message": "Ce code a-t-il fonctionné?",
+    "description": "Question feedback"
+  },
+  "feedback_yes": {
+    "message": "Oui!",
+    "description": "Feedback oui"
+  },
+  "feedback_no": {
+    "message": "Non",
+    "description": "Feedback non"
+  },
+  "total_saved": {
+    "message": "Total économisé",
+    "description": "Label total économisé"
+  },
+  "codes_used": {
+    "message": "Codes utilisés",
+    "description": "Label codes utilisés"
+  },
+  "discount_percent": {
+    "message": "$VALUE$% de réduction",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "discount_amount": {
+    "message": "$VALUE$€ de réduction",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "free_shipping": {
+    "message": "Livraison gratuite",
+    "description": "Livraison gratuite"
+  },
+  "extName": {
+    "message": "ThriftShop - Codes Promo Auto",
+    "description": "Nom de l'extension"
+  },
+  "extDescription": {
+    "message": "Trouvez et appliquez automatiquement les meilleurs codes promo. Économisez malin, à chaque achat!",
+    "description": "Description de l'extension"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

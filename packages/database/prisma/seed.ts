@@ -90,16 +90,23 @@ async function main() {
     prisma.affiliateNetwork.upsert({
       where: { name: 'Amazon Associates' },
       update: {
-        publisherId: '1475147513584-21',
+        publisherId: '147514751350f-21', // Default to UK tag (used as fallback - English default)
         isActive: true,
       },
       create: {
         name: 'Amazon Associates',
         slug: 'amazon',
-        publisherId: '1475147513584-21', // Amazon FR tag
+        publisherId: '147514751350f-21', // Default to UK tag (used as fallback - English default)
         registrationUrl: 'https://affiliate-program.amazon.com/',
         linkFormat: '{encoded_url}{separator}tag={publisher_id}',
-        isActive: true, // ✅ Configured with publisher ID 1475147513584-21 (Amazon FR)
+        isActive: true,
+        // ✅ Amazon Associates tags by locale (configured in affiliateService.ts):
+        // - Amazon FR: 1475147513505-21
+        // - Amazon ES: 1475147513585-21
+        // - Amazon IT: 147514751350b-21
+        // - Amazon DE: 147514751350d-21
+        // - Amazon UK: 147514751350f-21
+        // The service automatically selects the correct tag based on the URL domain.
       },
     }),
     prisma.affiliateNetwork.upsert({

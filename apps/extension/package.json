@@ -2,6 +2,7 @@
   "name": "@dealdrop/extension",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "DealDrop Browser Extension - Automatic promo code finder",
   "scripts": {
     "dev": "vite build --watch --mode development",
@@ -9,6 +10,7 @@
     "build:firefox": "vite build --mode firefox",
     "build:prod": "vite build --mode production",
     "verify": "node scripts/verify-build.js",
+    "build:verify": "pnpm build && pnpm verify",
     "lint": "eslint src --ext .ts,.tsx",
     "test": "echo 'No tests configured yet'"
   },

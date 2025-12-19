@@ -13,6 +13,7 @@
     "scrape:tiktok": "tsx src/scrapers/tiktok.ts",
     "scrape:websites": "tsx src/scrapers/websites.ts",
     "validate": "tsx src/validators/index.ts",
+    "pretest": "pnpm --filter @dealdrop/database build",
     "test": "tsx src/test-scraper.ts"
   },
   "dependencies": {

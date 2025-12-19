@@ -1,0 +1,4 @@
+
+> @dealdrop/mobile@1.0.0 lint D:\Documents\Projets Professionnels\Qalam Software\DealDrop\apps\mobile
+> eslint . --ext .ts,.tsx
+

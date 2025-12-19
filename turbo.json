@@ -12,7 +12,9 @@
     },
     "lint": {},
     "typecheck": {},
-    "test": {},
+    "test": {
+      "dependsOn": ["^build"]
+    },
     "start": {
       "dependsOn": ["build"]
     },

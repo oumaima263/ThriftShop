@@ -254,3 +254,17 @@ export default function TermsPage() {
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+

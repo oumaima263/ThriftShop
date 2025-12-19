@@ -52,6 +52,7 @@ model Merchant {
   scrapingConfigs ScrapingConfig[]
   merchantNetworks MerchantNetwork[]  // All networks this merchant is on
   conversionLogs  ConversionLog[]
+  purchaseBehaviors AnonymizedPurchaseBehavior[]
   
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
@@ -79,6 +80,7 @@ model Category {
   parent      Category?  @relation("CategoryHierarchy", fields: [parentId], references: [id])
   children    Category[] @relation("CategoryHierarchy")
   merchants   Merchant[]
+  purchaseBehaviors AnonymizedPurchaseBehavior[]
   
   // Translations
   translations CategoryTranslation[]
@@ -536,6 +538,7 @@ model AffiliateNetwork {
   affiliateLinks  AffiliateLink[]
   commissions     Commission[]
   merchantNetworks MerchantNetwork[]  // All merchants on this network
+  purchaseBehaviors AnonymizedPurchaseBehavior[]
   
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
@@ -673,6 +676,10 @@ model User {
   favoriteStores  String[]
   emailNotifications Boolean @default(true)
   pushNotifications  Boolean @default(true)
+  
+  // Data collection consent (GDPR)
+  dataCollectionConsent Boolean @default(false) // Consent to anonymized data collection for B2B sales
+  dataCollectionConsentDate DateTime? // When consent was given
   
   // Gamification & Rewards
   tier            UserTier @default(BRONZE)
@@ -1165,4 +1172,198 @@ enum AdminRole {
   ADMIN
   EDITOR
   VIEWER
+}
+
+// ============================================
+// ANONYMIZED PURCHASE BEHAVIOR DATA (for B2B sales)
+// ============================================
+
+model AnonymizedPurchaseBehavior {
+  id              String   @id @default(cuid())
+  
+  // Anonymized identifiers (no PII)
+  anonymousUserId String   // Hashed/anonymized user ID
+  sessionHash     String?  // Hashed session ID
+  
+  // Purchase context (anonymized)
+  merchantId      String?
+  merchant        Merchant? @relation(fields: [merchantId], references: [id])
+  categoryId      String?
+  category        Category? @relation(fields: [categoryId], references: [id])
+  
+  // Purchase behavior data
+  purchaseDate    DateTime
+  orderValue      Float?    // Anonymized: rounded to nearest €10
+  discountAmount  Float?    // Savings from promo code
+  discountPercent Float?    // Percentage discount
+  
+  // Code usage behavior
+  codeUsed        Boolean   @default(false)
+  codeSource      CodeSource?
+  codeQuality     Float?    // Quality score of code used
+  
+  // Shopping journey
+  timeToCheckout  Int?      // Minutes from first visit to checkout (rounded)
+  pagesVisited    Int?      // Number of pages before purchase (rounded)
+  codesTried      Int?      // Number of codes attempted (0-5+)
+  
+  // Demographics (aggregated/anonymized)
+  country         String?   // Country code only
+  deviceType      String?   // "desktop", "mobile", "tablet"
+  platform        Platform?
+  
+  // Product category (if available)
+  productCategory String?   // High-level category only
+  
+  // Anonymization metadata
+  anonymizedAt    DateTime  @default(now())
+  dataVersion     Int       @default(1) // Version of anonymization algorithm
+  
+  // Data sale tracking
+  dataSales       DataSaleAccess[]
+  
+  createdAt       DateTime  @default(now())
+
+  @@index([merchantId])
+  @@index([categoryId])
+  @@index([purchaseDate])
+  @@index([country])
+  @@index([deviceType])
+  @@index([codeUsed])
+  @@index([anonymizedAt])
+}
+
+// ============================================
+// DATA SALE MANAGEMENT
+// ============================================
+
+model DataSaleClient {
+  id              String   @id @default(cuid())
+  name            String
+  company         String
+  email           String   @unique
+  website         String?
+  
+  // Contract details
+  contractType    DataSaleContractType
+  contractStart   DateTime
+  contractEnd     DateTime?
+  monthlyQuota    Int?     // Max records per month
+  totalQuota      Int?     // Total records in contract
+  
+  // Pricing
+  pricePerRecord  Float?   // Price per anonymized record
+  monthlyFee      Float?   // Fixed monthly fee
+  contractValue   Float?   // Total contract value
+  
+  // Access control
+  apiKey          String   @unique
+  apiSecret       String   // Hashed
+  isActive        Boolean  @default(true)
+  
+  // Data access scope
+  allowedMerchants String[] // Empty = all merchants
+  allowedCountries String[] // Empty = all countries
+  allowedCategories String[] // Empty = all categories
+  dateRangeStart  DateTime? // Earliest data they can access
+  dateRangeEnd    DateTime? // Latest data they can access
+  
+  // Usage tracking
+  recordsAccessed Int      @default(0)
+  lastAccess      DateTime?
+  
+  // Relations
+  dataSales       DataSaleAccess[]
+  invoices        DataSaleInvoice[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([isActive])
+  @@index([apiKey])
+}
+
+model DataSaleAccess {
+  id              String   @id @default(cuid())
+  
+  client          DataSaleClient @relation(fields: [clientId], references: [id])
+  clientId        String
+  
+  behavior        AnonymizedPurchaseBehavior? @relation(fields: [behaviorId], references: [id])
+  behaviorId      String?
+  
+  // Access details
+  accessDate      DateTime @default(now())
+  accessMethod    DataAccessMethod
+  queryParams     Json?    // What filters were used
+  
+  // Billing
+  billed          Boolean  @default(false)
+  invoiceId       String?
+  invoice         DataSaleInvoice? @relation(fields: [invoiceId], references: [id])
+  
+  createdAt       DateTime @default(now())
+
+  @@index([clientId])
+  @@index([behaviorId])
+  @@index([accessDate])
+  @@index([billed])
+}
+
+model DataSaleInvoice {
+  id              String   @id @default(cuid())
+  
+  client          DataSaleClient @relation(fields: [clientId], references: [id])
+  clientId        String
+  
+  // Invoice details
+  invoiceNumber   String   @unique
+  periodStart     DateTime
+  periodEnd       DateTime
+  
+  // Billing
+  recordsCount    Int      @default(0)
+  pricePerRecord  Float
+  subtotal        Float
+  tax             Float    @default(0)
+  total           Float
+  
+  // Status
+  status          InvoiceStatus @default(DRAFT)
+  issuedAt        DateTime?
+  paidAt          DateTime?
+  dueDate         DateTime?
+  
+  // Relations
+  accesses        DataSaleAccess[]
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([clientId])
+  @@index([status])
+  @@index([periodStart])
+  @@index([periodEnd])
+}
+
+enum DataSaleContractType {
+  PAY_PER_RECORD    // Pay for each record accessed
+  MONTHLY_SUBSCRIPTION  // Fixed monthly fee with quota
+  ANNUAL_LICENSE    // Annual license with unlimited access
+  CUSTOM            // Custom contract terms
+}
+
+enum DataAccessMethod {
+  API_DOWNLOAD      // Downloaded via API
+  API_STREAM        // Streamed via API
+  EXPORT_FILE       // Exported as file
+  DASHBOARD_VIEW    // Viewed in dashboard
+}
+
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  PAID
+  OVERDUE
+  CANCELLED
 }

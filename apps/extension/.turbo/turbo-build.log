@@ -1,0 +1,14 @@
+
+> @dealdrop/extension@1.0.0 build D:\Documents\Projets Professionnels\Qalam Software\DealDrop\apps\extension
+> vite build
+
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+[32m✓[39m 0 modules transformed.
+[31mx[39m Build failed in 20ms
+[31merror during build:
+[31mCould not resolve entry module "index.html".[31m
+    at getRollupError (file:///D:/Documents/Projets%20Professionnels/Qalam%20Software/DealDrop/node_modules/.pnpm/rollup@4.53.3/node_modules/rollup/dist/es/shared/parseAst.js:401:41)
+    at error (file:///D:/Documents/Projets%20Professionnels/Qalam%20Software/DealDrop/node_modules/.pnpm/rollup@4.53.3/node_modules/rollup/dist/es/shared/parseAst.js:397:42)
+    at ModuleLoader.loadEntryModule (file:///D:/Documents/Projets%20Professionnels/Qalam%20Software/DealDrop/node_modules/.pnpm/rollup@4.53.3/node_modules/rollup/dist/es/shared/node-entry.js:21611:20)
+    at async Promise.all (index 0)[39m
+ ELIFECYCLE  Command failed with exit code 1.

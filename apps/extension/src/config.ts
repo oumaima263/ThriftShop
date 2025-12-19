@@ -42,8 +42,24 @@ export const AFFILIATE_CONFIG = {
     format: 'https://www.anrdoezrs.net/links/{publisherId}/type/dlg/?u={url}',
   },
   amazon: {
-    tag: '1475147513584-21', // Amazon Associates Publisher ID
+    // Amazon Associates tags by locale
+    tags: {
+      'amazon.fr': '1475147513505-21',      // Amazon France
+      'amazon.es': '1475147513585-21',      // Amazon Spain
+      'amazon.it': '147514751350b-21',      // Amazon Italy
+      'amazon.de': '147514751350d-21',      // Amazon Germany
+      'amazon.co.uk': '147514751350f-21',   // Amazon UK
+    },
+    defaultTag: '147514751350f-21', // Fallback to UK (English default)
     format: '{url}?tag={tag}',
+    getTag: (domain: string): string => {
+      const normalizedDomain = domain.replace('www.', '').toLowerCase();
+      const domainParts = normalizedDomain.split('.');
+      const domainKey = domainParts.length >= 2 
+        ? domainParts.slice(-2).join('.')
+        : normalizedDomain;
+      return AFFILIATE_CONFIG.amazon.tags[domainKey] || AFFILIATE_CONFIG.amazon.defaultTag;
+    },
   },
 };
 

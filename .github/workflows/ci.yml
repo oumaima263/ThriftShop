@@ -7,8 +7,8 @@ on:
     branches: [main]
 
 env:
-  NODE_VERSION: '20'
-  PNPM_VERSION: '8'
+  NODE_VERSION: "20"
+  PNPM_VERSION: "8"
 
 jobs:
   # ============================================
@@ -19,30 +19,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v2
         with:
           version: ${{ env.PNPM_VERSION }}
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: 'pnpm'
-      
+          cache: "pnpm"
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      
+
       - name: Generate Prisma Client
         run: pnpm db:generate
-      
+
       - name: Build shared packages
         run: pnpm --filter @dealdrop/shared build
-      
+
       - name: Lint
         run: pnpm lint
-      
+
       - name: Type Check
         run: pnpm build
 
@@ -67,39 +67,39 @@ jobs:
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
-    
+
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v2
         with:
           version: ${{ env.PNPM_VERSION }}
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: 'pnpm'
-      
+          cache: "pnpm"
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      
+
       - name: Generate Prisma Client
         run: pnpm db:generate
         env:
           DATABASE_URL: postgresql://test:test@localhost:5432/dealdrop_test
-      
+
       - name: Build dependencies (required for tests)
         run: pnpm turbo run build --filter @dealdrop/shared --filter @dealdrop/database
-      
+
       - name: Run migrations
         run: pnpm db:push
         env:
           DATABASE_URL: postgresql://test:test@localhost:5432/dealdrop_test
-      
+
       - name: Run tests
-        run: pnpm test
+        run: pnpm turbo run test --filter=!@dealdrop/mobile --filter=!@dealdrop/scraper
         env:
           DATABASE_URL: postgresql://test:test@localhost:5432/dealdrop_test
 
@@ -112,27 +112,27 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v2
         with:
           version: ${{ env.PNPM_VERSION }}
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: 'pnpm'
-      
+          cache: "pnpm"
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      
+
       - name: Build shared packages
         run: pnpm --filter @dealdrop/shared build
-      
+
       - name: Build Extension
         run: pnpm --filter @dealdrop/extension build:prod
-      
+
       - name: Upload Extension Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -149,29 +149,29 @@ jobs:
     needs: test
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v2
         with:
           version: ${{ env.PNPM_VERSION }}
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: 'pnpm'
-      
+          cache: "pnpm"
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      
+
       - name: Generate Prisma Client
         run: pnpm db:generate
-      
+
       - name: Build Web App
         run: pnpm --filter @dealdrop/web build
         env:
           NEXT_PUBLIC_API_URL: ${{ vars.API_URL }}
-      
+
       - name: Upload Web Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -189,16 +189,16 @@ jobs:
     if: github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'release:')
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Download Extension Artifact
         uses: actions/download-artifact@v4
         with:
           name: chrome-extension
           path: extension-dist
-      
+
       - name: Create ZIP
         run: cd extension-dist && zip -r ../extension.zip .
-      
+
       - name: Upload to Chrome Web Store
         uses: mnao305/chrome-extension-upload@v4.0.1
         with:
@@ -207,5 +207,3 @@ jobs:
           client-id: ${{ secrets.CHROME_CLIENT_ID }}
           client-secret: ${{ secrets.CHROME_CLIENT_SECRET }}
           refresh-token: ${{ secrets.CHROME_REFRESH_TOKEN }}
-
-

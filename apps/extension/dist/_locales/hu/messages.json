@@ -1,0 +1,135 @@
+{
+  "extension_name": {
+    "message": "ThriftShop - Auto Kuponkódok",
+    "description": "Bővítmény neve"
+  },
+  "extension_description": {
+    "message": "Automatikusan megtalálja és alkalmazza a legjobb kuponkódokat. Spórolj okosan, mindig!",
+    "description": "Bővítmény leírása"
+  },
+  "popup_title": {
+    "message": "ThriftShop",
+    "description": "Popup cím"
+  },
+  "popup_tagline": {
+    "message": "Spórolj okosan, mindig!",
+    "description": "Popup szlogen"
+  },
+  "codes_available": {
+    "message": "$COUNT$ kód elérhető",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "no_codes": {
+    "message": "Nincs elérhető kód ehhez az oldalhoz",
+    "description": "Nincs kód üzenet"
+  },
+  "apply_best": {
+    "message": "Legjobb kód alkalmazása",
+    "description": "Alkalmaz gomb"
+  },
+  "success_rate": {
+    "message": "$RATE$% siker",
+    "placeholders": {
+      "rate": {
+        "content": "$1"
+      }
+    }
+  },
+  "code_applied": {
+    "message": "Kód alkalmazva!",
+    "description": "Kód alkalmazva értesítés"
+  },
+  "code_copied": {
+    "message": "Kód másolva!",
+    "description": "Kód másolva értesítés"
+  },
+  "searching": {
+    "message": "Kódok keresése...",
+    "description": "Keresés üzenet"
+  },
+  "settings": {
+    "message": "Beállítások",
+    "description": "Beállítások"
+  },
+  "auto_apply": {
+    "message": "Automatikus alkalmazás",
+    "description": "Auto-alkalmazás beállítás"
+  },
+  "notifications": {
+    "message": "Értesítések megjelenítése",
+    "description": "Értesítések beállítás"
+  },
+  "privacy_note": {
+    "message": "Csak a kuponkód mezőket érjük el. Soha nem a jelszavaidat vagy banki adataidat.",
+    "description": "Adatvédelmi megjegyzés"
+  },
+  "feedback_question": {
+    "message": "Működött ez a kód?",
+    "description": "Visszajelzés kérdés"
+  },
+  "feedback_yes": {
+    "message": "Igen!",
+    "description": "Visszajelzés igen"
+  },
+  "feedback_no": {
+    "message": "Nem",
+    "description": "Visszajelzés nem"
+  },
+  "total_saved": {
+    "message": "Összesen megtakarítva",
+    "description": "Összesen megtakarítva címke"
+  },
+  "codes_used": {
+    "message": "Használt kódok",
+    "description": "Használt kódok címke"
+  },
+  "discount_percent": {
+    "message": "$VALUE$% kedvezmény",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "discount_amount": {
+    "message": "$VALUE$€ kedvezmény",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "free_shipping": {
+    "message": "Ingyenes szállítás",
+    "description": "Ingyenes szállítás"
+  },
+  "extName": {
+    "message": "ThriftShop - Auto Kuponkódok",
+    "description": "Bővítmény neve"
+  },
+  "extDescription": {
+    "message": "Automatikusan megtalálja és alkalmazza a legjobb kuponkódokat. Spórolj okosan, mindig!",
+    "description": "Bővítmény leírása"
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

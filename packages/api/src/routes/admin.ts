@@ -9,6 +9,7 @@ import { Router, Request, Response, NextFunction } from 'express';
 import { prisma } from '@dealdrop/database';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { createHash } from 'crypto';
 
 const router: Router = Router();
 
@@ -683,6 +684,229 @@ router.post('/setup', async (req: Request, res: Response) => {
   } catch (error) {
     console.error('Setup error:', error);
     res.status(500).json({ error: 'Setup failed' });
+  }
+});
+
+// ============================================
+// DATA SALES MANAGEMENT
+// ============================================
+
+/**
+ * GET /api/admin/data-sales/clients
+ * List all data sale clients
+ */
+router.get('/data-sales/clients', authMiddleware, async (req: AuthRequest, res: Response) => {
+  try {
+    const clients = await prisma.dataSaleClient.findMany({
+      orderBy: { createdAt: 'desc' },
+      include: {
+        _count: {
+          select: {
+            dataSales: true,
+            invoices: true,
+          },
+        },
+      },
+    });
+
+    res.json({
+      success: true,
+      data: clients.map((client) => ({
+        ...client,
+        apiSecret: undefined, // Don't expose secret
+        recordsAccessedThisMonth: client.recordsAccessed,
+        totalAccesses: client._count.dataSales,
+        totalInvoices: client._count.invoices,
+      })),
+    });
+  } catch (error: any) {
+    console.error('Error fetching clients:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+/**
+ * POST /api/admin/data-sales/clients
+ * Create a new data sale client
+ */
+router.post('/data-sales/clients', authMiddleware, async (req: AuthRequest, res: Response) => {
+  try {
+    const {
+      name,
+      company,
+      email,
+      website,
+      contractType,
+      contractStart,
+      contractEnd,
+      monthlyQuota,
+      totalQuota,
+      pricePerRecord,
+      monthlyFee,
+      contractValue,
+      allowedMerchants,
+      allowedCountries,
+      allowedCategories,
+      dateRangeStart,
+      dateRangeEnd,
+    } = req.body;
+
+    // Generate API key and secret
+    const apiKey = `ds_${createHash('sha256').update(`${email}-${Date.now()}`).digest('hex').substring(0, 32)}`;
+    const apiSecret = createHash('sha256').update(`${apiKey}-${Math.random()}`).digest('hex').substring(0, 32);
+
+    const client = await prisma.dataSaleClient.create({
+      data: {
+        name,
+        company,
+        email,
+        website,
+        contractType,
+        contractStart: new Date(contractStart),
+        contractEnd: contractEnd ? new Date(contractEnd) : null,
+        monthlyQuota,
+        totalQuota,
+        pricePerRecord,
+        monthlyFee,
+        contractValue,
+        apiKey,
+        apiSecret, // Should be hashed with bcrypt in production
+        allowedMerchants: allowedMerchants || [],
+        allowedCountries: allowedCountries || [],
+        allowedCategories: allowedCategories || [],
+        dateRangeStart: dateRangeStart ? new Date(dateRangeStart) : null,
+        dateRangeEnd: dateRangeEnd ? new Date(dateRangeEnd) : null,
+      },
+    });
+
+    res.json({
+      success: true,
+      data: {
+        ...client,
+        apiSecret, // Return secret only on creation
+      },
+    });
+  } catch (error: any) {
+    console.error('Error creating client:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+/**
+ * GET /api/admin/data-sales/clients/:id
+ * Get client details
+ */
+router.get('/data-sales/clients/:id', authMiddleware, async (req: AuthRequest, res: Response) => {
+  try {
+    const client = await prisma.dataSaleClient.findUnique({
+      where: { id: req.params.id },
+      include: {
+        dataSales: {
+          take: 100,
+          orderBy: { accessDate: 'desc' },
+        },
+        invoices: {
+          take: 10,
+          orderBy: { createdAt: 'desc' },
+        },
+      },
+    });
+
+    if (!client) {
+      return res.status(404).json({ error: 'Client not found' });
+    }
+
+    res.json({
+      success: true,
+      data: {
+        ...client,
+        apiSecret: undefined, // Don't expose secret
+      },
+    });
+  } catch (error: any) {
+    console.error('Error fetching client:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+/**
+ * PUT /api/admin/data-sales/clients/:id
+ * Update client
+ */
+router.put('/data-sales/clients/:id', authMiddleware, async (req: AuthRequest, res: Response) => {
+  try {
+    const updateData: any = {};
+    
+    if (req.body.name) updateData.name = req.body.name;
+    if (req.body.company) updateData.company = req.body.company;
+    if (req.body.email) updateData.email = req.body.email;
+    if (req.body.website !== undefined) updateData.website = req.body.website;
+    if (req.body.isActive !== undefined) updateData.isActive = req.body.isActive;
+    if (req.body.monthlyQuota !== undefined) updateData.monthlyQuota = req.body.monthlyQuota;
+    if (req.body.allowedMerchants) updateData.allowedMerchants = req.body.allowedMerchants;
+    if (req.body.allowedCountries) updateData.allowedCountries = req.body.allowedCountries;
+    if (req.body.allowedCategories) updateData.allowedCategories = req.body.allowedCategories;
+
+    const client = await prisma.dataSaleClient.update({
+      where: { id: req.params.id },
+      data: updateData,
+    });
+
+    res.json({
+      success: true,
+      data: {
+        ...client,
+        apiSecret: undefined,
+      },
+    });
+  } catch (error: any) {
+    console.error('Error updating client:', error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+/**
+ * GET /api/admin/data-sales/stats
+ * Get overall data sales statistics
+ */
+router.get('/data-sales/stats', authMiddleware, async (req: AuthRequest, res: Response) => {
+  try {
+    const [
+      totalRecords,
+      totalClients,
+      activeClients,
+      totalRevenue,
+      thisMonthAccesses,
+    ] = await Promise.all([
+      prisma.anonymizedPurchaseBehavior.count(),
+      prisma.dataSaleClient.count(),
+      prisma.dataSaleClient.count({ where: { isActive: true } }),
+      prisma.dataSaleInvoice.aggregate({
+        _sum: { total: true },
+        where: { status: 'PAID' },
+      }),
+      prisma.dataSaleAccess.count({
+        where: {
+          accessDate: {
+            gte: new Date(new Date().getFullYear(), new Date().getMonth(), 1),
+          },
+        },
+      }),
+    ]);
+
+    res.json({
+      success: true,
+      data: {
+        totalRecords,
+        totalClients,
+        activeClients,
+        totalRevenue: totalRevenue._sum.total || 0,
+        thisMonthAccesses,
+      },
+    });
+  } catch (error: any) {
+    console.error('Error fetching stats:', error);
+    res.status(500).json({ error: error.message });
   }
 });
 
