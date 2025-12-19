@@ -4,14 +4,14 @@ on:
   push:
     branches: [main]
     paths:
-      - 'apps/mobile/**'
-      - 'packages/shared/**'
+      - "apps/mobile/**"
+      - "packages/shared/**"
   workflow_dispatch:
     inputs:
       platform:
-        description: 'Platform to build'
+        description: "Platform to build"
         required: true
-        default: 'all'
+        default: "all"
         type: choice
         options:
           - all
@@ -28,34 +28,34 @@ jobs:
     if: ${{ (github.event.inputs.platform == 'all' || github.event.inputs.platform == 'android' || github.event_name == 'push') }}
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v2
         with:
           version: 8
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'pnpm'
-      
+          cache: "pnpm"
+
       - name: Setup EAS
         uses: expo/expo-github-action@v8
         with:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
-      
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      
+
       - name: Build shared packages
         run: pnpm --filter @dealdrop/shared build
-      
+
       - name: Build Android APK
         working-directory: apps/mobile
         run: eas build --platform android --profile preview --non-interactive
-      
+
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -68,37 +68,36 @@ jobs:
   # ============================================
   build-ios:
     name: Build iOS
-    runs-on: macos-latest
+    runs-on: ubuntu-latest # Changed from macos-latest - EAS builds remotely anyway
     if: ${{ (github.event.inputs.platform == 'all' || github.event.inputs.platform == 'ios' || github.event_name == 'push') }}
     steps:
       - uses: actions/checkout@v4
-      
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v2
         with:
           version: 8
-      
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'pnpm'
-      
+          cache: "pnpm"
+
       - name: Setup EAS
         uses: expo/expo-github-action@v8
         with:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
-      
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      
+
       - name: Build shared packages
         run: pnpm --filter @dealdrop/shared build
-      
-      - name: Build iOS
+
+      - name: Build iOS (non-blocking)
         working-directory: apps/mobile
-        run: eas build --platform ios --profile preview --non-interactive
-
-
-
+        run: eas build --platform ios --profile preview --non-interactive --no-wait
+        # --no-wait: Submit build to EAS queue and return immediately
+        # Check build status at: https://expo.dev/accounts/[your-account]/projects/thriftshop/builds

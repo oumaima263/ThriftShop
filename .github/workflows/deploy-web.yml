@@ -124,14 +124,16 @@ jobs:
             
             # Create .env with all required variables
             cat > .env << EOF
-            DATABASE_URL=${{ secrets.DATABASE_URL }}
-            AWIN_PUBLISHER_ID=${{ secrets.AWIN_PUBLISHER_ID }}
-            CJ_PUBLISHER_ID=${{ secrets.CJ_PUBLISHER_ID }}
-            ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}
-            EOF
+DATABASE_URL=${{ secrets.DATABASE_URL }}
+AWIN_PUBLISHER_ID=${{ secrets.AWIN_PUBLISHER_ID }}
+CJ_PUBLISHER_ID=${{ secrets.CJ_PUBLISHER_ID }}
+ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}
+NEXT_PUBLIC_APP_URL=https://thriftshop.me
+NEXT_PUBLIC_API_URL=https://api.thriftshop.me
+EOF
             
-            # Install dependencies
-            pnpm install --prod
+            # Install dependencies (full install needed for monorepo workspace)
+            pnpm install
             
             # Database setup
             pnpm db:generate
@@ -149,4 +151,11 @@ jobs:
             sudo systemctl reload nginx || true
             
             echo "✅ Web deployment complete!"
+
+
+
+
+
+
+
 
