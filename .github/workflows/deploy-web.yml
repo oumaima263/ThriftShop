@@ -5,15 +5,15 @@ on:
     branches:
       - main
     paths:
-      - 'apps/web/**'
-      - 'packages/shared/**'
-      - 'packages/database/**'
-      - '.github/workflows/deploy-web.yml'
+      - "apps/web/**"
+      - "packages/shared/**"
+      - "packages/database/**"
+      - ".github/workflows/deploy-web.yml"
   workflow_dispatch:
 
 env:
-  NODE_VERSION: '20'
-  PNPM_VERSION: '8'
+  NODE_VERSION: "20"
+  PNPM_VERSION: "8"
 
 jobs:
   # ============================================
@@ -36,7 +36,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: 'pnpm'
+          cache: "pnpm"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -84,7 +84,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: 'pnpm'
+          cache: "pnpm"
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -121,41 +121,32 @@ jobs:
           key: ${{ secrets.HOSTINGER_SSH_KEY }}
           script: |
             cd ${{ secrets.HOSTINGER_REMOTE_PATH }}
-            
+
             # Create .env with all required variables
-            cat > .env << EOF
-DATABASE_URL=${{ secrets.DATABASE_URL }}
-AWIN_PUBLISHER_ID=${{ secrets.AWIN_PUBLISHER_ID }}
-CJ_PUBLISHER_ID=${{ secrets.CJ_PUBLISHER_ID }}
-ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}
-NEXT_PUBLIC_APP_URL=https://thriftshop.me
-NEXT_PUBLIC_API_URL=https://api.thriftshop.me
-EOF
-            
+            # Create .env with all required variables
+            echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" > .env
+            echo "AWIN_PUBLISHER_ID=${{ secrets.AWIN_PUBLISHER_ID }}" >> .env
+            echo "CJ_PUBLISHER_ID=${{ secrets.CJ_PUBLISHER_ID }}" >> .env
+            echo "ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}" >> .env
+            echo "NEXT_PUBLIC_APP_URL=https://thriftshop.me" >> .env
+            echo "NEXT_PUBLIC_API_URL=https://api.thriftshop.me" >> .env
+
             # Install dependencies (full install needed for monorepo workspace)
             pnpm install
-            
+
             # Database setup
             pnpm db:generate
             pnpm db:push
-            
+
             # Run database seed to create admin user and initial data
             echo "Running database seed..."
             pnpm db:seed || echo "Seed completed (may have skipped existing data)"
-            
+
             # Restart services
             pm2 reload ecosystem.config.js --only thriftshop-web || pm2 start ecosystem.config.js --only thriftshop-web
             pm2 save
-            
+
             # Reload nginx if available
             sudo systemctl reload nginx || true
-            
+
             echo "✅ Web deployment complete!"
-
-
-
-
-
-
-
-

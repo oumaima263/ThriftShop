@@ -7,11 +7,11 @@ on:
   workflow_dispatch:
     inputs:
       publish_extension:
-        description: 'Publish Chrome Extension'
+        description: "Publish Chrome Extension"
         type: boolean
         default: false
       publish_android:
-        description: 'Publish to Google Play'
+        description: "Publish to Google Play"
         type: boolean
         default: false
 
@@ -137,35 +137,34 @@ jobs:
           key: ${{ secrets.HOSTINGER_SSH_KEY }}
           script: |
             cd ${{ secrets.HOSTINGER_REMOTE_PATH }}
-            
+
             # Create .env with all required variables
-            cat > .env << EOF
-DATABASE_URL=${{ secrets.DATABASE_URL }}
-AWIN_PUBLISHER_ID=${{ secrets.AWIN_PUBLISHER_ID }}
-CJ_PUBLISHER_ID=${{ secrets.CJ_PUBLISHER_ID }}
-ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}
-NEXT_PUBLIC_APP_URL=https://thriftshop.me
-NEXT_PUBLIC_API_URL=https://api.thriftshop.me
-EOF
-            
+            # Create .env with all required variables
+            echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" > .env
+            echo "AWIN_PUBLISHER_ID=${{ secrets.AWIN_PUBLISHER_ID }}" >> .env
+            echo "CJ_PUBLISHER_ID=${{ secrets.CJ_PUBLISHER_ID }}" >> .env
+            echo "ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}" >> .env
+            echo "NEXT_PUBLIC_APP_URL=https://thriftshop.me" >> .env
+            echo "NEXT_PUBLIC_API_URL=https://api.thriftshop.me" >> .env
+
             # Install dependencies (full install needed for monorepo workspace)
             pnpm install
-            
+
             # Database setup
             pnpm db:generate
             pnpm db:push
-            
+
             # Run database seed to create admin user and initial data
             echo "Running database seed..."
             pnpm db:seed || echo "Seed completed (may have skipped existing data)"
-            
+
             # Restart services
             pm2 reload ecosystem.config.js --only thriftshop-web || pm2 start ecosystem.config.js --only thriftshop-web
             pm2 save
-            
+
             # Reload nginx if available
             sudo systemctl reload nginx || true
-            
+
             echo "✅ Deployment complete!"
 
   # ============================================
@@ -217,8 +216,8 @@ EOF
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
-          java-version: '17'
+          distribution: "temurin"
+          java-version: "17"
 
       - name: Setup EAS CLI
         run: npm install -g eas-cli
@@ -261,7 +260,7 @@ EOF
         with:
           serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: me.thriftshop.app
-          releaseFiles: '*.aab'
+          releaseFiles: "*.aab"
           track: internal
           status: completed
         continue-on-error: true
