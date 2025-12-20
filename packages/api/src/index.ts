@@ -14,6 +14,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import { codesRouter } from './routes/codes';
 import { merchantsRouter } from './routes/merchants';
+import { categoriesRouter } from './routes/categories';
 import { feedbackRouter } from './routes/feedback';
 import { affiliateRouter } from './routes/affiliate';
 import { analyticsRouter } from './routes/analytics';
@@ -70,6 +71,7 @@ app.get('/api', (req, res) => {
 // Routes
 app.use('/api/codes', codesRouter);
 app.use('/api/merchants', merchantsRouter);
+app.use('/api/categories', categoriesRouter);
 app.use('/api/feedback', feedbackRouter);
 app.use('/api/affiliate', affiliateRouter);
 app.use('/api/analytics', analyticsRouter);

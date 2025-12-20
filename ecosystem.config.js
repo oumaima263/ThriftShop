@@ -37,7 +37,7 @@ module.exports = {
       max_memory_restart: '300M',
       env: {
         NODE_ENV: 'production',
-        API_PORT: 5004,  // Per VPS plan
+        API_PORT: 3001,  // API default port
       },
       error_file: './logs/api-error.log',
       out_file: './logs/api-out.log',

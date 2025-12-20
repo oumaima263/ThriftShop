@@ -33,12 +33,14 @@ export default function CodesPage() {
         const response = await fetch('/api/codes?limit=100');
         const data = await response.json();
         
-        if (data.success && data.data?.codes) {
-          setCodes(data.data.codes);
+        if (data.success && (data.data?.codes || Array.isArray(data.data))) {
+          // API returns data.data as array directly (not data.data.codes)
+          const codesArray = data.data?.codes || data.data || [];
+          setCodes(codesArray);
           
           // Extract unique categories
           const uniqueCategories = new Set<string>(['All']);
-          data.data.codes.forEach((code: Code) => {
+          codesArray.forEach((code: Code) => {
             if (code.category) {
               uniqueCategories.add(code.category);
             }

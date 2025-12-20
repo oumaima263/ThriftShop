@@ -33,8 +33,10 @@ export function FeaturedCodes() {
         const res = await fetch('/api/codes?sortBy=success&limit=12');
         if (res.ok) {
           const data = await res.json();
+          // API returns data.data as array directly (not data.data.codes)
+          const codesArray = data.data?.codes || data.data || [];
           // Sort: exclusive + high success rate first
-          const sorted = (data.data?.codes || []).sort((a: FeaturedCode, b: FeaturedCode) => {
+          const sorted = codesArray.sort((a: FeaturedCode, b: FeaturedCode) => {
             // Exclusive codes with high success rate get priority
             if (a.isExclusive && !b.isExclusive && a.successRate >= 0.7) return -1;
             if (!a.isExclusive && b.isExclusive && b.successRate >= 0.7) return 1;
