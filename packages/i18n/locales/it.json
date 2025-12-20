@@ -1,0 +1,54 @@
+{
+  "common": {
+    "appName": "ThriftShop",
+    "tagline": "Risparmia smart, ad ogni acquisto!",
+    "taglineShort": "Sconti automatici, sempre",
+    "loading": "Caricamento...",
+    "error": "Errore",
+    "success": "Successo",
+    "cancel": "Annulla",
+    "save": "Salva",
+    "search": "Cerca",
+    "free": "Gratis"
+  },
+  "tabs": {
+    "home": "Home",
+    "stores": "Negozi",
+    "search": "Cerca",
+    "favorites": "Preferiti",
+    "profile": "Profilo"
+  },
+  "home": {
+    "greeting": "Ciao!",
+    "subtitle": "Trova i migliori codici sconto",
+    "featured": "Codici in evidenza",
+    "trending": "Di tendenza",
+    "recent": "Usati di recente"
+  },
+  "coupons": {
+    "code": "Codice",
+    "discount": "Sconto",
+    "success_rate": "Tasso di successo",
+    "expires": "Scade il",
+    "copy": "Copia",
+    "copied": "Copiato!",
+    "apply": "Applica",
+    "percentage_off": "{{value}}% di sconto",
+    "amount_off": "{{value}}€ di sconto",
+    "free_shipping": "Spedizione gratuita"
+  },
+  "autofill": {
+    "title": "Auto-compilazione",
+    "enable": "Attiva Auto-compilazione",
+    "enabled": "Auto-compilazione attiva",
+    "disabled": "Auto-compilazione disattivata",
+    "privacy": "ThriftShop accede solo ai campi codice sconto. Mai alle tue password o dati bancari."
+  },
+  "settings": {
+    "language": "Lingua",
+    "notifications": "Notifiche",
+    "privacy": "Privacy",
+    "about": "Info"
+  }
+}
+

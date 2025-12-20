@@ -1,0 +1,54 @@
+{
+  "common": {
+    "appName": "ThriftShop",
+    "tagline": "Šetřete chytře, pokaždé!",
+    "taglineShort": "Automatické slevy při nákupu",
+    "loading": "Načítání...",
+    "error": "Chyba",
+    "success": "Úspěch",
+    "cancel": "Zrušit",
+    "save": "Uložit",
+    "search": "Hledat",
+    "free": "Zdarma"
+  },
+  "tabs": {
+    "home": "Domů",
+    "stores": "Obchody",
+    "search": "Hledat",
+    "favorites": "Oblíbené",
+    "profile": "Profil"
+  },
+  "home": {
+    "greeting": "Ahoj!",
+    "subtitle": "Najděte nejlepší slevové kódy",
+    "featured": "Doporučené kódy",
+    "trending": "Populární",
+    "recent": "Nedávno použité"
+  },
+  "coupons": {
+    "code": "Kód",
+    "discount": "Sleva",
+    "success_rate": "Úspěšnost",
+    "expires": "Vyprší",
+    "copy": "Kopírovat",
+    "copied": "Zkopírováno!",
+    "apply": "Použít",
+    "percentage_off": "{{value}}% sleva",
+    "amount_off": "{{value}}€ sleva",
+    "free_shipping": "Doprava zdarma"
+  },
+  "autofill": {
+    "title": "Automatické vyplňování",
+    "enable": "Povolit automatické vyplňování",
+    "enabled": "Automatické vyplňování aktivní",
+    "disabled": "Automatické vyplňování vypnuto",
+    "privacy": "ThriftShop přistupuje pouze k polím slevových kódů. Nikdy k vašim heslům nebo bankovním údajům."
+  },
+  "settings": {
+    "language": "Jazyk",
+    "notifications": "Oznámení",
+    "privacy": "Soukromí",
+    "about": "O aplikaci"
+  }
+}
+
