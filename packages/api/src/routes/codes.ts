@@ -5,7 +5,7 @@
  * Affiliate status is always disclosed transparently.
  */
 
-import { Router, Request, Response, NextFunction } from 'express';
+import { Router } from 'express';
 import { prisma } from '@dealdrop/database';
 import { calculateQualityScore, sortCodesByUserBenefit } from '../services/codeRanking';
 import { validateCode } from '../services/codeValidation';
@@ -423,7 +423,6 @@ codesRouter.post('/submit', async (req, res, next) => {
       discountType,
       discountValue,
       description,
-      source,
       sourceUrl,
     } = req.body;
 

@@ -4,7 +4,7 @@
  * Tests for admin authentication and dashboard endpoints
  */
 
-import { describe, it, expect, beforeAll } from 'vitest';
+import { describe, it, expect } from 'vitest';
 
 const API_URL = 'http://localhost:3001';
 
@@ -49,7 +49,7 @@ describe('Admin API', () => {
         const data = await response.json() as { token: string; user: { email: string } };
         expect(data.token).toBeDefined();
         expect(data.user.email).toBe('contact@qalamsoftware.com');
-        authToken = data.token;
+        authToken = data.token; // eslint-disable-line @typescript-eslint/no-unused-vars
       }
       // May fail if admin not seeded yet, that's okay
     });

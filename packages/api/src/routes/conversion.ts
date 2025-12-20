@@ -92,7 +92,7 @@ conversionRouter.post('/report', async (req: Request, res: Response, next: NextF
  */
 conversionRouter.get('/check-cookie', async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { domain, platform } = req.query;
+    const { domain } = req.query;
 
     if (!domain) {
       return res.status(400).json({

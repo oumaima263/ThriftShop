@@ -74,7 +74,7 @@ exports.conversionRouter.post('/report', async (req, res, next) => {
  */
 exports.conversionRouter.get('/check-cookie', async (req, res, next) => {
     try {
-        const { domain, platform } = req.query;
+        const { domain } = req.query;
         if (!domain) {
             return res.status(400).json({
                 success: false,

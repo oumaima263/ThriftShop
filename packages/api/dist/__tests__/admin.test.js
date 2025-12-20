@@ -42,7 +42,7 @@ const API_URL = 'http://localhost:3001';
                 const data = await response.json();
                 (0, vitest_1.expect)(data.token).toBeDefined();
                 (0, vitest_1.expect)(data.user.email).toBe('contact@qalamsoftware.com');
-                authToken = data.token;
+                authToken = data.token; // eslint-disable-line @typescript-eslint/no-unused-vars
             }
             // May fail if admin not seeded yet, that's okay
         });

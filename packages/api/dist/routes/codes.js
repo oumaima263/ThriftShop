@@ -385,7 +385,7 @@ exports.codesRouter.post('/usage', async (req, res, next) => {
  */
 exports.codesRouter.post('/submit', async (req, res, next) => {
     try {
-        const { code, merchantDomain, discountType, discountValue, description, source, sourceUrl, } = req.body;
+        const { code, merchantDomain, discountType, discountValue, description, sourceUrl, } = req.body;
         // Find or create merchant
         let merchant = await database_1.prisma.merchant.findFirst({
             where: {

@@ -4,7 +4,7 @@
  * Tests for merchant visit logging and error tracking
  */
 
-import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect } from 'vitest';
 
 const API_URL = 'http://localhost:3001';
 

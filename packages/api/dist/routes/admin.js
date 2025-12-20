@@ -182,7 +182,6 @@ router.get('/visits/by-domain', authMiddleware, async (req, res) => {
             by: ['domain'],
             where: { createdAt: { gte: since } },
             _count: { id: true },
-            _sum: { promoFieldDetected: true },
             orderBy: { _count: { id: 'desc' } },
             take: 100,
         });
@@ -195,7 +194,6 @@ router.get('/visits/by-domain', authMiddleware, async (req, res) => {
             return {
                 domain: v.domain,
                 visits: v._count.id,
-                promoFieldDetections: v._sum?.promoFieldDetected || 0,
                 merchantId: merchant?.id,
                 merchantName: merchant?.name,
                 hasAffiliate: merchant?.hasAffiliateProgram ?? false,
@@ -301,7 +299,7 @@ router.get('/errors/stats', authMiddleware, async (req, res) => {
             byType: byType.map((t) => ({ type: t.type, count: t._count.id })),
             byPlatform: byPlatform.map((p) => ({ platform: p.platform, count: p._count.id })),
             byStatus: byStatus.map((s) => ({ status: s.status, count: s._count.id })),
-            byDomain: byDomain.map((d) => ({ domain: d.domain, count: d._count.id })),
+            byDomain: byDomain.map((d) => ({ domain: d.domain || 'unknown', count: d._count.id })),
         });
     }
     catch (error) {

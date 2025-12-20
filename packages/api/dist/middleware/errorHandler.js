@@ -5,7 +5,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.errorHandler = errorHandler;
 const loggingService_1 = require("../services/loggingService");
-function errorHandler(err, req, res, next) {
+function errorHandler(err, req, res, _next) {
     console.error('API Error:', err);
     // Log error to database
     (0, loggingService_1.logError)({
