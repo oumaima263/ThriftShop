@@ -1,140 +1,200 @@
 {
-  "extension_name": {
-    "message": "ThriftShop - Auto Rabattcodes",
-    "description": "Name der Erweiterung"
+  "common_appName": {
+    "message": "ThriftShop"
   },
-  "extension_description": {
-    "message": "Finden und wenden Sie automatisch die besten Rabattcodes an. Clever sparen, bei jedem Einkauf!",
-    "description": "Beschreibung der Erweiterung"
+  "common_tagline": {
+    "message": "Clever sparen, bei jedem Einkauf!"
   },
-  "popup_title": {
-    "message": "ThriftShop",
-    "description": "Popup-Titel"
+  "common_taglineShort": {
+    "message": "Rabattcodes automatisch finden"
   },
-  "popup_tagline": {
-    "message": "Clever sparen, bei jedem Einkauf!",
-    "description": "Popup-Slogan"
+  "common_copy": {
+    "message": "Kopieren"
   },
-  "codes_available": {
-    "message": "$COUNT$ Code(s) verfügbar",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "common_copied": {
+    "message": "Kopiert!"
   },
-  "no_codes": {
-    "message": "Keine Codes für diese Seite verfügbar",
-    "description": "Keine Codes Nachricht"
+  "common_seeAll": {
+    "message": "Alle anzeigen"
   },
-  "apply_best": {
-    "message": "Besten Code anwenden",
-    "description": "Anwenden-Button"
+  "common_codes": {
+    "message": "Codes"
   },
-  "success_rate": {
-    "message": "$RATE$% Erfolg",
-    "placeholders": {
-      "rate": {
-        "content": "$1"
-      }
-    }
+  "common_successRate": {
+    "message": "Erfolg"
   },
-  "code_applied": {
-    "message": "Code angewendet!",
-    "description": "Code angewendet Benachrichtigung"
+  "common_uses": {
+    "message": "Nutzungen"
   },
-  "code_copied": {
-    "message": "Code kopiert!",
-    "description": "Code kopiert Benachrichtigung"
+  "common_free": {
+    "message": "Kostenlos"
   },
-  "searching": {
-    "message": "Suche nach Codes...",
-    "description": "Suchnachricht"
+  "common_loading": {
+    "message": "Laden..."
   },
-  "settings": {
-    "message": "Einstellungen",
-    "description": "Einstellungen"
+  "common_error": {
+    "message": "Fehler"
   },
-  "auto_apply": {
-    "message": "Automatisch anwenden",
-    "description": "Auto-Apply Einstellung"
+  "common_retry": {
+    "message": "Erneut versuchen"
   },
-  "notifications": {
-    "message": "Benachrichtigungen anzeigen",
-    "description": "Benachrichtigungen Einstellung"
+  "tabs_home": {
+    "message": "Start"
   },
-  "privacy_note": {
-    "message": "Wir greifen nur auf Gutscheincode-Felder zu. Niemals auf Passwörter oder Bankdaten.",
-    "description": "Datenschutzhinweis"
+  "tabs_stores": {
+    "message": "Shops"
   },
-  "feedback_question": {
-    "message": "Hat dieser Code funktioniert?",
-    "description": "Feedback-Frage"
+  "tabs_search": {
+    "message": "Suche"
+  },
+  "tabs_favorites": {
+    "message": "Favoriten"
+  },
+  "tabs_profile": {
+    "message": "Profil"
+  },
+  "home_welcome": {
+    "message": "Hallo! 👋"
+  },
+  "home_subtitle": {
+    "message": "Finden Sie die besten Rabattcodes in Europa"
+  },
+  "home_saved": {
+    "message": "Gespart"
+  },
+  "home_codesUsed": {
+    "message": "Codes genutzt"
+  },
+  "home_featuredCodes": {
+    "message": "Empfohlene Codes"
+  },
+  "home_categories": {
+    "message": "Kategorien"
+  },
+  "home_trending": {
+    "message": "Im Trend"
+  },
+  "home_recent": {
+    "message": "Kürzlich genutzt"
+  },
+  "coupons_code": {
+    "message": "Code"
+  },
+  "coupons_discount": {
+    "message": "Rabatt"
+  },
+  "coupons_expires": {
+    "message": "Gültig bis"
+  },
+  "coupons_expired": {
+    "message": "Abgelaufen"
+  },
+  "coupons_verified": {
+    "message": "Verifiziert"
+  },
+  "coupons_exclusive": {
+    "message": "Exklusiv"
+  },
+  "coupons_apply": {
+    "message": "Anwenden"
+  },
+  "coupons_percentage_off": {
+    "message": "$VALUE$% Rabatt"
+  },
+  "coupons_amount_off": {
+    "message": "$VALUE$€ Rabatt"
+  },
+  "coupons_free_shipping": {
+    "message": "Kostenloser Versand"
+  },
+  "search_placeholder": {
+    "message": "Shops oder Codes suchen..."
+  },
+  "search_emptyTitle": {
+    "message": "Nach Angeboten suchen"
+  },
+  "search_emptySubtitle": {
+    "message": "Finden Sie Rabattcodes für Ihre Lieblingsshops"
+  },
+  "favorites_emptyTitle": {
+    "message": "Noch keine Favoriten"
+  },
+  "favorites_emptySubtitle": {
+    "message": "Speichern Sie Ihre Lieblingsshops für schnellen Zugriff"
+  },
+  "autofill_title": {
+    "message": "Auto-Ausfüllen"
+  },
+  "autofill_enable": {
+    "message": "Auto-Ausfüllen aktivieren"
+  },
+  "autofill_enabled": {
+    "message": "Auto-Ausfüllen aktiv"
+  },
+  "autofill_disabled": {
+    "message": "Auto-Ausfüllen deaktiviert"
+  },
+  "autofill_instructions": {
+    "message": "So aktivieren Sie Auto-Ausfüllen:\n1. Tippen Sie auf 'Aktivieren'\n2. Finden Sie 'ThriftShop' in der Liste\n3. Schalten Sie es EIN\n4. Bestätigen Sie mit 'Erlauben'"
+  },
+  "autofill_privacy": {
+    "message": "ThriftShop greift nur auf Gutscheincode-Felder zu. Niemals auf Passwörter oder Bankdaten."
+  },
+  "autofill_select_coupon": {
+    "message": "Code auswählen"
+  },
+  "autofill_apply_best": {
+    "message": "Besten Code anwenden"
+  },
+  "profile_totalSaved": {
+    "message": "Gesamt gespart"
+  },
+  "profile_codesUsed": {
+    "message": "Codes genutzt"
+  },
+  "profile_tier": {
+    "message": "Stufe"
+  },
+  "profile_settings": {
+    "message": "Einstellungen"
+  },
+  "profile_language": {
+    "message": "Sprache"
+  },
+  "profile_notifications": {
+    "message": "Benachrichtigungen"
+  },
+  "profile_help": {
+    "message": "Hilfe & Support"
+  },
+  "profile_privacy": {
+    "message": "Datenschutz"
+  },
+  "profile_terms": {
+    "message": "Nutzungsbedingungen"
+  },
+  "profile_about": {
+    "message": "Über ThriftShop"
+  },
+  "profile_version": {
+    "message": "Version"
+  },
+  "feedback_title": {
+    "message": "Hat dieser Code funktioniert?"
   },
   "feedback_yes": {
-    "message": "Ja!",
-    "description": "Feedback ja"
+    "message": "Ja, hat geklappt!"
   },
   "feedback_no": {
-    "message": "Nein",
-    "description": "Feedback nein"
+    "message": "Nein, fehlgeschlagen"
   },
-  "total_saved": {
-    "message": "Gesamt gespart",
-    "description": "Gesamt gespart Label"
-  },
-  "codes_used": {
-    "message": "Codes genutzt",
-    "description": "Codes genutzt Label"
-  },
-  "discount_percent": {
-    "message": "$VALUE$% Rabatt",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "discount_amount": {
-    "message": "$VALUE$€ Rabatt",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "free_shipping": {
-    "message": "Kostenloser Versand",
-    "description": "Kostenloser Versand"
+  "feedback_thanks": {
+    "message": "Danke für Ihr Feedback!"
   },
   "extName": {
-    "message": "ThriftShop - Auto Rabattcodes",
-    "description": "Name der Erweiterung"
+    "message": "ThriftShop - Auto Promo Codes"
   },
   "extDescription": {
-    "message": "Finden und wenden Sie automatisch die besten Rabattcodes an. Clever sparen, bei jedem Einkauf!",
-    "description": "Beschreibung der Erweiterung"
+    "message": "Clever sparen, bei jedem Einkauf!"
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

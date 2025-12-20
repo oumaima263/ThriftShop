@@ -1,135 +1,125 @@
 {
-  "extension_name": {
-    "message": "ThriftShop - Coduri Promo Auto",
-    "description": "Numele extensiei"
+  "common_appName": {
+    "message": "ThriftShop"
   },
-  "extension_description": {
-    "message": "Găsiți și aplicați automat cele mai bune coduri promoționale. Economisește inteligent, mereu!",
-    "description": "Descrierea extensiei"
+  "common_tagline": {
+    "message": "Economisește inteligent, mereu!"
   },
-  "popup_title": {
-    "message": "ThriftShop",
-    "description": "Titlul popup"
+  "common_taglineShort": {
+    "message": "Reduceri automate la fiecare achiziție"
   },
-  "popup_tagline": {
-    "message": "Economisește inteligent, mereu!",
-    "description": "Sloganul popup"
+  "common_loading": {
+    "message": "Se încarcă..."
   },
-  "codes_available": {
-    "message": "$COUNT$ cod(uri) disponibil(e)",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "common_error": {
+    "message": "Eroare"
   },
-  "no_codes": {
-    "message": "Niciun cod disponibil pentru acest site",
-    "description": "Mesaj fără coduri"
+  "common_success": {
+    "message": "Succes"
   },
-  "apply_best": {
-    "message": "Aplică cel mai bun cod",
-    "description": "Buton aplică"
+  "common_cancel": {
+    "message": "Anulare"
   },
-  "success_rate": {
-    "message": "$RATE$% succes",
-    "placeholders": {
-      "rate": {
-        "content": "$1"
-      }
-    }
+  "common_save": {
+    "message": "Salvare"
   },
-  "code_applied": {
-    "message": "Cod aplicat!",
-    "description": "Notificare cod aplicat"
+  "common_search": {
+    "message": "Căutare"
   },
-  "code_copied": {
-    "message": "Cod copiat!",
-    "description": "Notificare cod copiat"
+  "common_free": {
+    "message": "Gratuit"
   },
-  "searching": {
-    "message": "Se caută coduri...",
-    "description": "Mesaj căutare"
+  "tabs_home": {
+    "message": "Acasă"
   },
-  "settings": {
-    "message": "Setări",
-    "description": "Setări"
+  "tabs_stores": {
+    "message": "Magazine"
   },
-  "auto_apply": {
-    "message": "Aplică automat",
-    "description": "Setare auto-aplică"
+  "tabs_search": {
+    "message": "Căutare"
   },
-  "notifications": {
-    "message": "Arată notificări",
-    "description": "Setare notificări"
+  "tabs_favorites": {
+    "message": "Favorite"
   },
-  "privacy_note": {
-    "message": "Accesăm doar câmpurile de cod promoțional. Niciodată parolele sau informațiile bancare.",
-    "description": "Notă de confidențialitate"
+  "tabs_profile": {
+    "message": "Profil"
   },
-  "feedback_question": {
-    "message": "A funcționat acest cod?",
-    "description": "Întrebare feedback"
+  "home_greeting": {
+    "message": "Salut!"
   },
-  "feedback_yes": {
-    "message": "Da!",
-    "description": "Feedback da"
+  "home_subtitle": {
+    "message": "Găsește cele mai bune coduri promoționale"
   },
-  "feedback_no": {
-    "message": "Nu",
-    "description": "Feedback nu"
+  "home_featured": {
+    "message": "Coduri recomandate"
   },
-  "total_saved": {
-    "message": "Total economisit",
-    "description": "Etichetă total economisit"
+  "home_trending": {
+    "message": "Populare"
   },
-  "codes_used": {
-    "message": "Coduri folosite",
-    "description": "Etichetă coduri folosite"
+  "home_recent": {
+    "message": "Folosite recent"
   },
-  "discount_percent": {
-    "message": "$VALUE$% reducere",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
+  "coupons_code": {
+    "message": "Cod"
   },
-  "discount_amount": {
-    "message": "$VALUE$€ reducere",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
+  "coupons_discount": {
+    "message": "Reducere"
   },
-  "free_shipping": {
-    "message": "Transport gratuit",
-    "description": "Transport gratuit"
+  "coupons_success_rate": {
+    "message": "Rata de succes"
+  },
+  "coupons_expires": {
+    "message": "Expiră"
+  },
+  "coupons_copy": {
+    "message": "Copiază"
+  },
+  "coupons_copied": {
+    "message": "Copiat!"
+  },
+  "coupons_apply": {
+    "message": "Aplică"
+  },
+  "coupons_percentage_off": {
+    "message": "$VALUE$% reducere"
+  },
+  "coupons_amount_off": {
+    "message": "$VALUE$€ reducere"
+  },
+  "coupons_free_shipping": {
+    "message": "Transport gratuit"
+  },
+  "autofill_title": {
+    "message": "Completare automată"
+  },
+  "autofill_enable": {
+    "message": "Activează completarea automată"
+  },
+  "autofill_enabled": {
+    "message": "Completare automată activă"
+  },
+  "autofill_disabled": {
+    "message": "Completare automată dezactivată"
+  },
+  "autofill_privacy": {
+    "message": "ThriftShop accesează doar câmpurile de cod promoțional. Niciodată parolele sau informațiile bancare."
+  },
+  "settings_language": {
+    "message": "Limbă"
+  },
+  "settings_notifications": {
+    "message": "Notificări"
+  },
+  "settings_privacy": {
+    "message": "Confidențialitate"
+  },
+  "settings_about": {
+    "message": "Despre"
   },
   "extName": {
-    "message": "ThriftShop - Coduri Promo Auto",
-    "description": "Numele extensiei"
+    "message": "ThriftShop - Auto Promo Codes"
   },
   "extDescription": {
-    "message": "Găsiți și aplicați automat cele mai bune coduri promoționale. Economisește inteligent, mereu!",
-    "description": "Descrierea extensiei"
+    "message": "Economisește inteligent, mereu!"
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

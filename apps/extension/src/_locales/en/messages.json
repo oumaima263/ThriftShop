@@ -1,118 +1,200 @@
 {
-  "extName": {
-    "message": "ThriftShop - Auto Promo Codes",
-    "description": "Extension name"
+  "common_appName": {
+    "message": "ThriftShop"
   },
-  "extDescription": {
-    "message": "Automatically find and apply the best promo codes. Smart savings, every checkout!",
-    "description": "Extension description"
+  "common_tagline": {
+    "message": "Pop some tags, never miss a discount!"
   },
-  "extension_name": {
-    "message": "ThriftShop - Auto Promo Codes",
-    "description": "Extension name (legacy)"
+  "common_taglineShort": {
+    "message": "Smart savings, every checkout"
   },
-  "extension_description": {
-    "message": "Automatically find and apply the best promo codes. Smart savings, every checkout!",
-    "description": "Extension description (legacy)"
+  "common_copy": {
+    "message": "Copy"
   },
-  "popup_title": {
-    "message": "ThriftShop",
-    "description": "Popup title"
+  "common_copied": {
+    "message": "Copied!"
   },
-  "popup_tagline": {
-    "message": "Pop some tags, never miss a discount!",
-    "description": "Popup tagline"
+  "common_seeAll": {
+    "message": "See all"
   },
-  "codes_available": {
-    "message": "$COUNT$ code(s) available",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "common_codes": {
+    "message": "codes"
   },
-  "no_codes": {
-    "message": "No codes available for this site",
-    "description": "No codes message"
+  "common_successRate": {
+    "message": "success"
   },
-  "apply_best": {
-    "message": "Apply Best Code",
-    "description": "Apply best code button"
+  "common_uses": {
+    "message": "uses"
   },
-  "success_rate": {
-    "message": "$RATE$% success",
-    "placeholders": {
-      "rate": {
-        "content": "$1"
-      }
-    }
+  "common_free": {
+    "message": "Free"
   },
-  "code_applied": {
-    "message": "Code applied!",
-    "description": "Code applied notification"
+  "common_loading": {
+    "message": "Loading..."
   },
-  "code_copied": {
-    "message": "Code copied!",
-    "description": "Code copied notification"
+  "common_error": {
+    "message": "Error"
   },
-  "searching": {
-    "message": "Searching for codes...",
-    "description": "Searching message"
+  "common_retry": {
+    "message": "Retry"
   },
-  "settings": {
-    "message": "Settings",
-    "description": "Settings"
+  "tabs_home": {
+    "message": "Home"
   },
-  "auto_apply": {
-    "message": "Auto-apply codes",
-    "description": "Auto-apply setting"
+  "tabs_stores": {
+    "message": "Stores"
   },
-  "notifications": {
-    "message": "Show notifications",
-    "description": "Notifications setting"
+  "tabs_search": {
+    "message": "Search"
   },
-  "privacy_note": {
-    "message": "We only access promo code fields. Never your passwords or payment info.",
-    "description": "Privacy note"
+  "tabs_favorites": {
+    "message": "Favorites"
   },
-  "feedback_question": {
-    "message": "Did this code work?",
-    "description": "Feedback question"
+  "tabs_profile": {
+    "message": "Profile"
+  },
+  "home_welcome": {
+    "message": "Hello! 👋"
+  },
+  "home_subtitle": {
+    "message": "Find the best promo codes across Europe"
+  },
+  "home_saved": {
+    "message": "Total Saved"
+  },
+  "home_codesUsed": {
+    "message": "Codes Used"
+  },
+  "home_featuredCodes": {
+    "message": "Featured Codes"
+  },
+  "home_categories": {
+    "message": "Categories"
+  },
+  "home_trending": {
+    "message": "Trending Now"
+  },
+  "home_recent": {
+    "message": "Recently Used"
+  },
+  "coupons_code": {
+    "message": "Code"
+  },
+  "coupons_discount": {
+    "message": "Discount"
+  },
+  "coupons_expires": {
+    "message": "Expires"
+  },
+  "coupons_expired": {
+    "message": "Expired"
+  },
+  "coupons_verified": {
+    "message": "Verified"
+  },
+  "coupons_exclusive": {
+    "message": "Exclusive"
+  },
+  "coupons_apply": {
+    "message": "Apply"
+  },
+  "coupons_percentage_off": {
+    "message": "$VALUE$% off"
+  },
+  "coupons_amount_off": {
+    "message": "€$VALUE$ off"
+  },
+  "coupons_free_shipping": {
+    "message": "Free shipping"
+  },
+  "search_placeholder": {
+    "message": "Search stores or codes..."
+  },
+  "search_emptyTitle": {
+    "message": "Search for deals"
+  },
+  "search_emptySubtitle": {
+    "message": "Find promo codes for your favorite stores"
+  },
+  "favorites_emptyTitle": {
+    "message": "No favorites yet"
+  },
+  "favorites_emptySubtitle": {
+    "message": "Save your favorite stores to quickly access their codes"
+  },
+  "autofill_title": {
+    "message": "Auto-Fill"
+  },
+  "autofill_enable": {
+    "message": "Enable Auto-Fill"
+  },
+  "autofill_enabled": {
+    "message": "Auto-Fill Active"
+  },
+  "autofill_disabled": {
+    "message": "Auto-Fill Disabled"
+  },
+  "autofill_instructions": {
+    "message": "To enable auto-fill:\n1. Tap 'Enable Auto-Fill'\n2. Find 'ThriftShop' in the list\n3. Toggle it ON\n4. Tap 'Allow' to confirm"
+  },
+  "autofill_privacy": {
+    "message": "ThriftShop only accesses promo code fields. Never your passwords or payment info."
+  },
+  "autofill_select_coupon": {
+    "message": "Select a coupon"
+  },
+  "autofill_apply_best": {
+    "message": "Apply Best Code"
+  },
+  "profile_totalSaved": {
+    "message": "Total Saved"
+  },
+  "profile_codesUsed": {
+    "message": "Codes Used"
+  },
+  "profile_tier": {
+    "message": "Tier"
+  },
+  "profile_settings": {
+    "message": "Settings"
+  },
+  "profile_language": {
+    "message": "Language"
+  },
+  "profile_notifications": {
+    "message": "Notifications"
+  },
+  "profile_help": {
+    "message": "Help & Support"
+  },
+  "profile_privacy": {
+    "message": "Privacy Policy"
+  },
+  "profile_terms": {
+    "message": "Terms of Service"
+  },
+  "profile_about": {
+    "message": "About ThriftShop"
+  },
+  "profile_version": {
+    "message": "Version"
+  },
+  "feedback_title": {
+    "message": "Did this code work?"
   },
   "feedback_yes": {
-    "message": "Yes!",
-    "description": "Feedback yes"
+    "message": "Yes, it worked!"
   },
   "feedback_no": {
-    "message": "No",
-    "description": "Feedback no"
+    "message": "No, it failed"
   },
-  "total_saved": {
-    "message": "Total Saved",
-    "description": "Total saved label"
+  "feedback_thanks": {
+    "message": "Thanks for your feedback!"
   },
-  "codes_used": {
-    "message": "Codes Used",
-    "description": "Codes used label"
+  "extName": {
+    "message": "ThriftShop - Auto Promo Codes"
   },
-  "discount_percent": {
-    "message": "$VALUE$% off",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "discount_amount": {
-    "message": "€$VALUE$ off",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
-  },
-  "free_shipping": {
-    "message": "Free shipping",
-    "description": "Free shipping"
+  "extDescription": {
+    "message": "Pop some tags, never miss a discount!"
   }
 }

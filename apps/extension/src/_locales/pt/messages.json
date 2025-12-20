@@ -1,140 +1,125 @@
 {
-  "extension_name": {
-    "message": "ThriftShop - Códigos Promo Auto",
-    "description": "Nome da extensão"
+  "common_appName": {
+    "message": "ThriftShop"
   },
-  "extension_description": {
-    "message": "Encontre e aplique automaticamente os melhores códigos promocionais. Poupe de forma inteligente!",
-    "description": "Descrição da extensão"
+  "common_tagline": {
+    "message": "Poupe de forma inteligente!"
   },
-  "popup_title": {
-    "message": "ThriftShop",
-    "description": "Título do popup"
+  "common_taglineShort": {
+    "message": "Descontos automáticos, sempre"
   },
-  "popup_tagline": {
-    "message": "Poupe de forma inteligente!",
-    "description": "Slogan do popup"
+  "common_loading": {
+    "message": "Carregando..."
   },
-  "codes_available": {
-    "message": "$COUNT$ código(s) disponível(is)",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "common_error": {
+    "message": "Erro"
   },
-  "no_codes": {
-    "message": "Nenhum código disponível para este site",
-    "description": "Mensagem sem códigos"
+  "common_success": {
+    "message": "Sucesso"
   },
-  "apply_best": {
-    "message": "Aplicar melhor código",
-    "description": "Botão aplicar"
+  "common_cancel": {
+    "message": "Cancelar"
   },
-  "success_rate": {
-    "message": "$RATE$% de sucesso",
-    "placeholders": {
-      "rate": {
-        "content": "$1"
-      }
-    }
+  "common_save": {
+    "message": "Guardar"
   },
-  "code_applied": {
-    "message": "Código aplicado!",
-    "description": "Notificação código aplicado"
+  "common_search": {
+    "message": "Pesquisar"
   },
-  "code_copied": {
-    "message": "Código copiado!",
-    "description": "Notificação código copiado"
+  "common_free": {
+    "message": "Grátis"
   },
-  "searching": {
-    "message": "A procurar códigos...",
-    "description": "Mensagem de pesquisa"
+  "tabs_home": {
+    "message": "Início"
   },
-  "settings": {
-    "message": "Definições",
-    "description": "Definições"
+  "tabs_stores": {
+    "message": "Lojas"
   },
-  "auto_apply": {
-    "message": "Aplicar automaticamente",
-    "description": "Definição auto-aplicar"
+  "tabs_search": {
+    "message": "Pesquisar"
   },
-  "notifications": {
-    "message": "Mostrar notificações",
-    "description": "Definição notificações"
+  "tabs_favorites": {
+    "message": "Favoritos"
   },
-  "privacy_note": {
-    "message": "Apenas acedemos a campos de código promocional. Nunca às suas palavras-passe ou dados bancários.",
-    "description": "Nota de privacidade"
+  "tabs_profile": {
+    "message": "Perfil"
   },
-  "feedback_question": {
-    "message": "Este código funcionou?",
-    "description": "Pergunta de feedback"
+  "home_greeting": {
+    "message": "Olá!"
   },
-  "feedback_yes": {
-    "message": "Sim!",
-    "description": "Feedback sim"
+  "home_subtitle": {
+    "message": "Encontre os melhores códigos promocionais"
   },
-  "feedback_no": {
-    "message": "Não",
-    "description": "Feedback não"
+  "home_featured": {
+    "message": "Códigos em destaque"
   },
-  "total_saved": {
-    "message": "Total poupado",
-    "description": "Etiqueta total poupado"
+  "home_trending": {
+    "message": "Em alta"
   },
-  "codes_used": {
-    "message": "Códigos usados",
-    "description": "Etiqueta códigos usados"
+  "home_recent": {
+    "message": "Usados recentemente"
   },
-  "discount_percent": {
-    "message": "$VALUE$% de desconto",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
+  "coupons_code": {
+    "message": "Código"
   },
-  "discount_amount": {
-    "message": "$VALUE$€ de desconto",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
+  "coupons_discount": {
+    "message": "Desconto"
   },
-  "free_shipping": {
-    "message": "Envio grátis",
-    "description": "Envio grátis"
+  "coupons_success_rate": {
+    "message": "Taxa de sucesso"
+  },
+  "coupons_expires": {
+    "message": "Expira em"
+  },
+  "coupons_copy": {
+    "message": "Copiar"
+  },
+  "coupons_copied": {
+    "message": "Copiado!"
+  },
+  "coupons_apply": {
+    "message": "Aplicar"
+  },
+  "coupons_percentage_off": {
+    "message": "$VALUE$% de desconto"
+  },
+  "coupons_amount_off": {
+    "message": "$VALUE$€ de desconto"
+  },
+  "coupons_free_shipping": {
+    "message": "Envio grátis"
+  },
+  "autofill_title": {
+    "message": "Preenchimento automático"
+  },
+  "autofill_enable": {
+    "message": "Ativar preenchimento automático"
+  },
+  "autofill_enabled": {
+    "message": "Preenchimento automático ativo"
+  },
+  "autofill_disabled": {
+    "message": "Preenchimento automático desativado"
+  },
+  "autofill_privacy": {
+    "message": "ThriftShop só acede aos campos de código promocional. Nunca às suas palavras-passe ou dados bancários."
+  },
+  "settings_language": {
+    "message": "Idioma"
+  },
+  "settings_notifications": {
+    "message": "Notificações"
+  },
+  "settings_privacy": {
+    "message": "Privacidade"
+  },
+  "settings_about": {
+    "message": "Sobre"
   },
   "extName": {
-    "message": "ThriftShop - Códigos Promo Auto",
-    "description": "Nome da extensão"
+    "message": "ThriftShop - Auto Promo Codes"
   },
   "extDescription": {
-    "message": "Encontre e aplique automaticamente os melhores códigos promocionais. Poupe de forma inteligente!",
-    "description": "Descrição da extensão"
+    "message": "Poupe de forma inteligente!"
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

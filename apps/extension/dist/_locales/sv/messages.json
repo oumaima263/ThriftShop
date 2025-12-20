@@ -1,135 +1,125 @@
 {
-  "extension_name": {
-    "message": "ThriftShop - Auto Rabattkoder",
-    "description": "Tilläggets namn"
+  "common_appName": {
+    "message": "ThriftShop"
   },
-  "extension_description": {
-    "message": "Hitta och tillämpa automatiskt de bästa rabattkoderna. Spara smart, varje gång!",
-    "description": "Tilläggets beskrivning"
+  "common_tagline": {
+    "message": "Spara smart, varje gång!"
   },
-  "popup_title": {
-    "message": "ThriftShop",
-    "description": "Popup-titel"
+  "common_taglineShort": {
+    "message": "Automatiska rabatter vid kassan"
   },
-  "popup_tagline": {
-    "message": "Spara smart, varje gång!",
-    "description": "Popup-slogan"
+  "common_loading": {
+    "message": "Laddar..."
   },
-  "codes_available": {
-    "message": "$COUNT$ kod(er) tillgängliga",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "common_error": {
+    "message": "Fel"
   },
-  "no_codes": {
-    "message": "Inga koder tillgängliga för denna sida",
-    "description": "Inga koder meddelande"
+  "common_success": {
+    "message": "Framgång"
   },
-  "apply_best": {
-    "message": "Tillämpa bästa kod",
-    "description": "Tillämpa-knapp"
+  "common_cancel": {
+    "message": "Avbryt"
   },
-  "success_rate": {
-    "message": "$RATE$% framgång",
-    "placeholders": {
-      "rate": {
-        "content": "$1"
-      }
-    }
+  "common_save": {
+    "message": "Spara"
   },
-  "code_applied": {
-    "message": "Kod tillämpad!",
-    "description": "Kod tillämpad avisering"
+  "common_search": {
+    "message": "Sök"
   },
-  "code_copied": {
-    "message": "Kod kopierad!",
-    "description": "Kod kopierad avisering"
+  "common_free": {
+    "message": "Gratis"
   },
-  "searching": {
-    "message": "Söker koder...",
-    "description": "Sökmeddelande"
+  "tabs_home": {
+    "message": "Hem"
   },
-  "settings": {
-    "message": "Inställningar",
-    "description": "Inställningar"
+  "tabs_stores": {
+    "message": "Butiker"
   },
-  "auto_apply": {
-    "message": "Tillämpa automatiskt",
-    "description": "Auto-tillämpa inställning"
+  "tabs_search": {
+    "message": "Sök"
   },
-  "notifications": {
-    "message": "Visa aviseringar",
-    "description": "Aviseringar inställning"
+  "tabs_favorites": {
+    "message": "Favoriter"
   },
-  "privacy_note": {
-    "message": "Vi kommer endast åt rabattkodfält. Aldrig dina lösenord eller bankuppgifter.",
-    "description": "Integritetsmeddelande"
+  "tabs_profile": {
+    "message": "Profil"
   },
-  "feedback_question": {
-    "message": "Fungerade denna kod?",
-    "description": "Feedback-fråga"
+  "home_greeting": {
+    "message": "Hej!"
   },
-  "feedback_yes": {
-    "message": "Ja!",
-    "description": "Feedback ja"
+  "home_subtitle": {
+    "message": "Hitta de bästa rabattkoderna"
   },
-  "feedback_no": {
-    "message": "Nej",
-    "description": "Feedback nej"
+  "home_featured": {
+    "message": "Utvalda koder"
   },
-  "total_saved": {
-    "message": "Totalt sparat",
-    "description": "Totalt sparat etikett"
+  "home_trending": {
+    "message": "Trendande"
   },
-  "codes_used": {
-    "message": "Använda koder",
-    "description": "Använda koder etikett"
+  "home_recent": {
+    "message": "Nyligen använda"
   },
-  "discount_percent": {
-    "message": "$VALUE$% rabatt",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
+  "coupons_code": {
+    "message": "Kod"
   },
-  "discount_amount": {
-    "message": "$VALUE$€ rabatt",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
+  "coupons_discount": {
+    "message": "Rabatt"
   },
-  "free_shipping": {
-    "message": "Fri frakt",
-    "description": "Fri frakt"
+  "coupons_success_rate": {
+    "message": "Framgångsfrekvens"
+  },
+  "coupons_expires": {
+    "message": "Går ut"
+  },
+  "coupons_copy": {
+    "message": "Kopiera"
+  },
+  "coupons_copied": {
+    "message": "Kopierat!"
+  },
+  "coupons_apply": {
+    "message": "Tillämpa"
+  },
+  "coupons_percentage_off": {
+    "message": "$VALUE$% rabatt"
+  },
+  "coupons_amount_off": {
+    "message": "$VALUE$€ rabatt"
+  },
+  "coupons_free_shipping": {
+    "message": "Fri frakt"
+  },
+  "autofill_title": {
+    "message": "Automatisk ifyllning"
+  },
+  "autofill_enable": {
+    "message": "Aktivera automatisk ifyllning"
+  },
+  "autofill_enabled": {
+    "message": "Automatisk ifyllning aktiv"
+  },
+  "autofill_disabled": {
+    "message": "Automatisk ifyllning inaktiverad"
+  },
+  "autofill_privacy": {
+    "message": "ThriftShop kommer endast åt rabattkodfält. Aldrig dina lösenord eller bankuppgifter."
+  },
+  "settings_language": {
+    "message": "Språk"
+  },
+  "settings_notifications": {
+    "message": "Aviseringar"
+  },
+  "settings_privacy": {
+    "message": "Integritet"
+  },
+  "settings_about": {
+    "message": "Om"
   },
   "extName": {
-    "message": "ThriftShop - Auto Rabattkoder",
-    "description": "Tilläggets namn"
+    "message": "ThriftShop - Auto Promo Codes"
   },
   "extDescription": {
-    "message": "Hitta och tillämpa automatiskt de bästa rabattkoderna. Spara smart, varje gång!",
-    "description": "Tilläggets beskrivning"
+    "message": "Spara smart, varje gång!"
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

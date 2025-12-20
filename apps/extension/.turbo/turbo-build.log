@@ -3,12 +3,33 @@
 > vite build
 
 [36mvite v5.4.21 [32mbuilding for production...[36m[39m
-[32m✓[39m 0 modules transformed.
-[31mx[39m Build failed in 20ms
-[31merror during build:
-[31mCould not resolve entry module "index.html".[31m
-    at getRollupError (file:///D:/Documents/Projets%20Professionnels/Qalam%20Software/DealDrop/node_modules/.pnpm/rollup@4.53.3/node_modules/rollup/dist/es/shared/parseAst.js:401:41)
-    at error (file:///D:/Documents/Projets%20Professionnels/Qalam%20Software/DealDrop/node_modules/.pnpm/rollup@4.53.3/node_modules/rollup/dist/es/shared/parseAst.js:397:42)
-    at ModuleLoader.loadEntryModule (file:///D:/Documents/Projets%20Professionnels/Qalam%20Software/DealDrop/node_modules/.pnpm/rollup@4.53.3/node_modules/rollup/dist/es/shared/node-entry.js:21611:20)
-    at async Promise.all (index 0)[39m
- ELIFECYCLE  Command failed with exit code 1.
+transforming...
+✓ Copied manifest.json
+✓ Copied popup.html
+✓ Copied options.html
+✓ Copied content.css
+✓ Verified content.css (3709 bytes)
+✓ Copied icon-16.png
+✓ Copied icon-32.png
+✓ Copied icon-48.png
+✓ Copied icon-128.png
+✓ Copied _locales
+[32m✓[39m 37 modules transformed.
+rendering chunks...
+✓ Copied manifest.json
+✓ Copied popup.html
+✓ Copied options.html
+✓ Copied content.css
+✓ Verified content.css (3709 bytes)
+✓ Copied icon-16.png
+✓ Copied icon-32.png
+✓ Copied icon-48.png
+✓ Copied icon-128.png
+✓ Copied _locales
+computing gzip size...
+[2mdist/[22m[32mpopup.html                [39m[1m[2m  0.42 kB[22m[1m[22m[2m │ gzip:  0.27 kB[22m
+[2mdist/[22m[35mpopup.css                 [39m[1m[2m  4.69 kB[22m[1m[22m[2m │ gzip:  1.43 kB[22m
+[2mdist/[22m[36mbackground.js             [39m[1m[2m  3.34 kB[22m[1m[22m[2m │ gzip:  1.28 kB[22m
+[2mdist/[22m[36mcontent.js                [39m[1m[2m 21.77 kB[22m[1m[22m[2m │ gzip:  6.63 kB[22m
+[2mdist/[22m[36massets/popup-DS2JmlNy.js  [39m[1m[2m147.50 kB[22m[1m[22m[2m │ gzip: 47.51 kB[22m
+[32m✓ built in 1.89s[39m

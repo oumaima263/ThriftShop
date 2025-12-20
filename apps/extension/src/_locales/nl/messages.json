@@ -1,140 +1,125 @@
 {
-  "extension_name": {
-    "message": "ThriftShop - Auto Kortingscodes",
-    "description": "Naam van de extensie"
+  "common_appName": {
+    "message": "ThriftShop"
   },
-  "extension_description": {
-    "message": "Vind en pas automatisch de beste kortingscodes toe. Slim besparen, elke keer!",
-    "description": "Beschrijving van de extensie"
+  "common_tagline": {
+    "message": "Slim besparen, elke keer!"
   },
-  "popup_title": {
-    "message": "ThriftShop",
-    "description": "Popup titel"
+  "common_taglineShort": {
+    "message": "Kortingen automatisch toegepast"
   },
-  "popup_tagline": {
-    "message": "Slim besparen, elke keer!",
-    "description": "Popup slogan"
+  "common_loading": {
+    "message": "Laden..."
   },
-  "codes_available": {
-    "message": "$COUNT$ code(s) beschikbaar",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "common_error": {
+    "message": "Fout"
   },
-  "no_codes": {
-    "message": "Geen codes beschikbaar voor deze site",
-    "description": "Geen codes bericht"
+  "common_success": {
+    "message": "Succes"
   },
-  "apply_best": {
-    "message": "Beste code toepassen",
-    "description": "Toepassen knop"
+  "common_cancel": {
+    "message": "Annuleren"
   },
-  "success_rate": {
-    "message": "$RATE$% succes",
-    "placeholders": {
-      "rate": {
-        "content": "$1"
-      }
-    }
+  "common_save": {
+    "message": "Opslaan"
   },
-  "code_applied": {
-    "message": "Code toegepast!",
-    "description": "Code toegepast melding"
+  "common_search": {
+    "message": "Zoeken"
   },
-  "code_copied": {
-    "message": "Code gekopieerd!",
-    "description": "Code gekopieerd melding"
+  "common_free": {
+    "message": "Gratis"
   },
-  "searching": {
-    "message": "Codes zoeken...",
-    "description": "Zoekbericht"
+  "tabs_home": {
+    "message": "Home"
   },
-  "settings": {
-    "message": "Instellingen",
-    "description": "Instellingen"
+  "tabs_stores": {
+    "message": "Winkels"
   },
-  "auto_apply": {
-    "message": "Automatisch toepassen",
-    "description": "Auto-apply instelling"
+  "tabs_search": {
+    "message": "Zoeken"
   },
-  "notifications": {
-    "message": "Meldingen tonen",
-    "description": "Meldingen instelling"
+  "tabs_favorites": {
+    "message": "Favorieten"
   },
-  "privacy_note": {
-    "message": "We hebben alleen toegang tot kortingscode velden. Nooit tot je wachtwoorden of bankgegevens.",
-    "description": "Privacy opmerking"
+  "tabs_profile": {
+    "message": "Profiel"
   },
-  "feedback_question": {
-    "message": "Werkte deze code?",
-    "description": "Feedback vraag"
+  "home_greeting": {
+    "message": "Hallo!"
   },
-  "feedback_yes": {
-    "message": "Ja!",
-    "description": "Feedback ja"
+  "home_subtitle": {
+    "message": "Vind de beste kortingscodes"
   },
-  "feedback_no": {
-    "message": "Nee",
-    "description": "Feedback nee"
+  "home_featured": {
+    "message": "Uitgelichte codes"
   },
-  "total_saved": {
-    "message": "Totaal bespaard",
-    "description": "Totaal bespaard label"
+  "home_trending": {
+    "message": "Trending"
   },
-  "codes_used": {
-    "message": "Codes gebruikt",
-    "description": "Codes gebruikt label"
+  "home_recent": {
+    "message": "Recent gebruikt"
   },
-  "discount_percent": {
-    "message": "$VALUE$% korting",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
+  "coupons_code": {
+    "message": "Code"
   },
-  "discount_amount": {
-    "message": "€$VALUE$ korting",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
+  "coupons_discount": {
+    "message": "Korting"
   },
-  "free_shipping": {
-    "message": "Gratis verzending",
-    "description": "Gratis verzending"
+  "coupons_success_rate": {
+    "message": "Slagingspercentage"
+  },
+  "coupons_expires": {
+    "message": "Verloopt op"
+  },
+  "coupons_copy": {
+    "message": "Kopiëren"
+  },
+  "coupons_copied": {
+    "message": "Gekopieerd!"
+  },
+  "coupons_apply": {
+    "message": "Toepassen"
+  },
+  "coupons_percentage_off": {
+    "message": "$VALUE$% korting"
+  },
+  "coupons_amount_off": {
+    "message": "€$VALUE$ korting"
+  },
+  "coupons_free_shipping": {
+    "message": "Gratis verzending"
+  },
+  "autofill_title": {
+    "message": "Automatisch invullen"
+  },
+  "autofill_enable": {
+    "message": "Automatisch invullen activeren"
+  },
+  "autofill_enabled": {
+    "message": "Automatisch invullen actief"
+  },
+  "autofill_disabled": {
+    "message": "Automatisch invullen uitgeschakeld"
+  },
+  "autofill_privacy": {
+    "message": "ThriftShop heeft alleen toegang tot kortingscode velden. Nooit tot je wachtwoorden of bankgegevens."
+  },
+  "settings_language": {
+    "message": "Taal"
+  },
+  "settings_notifications": {
+    "message": "Meldingen"
+  },
+  "settings_privacy": {
+    "message": "Privacy"
+  },
+  "settings_about": {
+    "message": "Over"
   },
   "extName": {
-    "message": "ThriftShop - Auto Kortingscodes",
-    "description": "Naam van de extensie"
+    "message": "ThriftShop - Auto Promo Codes"
   },
   "extDescription": {
-    "message": "Vind en pas automatisch de beste kortingscodes toe. Slim besparen, elke keer!",
-    "description": "Beschrijving van de extensie"
+    "message": "Slim besparen, elke keer!"
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

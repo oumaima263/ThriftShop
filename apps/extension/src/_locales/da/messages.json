@@ -1,140 +1,125 @@
 {
-  "extension_name": {
-    "message": "ThriftShop - Auto Rabatkoder",
-    "description": "Udvidelsesnavn"
+  "common_appName": {
+    "message": "ThriftShop"
   },
-  "extension_description": {
-    "message": "Find og anvend automatisk de bedste rabatkoder. Spar smart, hver gang!",
-    "description": "Udvidelsens beskrivelse"
+  "common_tagline": {
+    "message": "Spar smart, hver gang!"
   },
-  "popup_title": {
-    "message": "ThriftShop",
-    "description": "Popup-titel"
+  "common_taglineShort": {
+    "message": "Automatiske rabatter ved kassen"
   },
-  "popup_tagline": {
-    "message": "Spar smart, hver gang!",
-    "description": "Popup-slogan"
+  "common_loading": {
+    "message": "Indlæser..."
   },
-  "codes_available": {
-    "message": "$COUNT$ kode(r) tilgængelige",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "common_error": {
+    "message": "Fejl"
   },
-  "no_codes": {
-    "message": "Ingen koder tilgængelige for denne side",
-    "description": "Ingen koder besked"
+  "common_success": {
+    "message": "Succes"
   },
-  "apply_best": {
-    "message": "Anvend bedste kode",
-    "description": "Anvend-knap"
+  "common_cancel": {
+    "message": "Annuller"
   },
-  "success_rate": {
-    "message": "$RATE$% succes",
-    "placeholders": {
-      "rate": {
-        "content": "$1"
-      }
-    }
+  "common_save": {
+    "message": "Gem"
   },
-  "code_applied": {
-    "message": "Kode anvendt!",
-    "description": "Kode anvendt notifikation"
+  "common_search": {
+    "message": "Søg"
   },
-  "code_copied": {
-    "message": "Kode kopieret!",
-    "description": "Kode kopieret notifikation"
+  "common_free": {
+    "message": "Gratis"
   },
-  "searching": {
-    "message": "Søger koder...",
-    "description": "Søgebesked"
+  "tabs_home": {
+    "message": "Hjem"
   },
-  "settings": {
-    "message": "Indstillinger",
-    "description": "Indstillinger"
+  "tabs_stores": {
+    "message": "Butikker"
   },
-  "auto_apply": {
-    "message": "Anvend automatisk",
-    "description": "Auto-anvend indstilling"
+  "tabs_search": {
+    "message": "Søg"
   },
-  "notifications": {
-    "message": "Vis notifikationer",
-    "description": "Notifikationer indstilling"
+  "tabs_favorites": {
+    "message": "Favoritter"
   },
-  "privacy_note": {
-    "message": "Vi tilgår kun rabattkodefelter. Aldrig dine adgangskoder eller bankoplysninger.",
-    "description": "Privatlivsmeddelelse"
+  "tabs_profile": {
+    "message": "Profil"
   },
-  "feedback_question": {
-    "message": "Virkede denne kode?",
-    "description": "Feedback-spørgsmål"
+  "home_greeting": {
+    "message": "Hej!"
   },
-  "feedback_yes": {
-    "message": "Ja!",
-    "description": "Feedback ja"
+  "home_subtitle": {
+    "message": "Find de bedste rabatkoder"
   },
-  "feedback_no": {
-    "message": "Nej",
-    "description": "Feedback nej"
+  "home_featured": {
+    "message": "Fremhævede koder"
   },
-  "total_saved": {
-    "message": "Samlet sparet",
-    "description": "Samlet sparet etiket"
+  "home_trending": {
+    "message": "Trending"
   },
-  "codes_used": {
-    "message": "Brugte koder",
-    "description": "Brugte koder etiket"
+  "home_recent": {
+    "message": "Senest brugt"
   },
-  "discount_percent": {
-    "message": "$VALUE$% rabat",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
+  "coupons_code": {
+    "message": "Kode"
   },
-  "discount_amount": {
-    "message": "$VALUE$€ rabat",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
+  "coupons_discount": {
+    "message": "Rabat"
   },
-  "free_shipping": {
-    "message": "Gratis fragt",
-    "description": "Gratis fragt"
+  "coupons_success_rate": {
+    "message": "Succesrate"
+  },
+  "coupons_expires": {
+    "message": "Udløber"
+  },
+  "coupons_copy": {
+    "message": "Kopier"
+  },
+  "coupons_copied": {
+    "message": "Kopieret!"
+  },
+  "coupons_apply": {
+    "message": "Anvend"
+  },
+  "coupons_percentage_off": {
+    "message": "$VALUE$% rabat"
+  },
+  "coupons_amount_off": {
+    "message": "$VALUE$€ rabat"
+  },
+  "coupons_free_shipping": {
+    "message": "Gratis fragt"
+  },
+  "autofill_title": {
+    "message": "Automatisk udfyldning"
+  },
+  "autofill_enable": {
+    "message": "Aktiver automatisk udfyldning"
+  },
+  "autofill_enabled": {
+    "message": "Automatisk udfyldning aktiv"
+  },
+  "autofill_disabled": {
+    "message": "Automatisk udfyldning deaktiveret"
+  },
+  "autofill_privacy": {
+    "message": "ThriftShop tilgår kun rabatkodefelter. Aldrig dine adgangskoder eller bankoplysninger."
+  },
+  "settings_language": {
+    "message": "Sprog"
+  },
+  "settings_notifications": {
+    "message": "Meddelelser"
+  },
+  "settings_privacy": {
+    "message": "Privatliv"
+  },
+  "settings_about": {
+    "message": "Om"
   },
   "extName": {
-    "message": "ThriftShop - Auto Rabatkoder",
-    "description": "Udvidelsesnavn"
+    "message": "ThriftShop - Auto Promo Codes"
   },
   "extDescription": {
-    "message": "Find og anvend automatisk de bedste rabatkoder. Spar smart, hver gang!",
-    "description": "Udvidelsens beskrivelse"
+    "message": "Spar smart, hver gang!"
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

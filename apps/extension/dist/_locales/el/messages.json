@@ -1,135 +1,125 @@
 {
-  "extension_name": {
-    "message": "ThriftShop - Αυτόματοι Κωδικοί Έκπτωσης",
-    "description": "Όνομα επέκτασης"
+  "common_appName": {
+    "message": "ThriftShop"
   },
-  "extension_description": {
-    "message": "Βρείτε και εφαρμόστε αυτόματα τους καλύτερους κωδικούς έκπτωσης. Εξοικονομήστε έξυπνα, κάθε φορά!",
-    "description": "Περιγραφή επέκτασης"
+  "common_tagline": {
+    "message": "Εξοικονομήστε έξυπνα, κάθε φορά!"
   },
-  "popup_title": {
-    "message": "ThriftShop",
-    "description": "Τίτλος popup"
+  "common_taglineShort": {
+    "message": "Αυτόματες εκπτώσεις στο ταμείο"
   },
-  "popup_tagline": {
-    "message": "Εξοικονομήστε έξυπνα, κάθε φορά!",
-    "description": "Σλόγκαν popup"
+  "common_loading": {
+    "message": "Φόρτωση..."
   },
-  "codes_available": {
-    "message": "$COUNT$ κωδικός(οί) διαθέσιμος(οι)",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "common_error": {
+    "message": "Σφάλμα"
   },
-  "no_codes": {
-    "message": "Δεν υπάρχουν κωδικοί για αυτή τη σελίδα",
-    "description": "Μήνυμα χωρίς κωδικούς"
+  "common_success": {
+    "message": "Επιτυχία"
   },
-  "apply_best": {
-    "message": "Εφαρμογή καλύτερου κωδικού",
-    "description": "Κουμπί εφαρμογής"
+  "common_cancel": {
+    "message": "Ακύρωση"
   },
-  "success_rate": {
-    "message": "$RATE$% επιτυχία",
-    "placeholders": {
-      "rate": {
-        "content": "$1"
-      }
-    }
+  "common_save": {
+    "message": "Αποθήκευση"
   },
-  "code_applied": {
-    "message": "Κωδικός εφαρμόστηκε!",
-    "description": "Ειδοποίηση εφαρμογής κωδικού"
+  "common_search": {
+    "message": "Αναζήτηση"
   },
-  "code_copied": {
-    "message": "Κωδικός αντιγράφηκε!",
-    "description": "Ειδοποίηση αντιγραφής κωδικού"
+  "common_free": {
+    "message": "Δωρεάν"
   },
-  "searching": {
-    "message": "Αναζήτηση κωδικών...",
-    "description": "Μήνυμα αναζήτησης"
+  "tabs_home": {
+    "message": "Αρχική"
   },
-  "settings": {
-    "message": "Ρυθμίσεις",
-    "description": "Ρυθμίσεις"
+  "tabs_stores": {
+    "message": "Καταστήματα"
   },
-  "auto_apply": {
-    "message": "Αυτόματη εφαρμογή",
-    "description": "Ρύθμιση αυτόματης εφαρμογής"
+  "tabs_search": {
+    "message": "Αναζήτηση"
   },
-  "notifications": {
-    "message": "Εμφάνιση ειδοποιήσεων",
-    "description": "Ρύθμιση ειδοποιήσεων"
+  "tabs_favorites": {
+    "message": "Αγαπημένα"
   },
-  "privacy_note": {
-    "message": "Έχουμε πρόσβαση μόνο σε πεδία κωδικών έκπτωσης. Ποτέ στους κωδικούς σας ή τραπεζικές πληροφορίες.",
-    "description": "Σημείωση απορρήτου"
+  "tabs_profile": {
+    "message": "Προφίλ"
   },
-  "feedback_question": {
-    "message": "Λειτούργησε αυτός ο κωδικός;",
-    "description": "Ερώτηση ανατροφοδότησης"
+  "home_greeting": {
+    "message": "Γεια!"
   },
-  "feedback_yes": {
-    "message": "Ναι!",
-    "description": "Ανατροφοδότηση ναι"
+  "home_subtitle": {
+    "message": "Βρείτε τους καλύτερους κωδικούς έκπτωσης"
   },
-  "feedback_no": {
-    "message": "Όχι",
-    "description": "Ανατροφοδότηση όχι"
+  "home_featured": {
+    "message": "Προτεινόμενοι κωδικοί"
   },
-  "total_saved": {
-    "message": "Συνολική εξοικονόμηση",
-    "description": "Ετικέτα συνολικής εξοικονόμησης"
+  "home_trending": {
+    "message": "Δημοφιλή"
   },
-  "codes_used": {
-    "message": "Χρησιμοποιημένοι κωδικοί",
-    "description": "Ετικέτα χρησιμοποιημένων κωδικών"
+  "home_recent": {
+    "message": "Πρόσφατα χρησιμοποιημένα"
   },
-  "discount_percent": {
-    "message": "$VALUE$% έκπτωση",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
+  "coupons_code": {
+    "message": "Κωδικός"
   },
-  "discount_amount": {
-    "message": "$VALUE$€ έκπτωση",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
+  "coupons_discount": {
+    "message": "Έκπτωση"
   },
-  "free_shipping": {
-    "message": "Δωρεάν αποστολή",
-    "description": "Δωρεάν αποστολή"
+  "coupons_success_rate": {
+    "message": "Ποσοστό επιτυχίας"
+  },
+  "coupons_expires": {
+    "message": "Λήγει"
+  },
+  "coupons_copy": {
+    "message": "Αντιγραφή"
+  },
+  "coupons_copied": {
+    "message": "Αντιγράφηκε!"
+  },
+  "coupons_apply": {
+    "message": "Εφαρμογή"
+  },
+  "coupons_percentage_off": {
+    "message": "$VALUE$% έκπτωση"
+  },
+  "coupons_amount_off": {
+    "message": "$VALUE$€ έκπτωση"
+  },
+  "coupons_free_shipping": {
+    "message": "Δωρεάν αποστολή"
+  },
+  "autofill_title": {
+    "message": "Αυτόματη συμπλήρωση"
+  },
+  "autofill_enable": {
+    "message": "Ενεργοποίηση αυτόματης συμπλήρωσης"
+  },
+  "autofill_enabled": {
+    "message": "Αυτόματη συμπλήρωση ενεργή"
+  },
+  "autofill_disabled": {
+    "message": "Αυτόματη συμπλήρωση απενεργοποιημένη"
+  },
+  "autofill_privacy": {
+    "message": "Το ThriftShop έχει πρόσβαση μόνο σε πεδία κωδικών έκπτωσης. Ποτέ στους κωδικούς σας ή τραπεζικές πληροφορίες."
+  },
+  "settings_language": {
+    "message": "Γλώσσα"
+  },
+  "settings_notifications": {
+    "message": "Ειδοποιήσεις"
+  },
+  "settings_privacy": {
+    "message": "Απόρρητο"
+  },
+  "settings_about": {
+    "message": "Σχετικά"
   },
   "extName": {
-    "message": "ThriftShop - Αυτόματοι Κωδικοί Έκπτωσης",
-    "description": "Όνομα επέκτασης"
+    "message": "ThriftShop - Auto Promo Codes"
   },
   "extDescription": {
-    "message": "Βρείτε και εφαρμόστε αυτόματα τους καλύτερους κωδικούς έκπτωσης. Εξοικονομήστε έξυπνα, κάθε φορά!",
-    "description": "Περιγραφή επέκτασης"
+    "message": "Εξοικονομήστε έξυπνα, κάθε φορά!"
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

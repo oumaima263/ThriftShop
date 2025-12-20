@@ -1,135 +1,125 @@
 {
-  "extension_name": {
-    "message": "ThriftShop - Auto Alennuskoodit",
-    "description": "Laajennuksen nimi"
+  "common_appName": {
+    "message": "ThriftShop"
   },
-  "extension_description": {
-    "message": "Löydä ja käytä automaattisesti parhaat alennuskoodit. Säästä fiksummin, joka kerta!",
-    "description": "Laajennuksen kuvaus"
+  "common_tagline": {
+    "message": "Säästä fiksummin, joka kerta!"
   },
-  "popup_title": {
-    "message": "ThriftShop",
-    "description": "Popup-otsikko"
+  "common_taglineShort": {
+    "message": "Automaattiset alennukset kassalla"
   },
-  "popup_tagline": {
-    "message": "Säästä fiksummin, joka kerta!",
-    "description": "Popup-slogan"
+  "common_loading": {
+    "message": "Ladataan..."
   },
-  "codes_available": {
-    "message": "$COUNT$ koodi(a) saatavilla",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "common_error": {
+    "message": "Virhe"
   },
-  "no_codes": {
-    "message": "Ei koodeja tälle sivustolle",
-    "description": "Ei koodeja viesti"
+  "common_success": {
+    "message": "Onnistui"
   },
-  "apply_best": {
-    "message": "Käytä paras koodi",
-    "description": "Käytä-nappi"
+  "common_cancel": {
+    "message": "Peruuta"
   },
-  "success_rate": {
-    "message": "$RATE$% onnistuminen",
-    "placeholders": {
-      "rate": {
-        "content": "$1"
-      }
-    }
+  "common_save": {
+    "message": "Tallenna"
   },
-  "code_applied": {
-    "message": "Koodi käytetty!",
-    "description": "Koodi käytetty ilmoitus"
+  "common_search": {
+    "message": "Hae"
   },
-  "code_copied": {
-    "message": "Koodi kopioitu!",
-    "description": "Koodi kopioitu ilmoitus"
+  "common_free": {
+    "message": "Ilmainen"
   },
-  "searching": {
-    "message": "Etsitään koodeja...",
-    "description": "Hakuviesti"
+  "tabs_home": {
+    "message": "Koti"
   },
-  "settings": {
-    "message": "Asetukset",
-    "description": "Asetukset"
+  "tabs_stores": {
+    "message": "Kaupat"
   },
-  "auto_apply": {
-    "message": "Käytä automaattisesti",
-    "description": "Auto-käyttö asetus"
+  "tabs_search": {
+    "message": "Haku"
   },
-  "notifications": {
-    "message": "Näytä ilmoitukset",
-    "description": "Ilmoitukset asetus"
+  "tabs_favorites": {
+    "message": "Suosikit"
   },
-  "privacy_note": {
-    "message": "Käytämme vain alennuskoodikenttiä. Emme koskaan salasanojasi tai pankkitietojasi.",
-    "description": "Tietosuojahuomautus"
+  "tabs_profile": {
+    "message": "Profiili"
   },
-  "feedback_question": {
-    "message": "Toimiko tämä koodi?",
-    "description": "Palautekysymys"
+  "home_greeting": {
+    "message": "Hei!"
   },
-  "feedback_yes": {
-    "message": "Kyllä!",
-    "description": "Palaute kyllä"
+  "home_subtitle": {
+    "message": "Löydä parhaat alennuskoodit"
   },
-  "feedback_no": {
-    "message": "Ei",
-    "description": "Palaute ei"
+  "home_featured": {
+    "message": "Suositellut koodit"
   },
-  "total_saved": {
-    "message": "Yhteensä säästetty",
-    "description": "Yhteensä säästetty etiketti"
+  "home_trending": {
+    "message": "Suositut"
   },
-  "codes_used": {
-    "message": "Käytetyt koodit",
-    "description": "Käytetyt koodit etiketti"
+  "home_recent": {
+    "message": "Viimeksi käytetyt"
   },
-  "discount_percent": {
-    "message": "$VALUE$% alennus",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
+  "coupons_code": {
+    "message": "Koodi"
   },
-  "discount_amount": {
-    "message": "$VALUE$€ alennus",
-    "placeholders": {
-      "value": {
-        "content": "$1"
-      }
-    }
+  "coupons_discount": {
+    "message": "Alennus"
   },
-  "free_shipping": {
-    "message": "Ilmainen toimitus",
-    "description": "Ilmainen toimitus"
+  "coupons_success_rate": {
+    "message": "Onnistumisprosentti"
+  },
+  "coupons_expires": {
+    "message": "Vanhenee"
+  },
+  "coupons_copy": {
+    "message": "Kopioi"
+  },
+  "coupons_copied": {
+    "message": "Kopioitu!"
+  },
+  "coupons_apply": {
+    "message": "Käytä"
+  },
+  "coupons_percentage_off": {
+    "message": "$VALUE$% alennus"
+  },
+  "coupons_amount_off": {
+    "message": "$VALUE$€ alennus"
+  },
+  "coupons_free_shipping": {
+    "message": "Ilmainen toimitus"
+  },
+  "autofill_title": {
+    "message": "Automaattinen täyttö"
+  },
+  "autofill_enable": {
+    "message": "Ota automaattinen täyttö käyttöön"
+  },
+  "autofill_enabled": {
+    "message": "Automaattinen täyttö aktiivinen"
+  },
+  "autofill_disabled": {
+    "message": "Automaattinen täyttö pois päältä"
+  },
+  "autofill_privacy": {
+    "message": "ThriftShop käyttää vain alennuskoodikenttiä. Ei koskaan salasanojasi tai pankkitietojasi."
+  },
+  "settings_language": {
+    "message": "Kieli"
+  },
+  "settings_notifications": {
+    "message": "Ilmoitukset"
+  },
+  "settings_privacy": {
+    "message": "Yksityisyys"
+  },
+  "settings_about": {
+    "message": "Tietoja"
   },
   "extName": {
-    "message": "ThriftShop - Auto Alennuskoodit",
-    "description": "Laajennuksen nimi"
+    "message": "ThriftShop - Auto Promo Codes"
   },
   "extDescription": {
-    "message": "Löydä ja käytä automaattisesti parhaat alennuskoodit. Säästä fiksummin, joka kerta!",
-    "description": "Laajennuksen kuvaus"
+    "message": "Säästä fiksummin, joka kerta!"
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
