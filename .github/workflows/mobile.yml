@@ -1,12 +1,14 @@
-name: Mobile App Build
+name: Mobile App Build (DISABLED until Jan 2025)
 
+# DISABLED: Mobile builds temporarily disabled until January 2025
+# To re-enable, uncomment the push trigger below
 on:
-  push:
-    branches: [main]
-    paths:
-      - "apps/mobile/**"
-      - "packages/shared/**"
-  workflow_dispatch:
+  # push:
+  #   branches: [main]
+  #   paths:
+  #     - "apps/mobile/**"
+  #     - "packages/shared/**"
+  workflow_dispatch:  # Manual trigger only
     inputs:
       platform:
         description: "Platform to build"

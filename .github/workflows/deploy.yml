@@ -162,8 +162,8 @@ jobs:
             # Install PM2 if not present
             command -v pm2 || npm install -g pm2
             
-            # Restart services
-            pm2 reload ecosystem.config.js --only thriftshop-web || pm2 start ecosystem.config.js --only thriftshop-web
+            # Restart ALL services (web, api, scraper)
+            pm2 reload ecosystem.config.js || pm2 start ecosystem.config.js
             pm2 save
             
             # Reload nginx if available
@@ -197,9 +197,10 @@ jobs:
           publish: true
 
   # ============================================
-  # BUILD ANDROID APK
+  # BUILD ANDROID APK (DISABLED until Jan 2025)
   # ============================================
   build-android:
+    if: false  # Temporarily disabled - re-enable after Jan 1, 2025
     needs: build
     runs-on: ubuntu-latest
 

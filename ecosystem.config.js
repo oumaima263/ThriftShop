@@ -13,15 +13,15 @@ module.exports = {
     {
       name: 'thriftshop-web',
       cwd: './apps/web',
-      script: 'node_modules/.bin/next',
-      args: 'start',
+      script: 'node_modules/next/dist/bin/next',
+      args: 'start -p 3000',
       instances: 1,
       autorestart: true,
       watch: false,
       max_memory_restart: '500M',
       env: {
         NODE_ENV: 'production',
-        PORT: 4177,  // Per VPS plan
+        PORT: 3000,  // Nginx proxies thriftshop.me:80 → localhost:3000
       },
       error_file: './logs/web-error.log',
       out_file: './logs/web-out.log',
@@ -61,6 +61,7 @@ module.exports = {
     },
   ],
 };
+
 
 
 

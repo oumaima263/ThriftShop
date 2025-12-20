@@ -70,3 +70,4 @@ Write-Host "Or auto-submit with: eas submit --platform android" -ForegroundColor
 
 
 
+

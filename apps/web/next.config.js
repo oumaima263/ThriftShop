@@ -25,9 +25,20 @@ const nextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: '/api/:path*',
+        destination: 'http://localhost:5004/:path*',
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;
+
+module.exports = nextConfig;
+
 
 
 
