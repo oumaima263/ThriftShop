@@ -158,4 +158,8 @@ jobs:
             # Restart nginx (works whether running or stopped)
             sudo systemctl restart nginx || sudo systemctl start nginx
 
+            # Setup SSL with certbot (non-interactive)
+            echo "Setting up SSL certificates..."
+            sudo certbot --nginx -d thriftshop.me -d www.thriftshop.me -d api.thriftshop.me --non-interactive --agree-tos --email admin@thriftshop.me --redirect || echo "Certbot skipped (certificates may already exist)"
+
             echo "✅ Web deployment complete!"
