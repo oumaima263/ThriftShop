@@ -142,24 +142,11 @@ jobs:
             echo "Running database seed..."
             pnpm db:seed || echo "Seed completed (may have skipped existing data)"
 
-            # Deploy nginx configuration
-            echo "Deploying nginx configuration..."
-            # Remove conflicting configs first
-            sudo rm -f /etc/nginx/sites-enabled/default
-            sudo rm -f /etc/nginx/sites-enabled/thriftshop.me
-            sudo cp nginx.conf /etc/nginx/sites-available/thriftshop.me
-            sudo ln -sf /etc/nginx/sites-available/thriftshop.me /etc/nginx/sites-enabled/thriftshop.me
-            sudo nginx -t || echo "Nginx config test failed - check SSL certificates"
-
-            # Restart Next.js app
+            # Restart services
             pm2 reload ecosystem.config.js --only thriftshop-web || pm2 start ecosystem.config.js --only thriftshop-web
             pm2 save
 
-            # Restart nginx (works whether running or stopped)
-            sudo systemctl restart nginx || sudo systemctl start nginx
-
-            # Setup SSL with certbot (non-interactive)
-            echo "Setting up SSL certificates..."
-            sudo certbot --nginx -d thriftshop.me -d www.thriftshop.me -d api.thriftshop.me --non-interactive --agree-tos --email admin@thriftshop.me --redirect || echo "Certbot skipped (certificates may already exist)"
+            # Reload nginx if available
+            sudo systemctl reload nginx || true
 
             echo "✅ Web deployment complete!"
