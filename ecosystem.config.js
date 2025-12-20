@@ -21,7 +21,7 @@ module.exports = {
       max_memory_restart: '500M',
       env: {
         NODE_ENV: 'production',
-        PORT: 3000,
+        PORT: 4177,  // Per VPS plan
       },
       error_file: './logs/web-error.log',
       out_file: './logs/web-out.log',
@@ -37,7 +37,7 @@ module.exports = {
       max_memory_restart: '300M',
       env: {
         NODE_ENV: 'production',
-        API_PORT: 3001,
+        API_PORT: 5004,  // Per VPS plan
       },
       error_file: './logs/api-error.log',
       out_file: './logs/api-out.log',
