@@ -1,0 +1,300 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+    paths:
+      - 'apps/**'
+      - 'packages/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/**'
+      - 'packages/**'
+      - 'pnpm-lock.yaml'
+  workflow_dispatch:
+    inputs:
+      publish_extension:
+        description: "Publish Chrome Extension"
+        type: boolean
+        default: false
+      build_mobile:
+        description: "Build Mobile Apps (iOS/Android)"
+        type: boolean
+        default: false
+
+env:
+  NODE_VERSION: "20"
+  PNPM_VERSION: "8"
+
+jobs:
+  # ============================================
+  # LINT & TYPE CHECK
+  # ============================================
+  lint:
+    name: Lint & Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma Client
+        run: pnpm db:generate
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Type Check & Build
+        run: pnpm build
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+  # ============================================
+  # TEST (PRs only)
+  # ============================================
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    needs: lint
+    if: github.event_name == 'pull_request'
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: dealdrop_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma Client & Build
+        run: |
+          pnpm db:generate
+          pnpm turbo run build --filter @dealdrop/shared --filter @dealdrop/database
+        env:
+          DATABASE_URL: postgresql://test:test@localhost:5432/dealdrop_test
+
+      - name: Run migrations
+        run: pnpm db:push
+        env:
+          DATABASE_URL: postgresql://test:test@localhost:5432/dealdrop_test
+
+      - name: Run tests
+        run: pnpm turbo run test --filter=!@dealdrop/mobile --filter=!@dealdrop/scraper
+        env:
+          DATABASE_URL: postgresql://test:test@localhost:5432/dealdrop_test
+
+  # ============================================
+  # DEPLOY WEB TO VPS (main branch only)
+  # ============================================
+  deploy-web:
+    name: Deploy Web to VPS
+    runs-on: ubuntu-latest
+    needs: lint
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Prisma Client
+        run: pnpm db:generate
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+      - name: Build Web
+        run: pnpm turbo run build --filter=@thriftshop/web
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          NEXT_PUBLIC_API_URL: https://api.thriftshop.me
+
+      - name: 🔐 Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.HOSTINGER_SSH_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H ${{ secrets.HOSTINGER_HOST }} >> ~/.ssh/known_hosts
+
+      - name: 📦 Sync files to VPS
+        run: |
+          rsync -avz --delete \
+            --exclude='node_modules' --exclude='.git' --exclude='apps/mobile' --exclude='apps/extension' \
+            ./ ${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }}:/opt/dealdrop/
+
+      - name: 🚀 Deploy on VPS
+        run: |
+          ssh ${{ secrets.HOSTINGER_USER }}@${{ secrets.HOSTINGER_HOST }} << 'EOF'
+            cd /opt/dealdrop
+            
+            # Create .env with all required variables
+            echo "DATABASE_URL=${{ secrets.DATABASE_URL }}" > .env
+            echo "AWIN_PUBLISHER_ID=${{ secrets.AWIN_PUBLISHER_ID }}" >> .env
+            echo "CJ_PUBLISHER_ID=${{ secrets.CJ_PUBLISHER_ID }}" >> .env
+            echo "ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}" >> .env
+            echo "NEXT_PUBLIC_APP_URL=https://thriftshop.me" >> .env
+            echo "NEXT_PUBLIC_API_URL=https://api.thriftshop.me" >> .env
+            
+            # Install pnpm if not present
+            command -v pnpm || npm install -g pnpm
+            
+            # Install dependencies
+            pnpm install
+            
+            # Database setup
+            pnpm db:generate
+            pnpm db:push
+            
+            # Run seed
+            echo "Running database seed..."
+            pnpm db:seed || echo "Seed completed (may have skipped existing data)"
+            
+            # Install PM2 if not present
+            command -v pm2 || npm install -g pm2
+            
+            # Restart ALL services (web, api, scraper)
+            pm2 reload ecosystem.config.js || pm2 start ecosystem.config.js
+            pm2 save
+            
+            # Reload nginx if available
+            sudo systemctl reload nginx || true
+            
+            echo "✅ ThriftShop deployment complete!"
+          EOF
+
+  # ============================================
+  # BUILD & PUBLISH CHROME EXTENSION (Manual)
+  # ============================================
+  publish-extension:
+    name: Publish Chrome Extension
+    runs-on: ubuntu-latest
+    needs: lint
+    if: github.event.inputs.publish_extension == 'true'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Extension
+        run: pnpm --filter @dealdrop/extension build:prod
+
+      - name: QA – extension locales
+        run: pnpm check:extension-locales
+
+      - name: Package Extension
+        run: cd apps/extension && zip -r ../../thriftshop-extension.zip dist/
+
+      - name: Publish to Chrome Web Store
+        uses: mnao305/chrome-extension-upload@v5.0.0
+        with:
+          file-path: thriftshop-extension.zip
+          extension-id: ${{ secrets.CHROME_EXTENSION_ID }}
+          client-id: ${{ secrets.CHROME_CLIENT_ID }}
+          client-secret: ${{ secrets.CHROME_CLIENT_SECRET }}
+          refresh-token: ${{ secrets.CHROME_REFRESH_TOKEN }}
+          publish: true
+
+  # ============================================
+  # BUILD MOBILE (Manual trigger - DISABLED until Jan 2025)
+  # ============================================
+  build-mobile:
+    name: Build Mobile Apps
+    runs-on: ubuntu-latest
+    needs: lint
+    if: github.event.inputs.build_mobile == 'true'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v2
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: "pnpm"
+
+      - name: Setup EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build shared packages
+        run: pnpm --filter @dealdrop/shared build
+
+      - name: Build Android APK
+        working-directory: apps/mobile
+        run: eas build --platform android --profile preview --non-interactive
+
+      - name: Build iOS (non-blocking)
+        working-directory: apps/mobile
+        run: eas build --platform ios --profile preview --non-interactive --no-wait
