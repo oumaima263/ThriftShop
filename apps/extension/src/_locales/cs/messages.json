@@ -1,96 +1,9 @@
 {
-  "common_appName": {
-    "message": "ThriftShop"
+  "autofill_apply_best": {
+    "message": "Apply Best Code"
   },
-  "common_tagline": {
-    "message": "Šetřete chytře, pokaždé!"
-  },
-  "common_taglineShort": {
-    "message": "Automatické slevy při nákupu"
-  },
-  "common_loading": {
-    "message": "Načítání..."
-  },
-  "common_error": {
-    "message": "Chyba"
-  },
-  "common_success": {
-    "message": "Úspěch"
-  },
-  "common_cancel": {
-    "message": "Zrušit"
-  },
-  "common_save": {
-    "message": "Uložit"
-  },
-  "common_search": {
-    "message": "Hledat"
-  },
-  "common_free": {
-    "message": "Zdarma"
-  },
-  "tabs_home": {
-    "message": "Domů"
-  },
-  "tabs_stores": {
-    "message": "Obchody"
-  },
-  "tabs_search": {
-    "message": "Hledat"
-  },
-  "tabs_favorites": {
-    "message": "Oblíbené"
-  },
-  "tabs_profile": {
-    "message": "Profil"
-  },
-  "home_greeting": {
-    "message": "Ahoj!"
-  },
-  "home_subtitle": {
-    "message": "Najděte nejlepší slevové kódy"
-  },
-  "home_featured": {
-    "message": "Doporučené kódy"
-  },
-  "home_trending": {
-    "message": "Populární"
-  },
-  "home_recent": {
-    "message": "Nedávno použité"
-  },
-  "coupons_code": {
-    "message": "Kód"
-  },
-  "coupons_discount": {
-    "message": "Sleva"
-  },
-  "coupons_success_rate": {
-    "message": "Úspěšnost"
-  },
-  "coupons_expires": {
-    "message": "Vyprší"
-  },
-  "coupons_copy": {
-    "message": "Kopírovat"
-  },
-  "coupons_copied": {
-    "message": "Zkopírováno!"
-  },
-  "coupons_apply": {
-    "message": "Použít"
-  },
-  "coupons_percentage_off": {
-    "message": "$VALUE$% sleva"
-  },
-  "coupons_amount_off": {
-    "message": "$VALUE$€ sleva"
-  },
-  "coupons_free_shipping": {
-    "message": "Doprava zdarma"
-  },
-  "autofill_title": {
-    "message": "Automatické vyplňování"
+  "autofill_disabled": {
+    "message": "Automatické vyplňování vypnuto"
   },
   "autofill_enable": {
     "message": "Povolit automatické vyplňování"
@@ -98,11 +11,206 @@
   "autofill_enabled": {
     "message": "Automatické vyplňování aktivní"
   },
-  "autofill_disabled": {
-    "message": "Automatické vyplňování vypnuto"
+  "autofill_instructions": {
+    "message": "To enable auto-fill:\n1. Tap 'Enable Auto-Fill'\n2. Find 'ThriftShop' in the list\n3. Toggle it ON\n4. Tap 'Allow' to confirm"
   },
   "autofill_privacy": {
     "message": "ThriftShop přistupuje pouze k polím slevových kódů. Nikdy k vašim heslům nebo bankovním údajům."
+  },
+  "autofill_select_coupon": {
+    "message": "Select a coupon"
+  },
+  "autofill_title": {
+    "message": "Automatické vyplňování"
+  },
+  "common_appName": {
+    "message": "ThriftShop"
+  },
+  "common_cancel": {
+    "message": "Zrušit"
+  },
+  "common_codes": {
+    "message": "codes"
+  },
+  "common_copied": {
+    "message": "Copied!"
+  },
+  "common_copy": {
+    "message": "Copy"
+  },
+  "common_error": {
+    "message": "Chyba"
+  },
+  "common_free": {
+    "message": "Zdarma"
+  },
+  "common_loading": {
+    "message": "Načítání..."
+  },
+  "common_retry": {
+    "message": "Retry"
+  },
+  "common_save": {
+    "message": "Uložit"
+  },
+  "common_search": {
+    "message": "Hledat"
+  },
+  "common_seeAll": {
+    "message": "See all"
+  },
+  "common_success": {
+    "message": "Úspěch"
+  },
+  "common_successRate": {
+    "message": "success"
+  },
+  "common_tagline": {
+    "message": "Šetřete chytře, pokaždé!"
+  },
+  "common_taglineShort": {
+    "message": "Automatické slevy při nákupu"
+  },
+  "common_uses": {
+    "message": "uses"
+  },
+  "coupons_amount_off": {
+    "message": "$VALUE$€ sleva"
+  },
+  "coupons_apply": {
+    "message": "Použít"
+  },
+  "coupons_code": {
+    "message": "Kód"
+  },
+  "coupons_copied": {
+    "message": "Zkopírováno!"
+  },
+  "coupons_copy": {
+    "message": "Kopírovat"
+  },
+  "coupons_discount": {
+    "message": "Sleva"
+  },
+  "coupons_exclusive": {
+    "message": "Exclusive"
+  },
+  "coupons_expired": {
+    "message": "Expired"
+  },
+  "coupons_expires": {
+    "message": "Vyprší"
+  },
+  "coupons_free_shipping": {
+    "message": "Doprava zdarma"
+  },
+  "coupons_percentage_off": {
+    "message": "$VALUE$% sleva"
+  },
+  "coupons_success_rate": {
+    "message": "Úspěšnost"
+  },
+  "coupons_verified": {
+    "message": "Verified"
+  },
+  "extDescription": {
+    "message": "Šetřete chytře, pokaždé!"
+  },
+  "extName": {
+    "message": "ThriftShop - Auto Promo Codes"
+  },
+  "favorites_emptySubtitle": {
+    "message": "Save your favorite stores to quickly access their codes"
+  },
+  "favorites_emptyTitle": {
+    "message": "No favorites yet"
+  },
+  "feedback_no": {
+    "message": "No, it failed"
+  },
+  "feedback_thanks": {
+    "message": "Thanks for your feedback!"
+  },
+  "feedback_title": {
+    "message": "Did this code work?"
+  },
+  "feedback_yes": {
+    "message": "Yes, it worked!"
+  },
+  "home_categories": {
+    "message": "Categories"
+  },
+  "home_codesUsed": {
+    "message": "Codes Used"
+  },
+  "home_featured": {
+    "message": "Doporučené kódy"
+  },
+  "home_featuredCodes": {
+    "message": "Featured Codes"
+  },
+  "home_greeting": {
+    "message": "Ahoj!"
+  },
+  "home_recent": {
+    "message": "Nedávno použité"
+  },
+  "home_saved": {
+    "message": "Total Saved"
+  },
+  "home_subtitle": {
+    "message": "Najděte nejlepší slevové kódy"
+  },
+  "home_trending": {
+    "message": "Populární"
+  },
+  "home_welcome": {
+    "message": "Hello! 👋"
+  },
+  "profile_about": {
+    "message": "About ThriftShop"
+  },
+  "profile_codesUsed": {
+    "message": "Codes Used"
+  },
+  "profile_help": {
+    "message": "Help & Support"
+  },
+  "profile_language": {
+    "message": "Language"
+  },
+  "profile_notifications": {
+    "message": "Notifications"
+  },
+  "profile_privacy": {
+    "message": "Privacy Policy"
+  },
+  "profile_settings": {
+    "message": "Settings"
+  },
+  "profile_terms": {
+    "message": "Terms of Service"
+  },
+  "profile_tier": {
+    "message": "Tier"
+  },
+  "profile_totalSaved": {
+    "message": "Total Saved"
+  },
+  "profile_version": {
+    "message": "Version"
+  },
+  "search_emptySubtitle": {
+    "message": "Find promo codes for your favorite stores"
+  },
+  "search_emptyTitle": {
+    "message": "Search for deals"
+  },
+  "search_placeholder": {
+    "message": "Search stores or codes..."
+  },
+  "settings_about": {
+    "message": "O aplikaci"
   },
   "settings_language": {
     "message": "Jazyk"
@@ -113,13 +221,19 @@
   "settings_privacy": {
     "message": "Soukromí"
   },
-  "settings_about": {
-    "message": "O aplikaci"
+  "tabs_favorites": {
+    "message": "Oblíbené"
   },
-  "extName": {
-    "message": "ThriftShop - Auto Promo Codes"
+  "tabs_home": {
+    "message": "Domů"
   },
-  "extDescription": {
-    "message": "Šetřete chytře, pokaždé!"
+  "tabs_profile": {
+    "message": "Profil"
+  },
+  "tabs_search": {
+    "message": "Hledat"
+  },
+  "tabs_stores": {
+    "message": "Obchody"
   }
 }

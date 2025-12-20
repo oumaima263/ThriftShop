@@ -1,96 +1,9 @@
 {
-  "common_appName": {
-    "message": "ThriftShop"
+  "autofill_apply_best": {
+    "message": "Apply Best Code"
   },
-  "common_tagline": {
-    "message": "Slim besparen, elke keer!"
-  },
-  "common_taglineShort": {
-    "message": "Kortingen automatisch toegepast"
-  },
-  "common_loading": {
-    "message": "Laden..."
-  },
-  "common_error": {
-    "message": "Fout"
-  },
-  "common_success": {
-    "message": "Succes"
-  },
-  "common_cancel": {
-    "message": "Annuleren"
-  },
-  "common_save": {
-    "message": "Opslaan"
-  },
-  "common_search": {
-    "message": "Zoeken"
-  },
-  "common_free": {
-    "message": "Gratis"
-  },
-  "tabs_home": {
-    "message": "Home"
-  },
-  "tabs_stores": {
-    "message": "Winkels"
-  },
-  "tabs_search": {
-    "message": "Zoeken"
-  },
-  "tabs_favorites": {
-    "message": "Favorieten"
-  },
-  "tabs_profile": {
-    "message": "Profiel"
-  },
-  "home_greeting": {
-    "message": "Hallo!"
-  },
-  "home_subtitle": {
-    "message": "Vind de beste kortingscodes"
-  },
-  "home_featured": {
-    "message": "Uitgelichte codes"
-  },
-  "home_trending": {
-    "message": "Trending"
-  },
-  "home_recent": {
-    "message": "Recent gebruikt"
-  },
-  "coupons_code": {
-    "message": "Code"
-  },
-  "coupons_discount": {
-    "message": "Korting"
-  },
-  "coupons_success_rate": {
-    "message": "Slagingspercentage"
-  },
-  "coupons_expires": {
-    "message": "Verloopt op"
-  },
-  "coupons_copy": {
-    "message": "Kopiëren"
-  },
-  "coupons_copied": {
-    "message": "Gekopieerd!"
-  },
-  "coupons_apply": {
-    "message": "Toepassen"
-  },
-  "coupons_percentage_off": {
-    "message": "$VALUE$% korting"
-  },
-  "coupons_amount_off": {
-    "message": "€$VALUE$ korting"
-  },
-  "coupons_free_shipping": {
-    "message": "Gratis verzending"
-  },
-  "autofill_title": {
-    "message": "Automatisch invullen"
+  "autofill_disabled": {
+    "message": "Automatisch invullen uitgeschakeld"
   },
   "autofill_enable": {
     "message": "Automatisch invullen activeren"
@@ -98,11 +11,206 @@
   "autofill_enabled": {
     "message": "Automatisch invullen actief"
   },
-  "autofill_disabled": {
-    "message": "Automatisch invullen uitgeschakeld"
+  "autofill_instructions": {
+    "message": "To enable auto-fill:\n1. Tap 'Enable Auto-Fill'\n2. Find 'ThriftShop' in the list\n3. Toggle it ON\n4. Tap 'Allow' to confirm"
   },
   "autofill_privacy": {
     "message": "ThriftShop heeft alleen toegang tot kortingscode velden. Nooit tot je wachtwoorden of bankgegevens."
+  },
+  "autofill_select_coupon": {
+    "message": "Select a coupon"
+  },
+  "autofill_title": {
+    "message": "Automatisch invullen"
+  },
+  "common_appName": {
+    "message": "ThriftShop"
+  },
+  "common_cancel": {
+    "message": "Annuleren"
+  },
+  "common_codes": {
+    "message": "codes"
+  },
+  "common_copied": {
+    "message": "Copied!"
+  },
+  "common_copy": {
+    "message": "Copy"
+  },
+  "common_error": {
+    "message": "Fout"
+  },
+  "common_free": {
+    "message": "Gratis"
+  },
+  "common_loading": {
+    "message": "Laden..."
+  },
+  "common_retry": {
+    "message": "Retry"
+  },
+  "common_save": {
+    "message": "Opslaan"
+  },
+  "common_search": {
+    "message": "Zoeken"
+  },
+  "common_seeAll": {
+    "message": "See all"
+  },
+  "common_success": {
+    "message": "Succes"
+  },
+  "common_successRate": {
+    "message": "success"
+  },
+  "common_tagline": {
+    "message": "Slim besparen, elke keer!"
+  },
+  "common_taglineShort": {
+    "message": "Kortingen automatisch toegepast"
+  },
+  "common_uses": {
+    "message": "uses"
+  },
+  "coupons_amount_off": {
+    "message": "€$VALUE$ korting"
+  },
+  "coupons_apply": {
+    "message": "Toepassen"
+  },
+  "coupons_code": {
+    "message": "Code"
+  },
+  "coupons_copied": {
+    "message": "Gekopieerd!"
+  },
+  "coupons_copy": {
+    "message": "Kopiëren"
+  },
+  "coupons_discount": {
+    "message": "Korting"
+  },
+  "coupons_exclusive": {
+    "message": "Exclusive"
+  },
+  "coupons_expired": {
+    "message": "Expired"
+  },
+  "coupons_expires": {
+    "message": "Verloopt op"
+  },
+  "coupons_free_shipping": {
+    "message": "Gratis verzending"
+  },
+  "coupons_percentage_off": {
+    "message": "$VALUE$% korting"
+  },
+  "coupons_success_rate": {
+    "message": "Slagingspercentage"
+  },
+  "coupons_verified": {
+    "message": "Verified"
+  },
+  "extDescription": {
+    "message": "Slim besparen, elke keer!"
+  },
+  "extName": {
+    "message": "ThriftShop - Auto Promo Codes"
+  },
+  "favorites_emptySubtitle": {
+    "message": "Save your favorite stores to quickly access their codes"
+  },
+  "favorites_emptyTitle": {
+    "message": "No favorites yet"
+  },
+  "feedback_no": {
+    "message": "No, it failed"
+  },
+  "feedback_thanks": {
+    "message": "Thanks for your feedback!"
+  },
+  "feedback_title": {
+    "message": "Did this code work?"
+  },
+  "feedback_yes": {
+    "message": "Yes, it worked!"
+  },
+  "home_categories": {
+    "message": "Categories"
+  },
+  "home_codesUsed": {
+    "message": "Codes Used"
+  },
+  "home_featured": {
+    "message": "Uitgelichte codes"
+  },
+  "home_featuredCodes": {
+    "message": "Featured Codes"
+  },
+  "home_greeting": {
+    "message": "Hallo!"
+  },
+  "home_recent": {
+    "message": "Recent gebruikt"
+  },
+  "home_saved": {
+    "message": "Total Saved"
+  },
+  "home_subtitle": {
+    "message": "Vind de beste kortingscodes"
+  },
+  "home_trending": {
+    "message": "Trending"
+  },
+  "home_welcome": {
+    "message": "Hello! 👋"
+  },
+  "profile_about": {
+    "message": "About ThriftShop"
+  },
+  "profile_codesUsed": {
+    "message": "Codes Used"
+  },
+  "profile_help": {
+    "message": "Help & Support"
+  },
+  "profile_language": {
+    "message": "Language"
+  },
+  "profile_notifications": {
+    "message": "Notifications"
+  },
+  "profile_privacy": {
+    "message": "Privacy Policy"
+  },
+  "profile_settings": {
+    "message": "Settings"
+  },
+  "profile_terms": {
+    "message": "Terms of Service"
+  },
+  "profile_tier": {
+    "message": "Tier"
+  },
+  "profile_totalSaved": {
+    "message": "Total Saved"
+  },
+  "profile_version": {
+    "message": "Version"
+  },
+  "search_emptySubtitle": {
+    "message": "Find promo codes for your favorite stores"
+  },
+  "search_emptyTitle": {
+    "message": "Search for deals"
+  },
+  "search_placeholder": {
+    "message": "Search stores or codes..."
+  },
+  "settings_about": {
+    "message": "Over"
   },
   "settings_language": {
     "message": "Taal"
@@ -113,13 +221,19 @@
   "settings_privacy": {
     "message": "Privacy"
   },
-  "settings_about": {
-    "message": "Over"
+  "tabs_favorites": {
+    "message": "Favorieten"
   },
-  "extName": {
-    "message": "ThriftShop - Auto Promo Codes"
+  "tabs_home": {
+    "message": "Home"
   },
-  "extDescription": {
-    "message": "Slim besparen, elke keer!"
+  "tabs_profile": {
+    "message": "Profiel"
+  },
+  "tabs_search": {
+    "message": "Zoeken"
+  },
+  "tabs_stores": {
+    "message": "Winkels"
   }
 }

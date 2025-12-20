@@ -1,96 +1,9 @@
 {
-  "common_appName": {
-    "message": "ThriftShop"
+  "autofill_apply_best": {
+    "message": "Apply Best Code"
   },
-  "common_tagline": {
-    "message": "Poupe de forma inteligente!"
-  },
-  "common_taglineShort": {
-    "message": "Descontos automáticos, sempre"
-  },
-  "common_loading": {
-    "message": "Carregando..."
-  },
-  "common_error": {
-    "message": "Erro"
-  },
-  "common_success": {
-    "message": "Sucesso"
-  },
-  "common_cancel": {
-    "message": "Cancelar"
-  },
-  "common_save": {
-    "message": "Guardar"
-  },
-  "common_search": {
-    "message": "Pesquisar"
-  },
-  "common_free": {
-    "message": "Grátis"
-  },
-  "tabs_home": {
-    "message": "Início"
-  },
-  "tabs_stores": {
-    "message": "Lojas"
-  },
-  "tabs_search": {
-    "message": "Pesquisar"
-  },
-  "tabs_favorites": {
-    "message": "Favoritos"
-  },
-  "tabs_profile": {
-    "message": "Perfil"
-  },
-  "home_greeting": {
-    "message": "Olá!"
-  },
-  "home_subtitle": {
-    "message": "Encontre os melhores códigos promocionais"
-  },
-  "home_featured": {
-    "message": "Códigos em destaque"
-  },
-  "home_trending": {
-    "message": "Em alta"
-  },
-  "home_recent": {
-    "message": "Usados recentemente"
-  },
-  "coupons_code": {
-    "message": "Código"
-  },
-  "coupons_discount": {
-    "message": "Desconto"
-  },
-  "coupons_success_rate": {
-    "message": "Taxa de sucesso"
-  },
-  "coupons_expires": {
-    "message": "Expira em"
-  },
-  "coupons_copy": {
-    "message": "Copiar"
-  },
-  "coupons_copied": {
-    "message": "Copiado!"
-  },
-  "coupons_apply": {
-    "message": "Aplicar"
-  },
-  "coupons_percentage_off": {
-    "message": "$VALUE$% de desconto"
-  },
-  "coupons_amount_off": {
-    "message": "$VALUE$€ de desconto"
-  },
-  "coupons_free_shipping": {
-    "message": "Envio grátis"
-  },
-  "autofill_title": {
-    "message": "Preenchimento automático"
+  "autofill_disabled": {
+    "message": "Preenchimento automático desativado"
   },
   "autofill_enable": {
     "message": "Ativar preenchimento automático"
@@ -98,11 +11,206 @@
   "autofill_enabled": {
     "message": "Preenchimento automático ativo"
   },
-  "autofill_disabled": {
-    "message": "Preenchimento automático desativado"
+  "autofill_instructions": {
+    "message": "To enable auto-fill:\n1. Tap 'Enable Auto-Fill'\n2. Find 'ThriftShop' in the list\n3. Toggle it ON\n4. Tap 'Allow' to confirm"
   },
   "autofill_privacy": {
     "message": "ThriftShop só acede aos campos de código promocional. Nunca às suas palavras-passe ou dados bancários."
+  },
+  "autofill_select_coupon": {
+    "message": "Select a coupon"
+  },
+  "autofill_title": {
+    "message": "Preenchimento automático"
+  },
+  "common_appName": {
+    "message": "ThriftShop"
+  },
+  "common_cancel": {
+    "message": "Cancelar"
+  },
+  "common_codes": {
+    "message": "codes"
+  },
+  "common_copied": {
+    "message": "Copied!"
+  },
+  "common_copy": {
+    "message": "Copy"
+  },
+  "common_error": {
+    "message": "Erro"
+  },
+  "common_free": {
+    "message": "Grátis"
+  },
+  "common_loading": {
+    "message": "Carregando..."
+  },
+  "common_retry": {
+    "message": "Retry"
+  },
+  "common_save": {
+    "message": "Guardar"
+  },
+  "common_search": {
+    "message": "Pesquisar"
+  },
+  "common_seeAll": {
+    "message": "See all"
+  },
+  "common_success": {
+    "message": "Sucesso"
+  },
+  "common_successRate": {
+    "message": "success"
+  },
+  "common_tagline": {
+    "message": "Poupe de forma inteligente!"
+  },
+  "common_taglineShort": {
+    "message": "Descontos automáticos, sempre"
+  },
+  "common_uses": {
+    "message": "uses"
+  },
+  "coupons_amount_off": {
+    "message": "$VALUE$€ de desconto"
+  },
+  "coupons_apply": {
+    "message": "Aplicar"
+  },
+  "coupons_code": {
+    "message": "Código"
+  },
+  "coupons_copied": {
+    "message": "Copiado!"
+  },
+  "coupons_copy": {
+    "message": "Copiar"
+  },
+  "coupons_discount": {
+    "message": "Desconto"
+  },
+  "coupons_exclusive": {
+    "message": "Exclusive"
+  },
+  "coupons_expired": {
+    "message": "Expired"
+  },
+  "coupons_expires": {
+    "message": "Expira em"
+  },
+  "coupons_free_shipping": {
+    "message": "Envio grátis"
+  },
+  "coupons_percentage_off": {
+    "message": "$VALUE$% de desconto"
+  },
+  "coupons_success_rate": {
+    "message": "Taxa de sucesso"
+  },
+  "coupons_verified": {
+    "message": "Verified"
+  },
+  "extDescription": {
+    "message": "Poupe de forma inteligente!"
+  },
+  "extName": {
+    "message": "ThriftShop - Auto Promo Codes"
+  },
+  "favorites_emptySubtitle": {
+    "message": "Save your favorite stores to quickly access their codes"
+  },
+  "favorites_emptyTitle": {
+    "message": "No favorites yet"
+  },
+  "feedback_no": {
+    "message": "No, it failed"
+  },
+  "feedback_thanks": {
+    "message": "Thanks for your feedback!"
+  },
+  "feedback_title": {
+    "message": "Did this code work?"
+  },
+  "feedback_yes": {
+    "message": "Yes, it worked!"
+  },
+  "home_categories": {
+    "message": "Categories"
+  },
+  "home_codesUsed": {
+    "message": "Codes Used"
+  },
+  "home_featured": {
+    "message": "Códigos em destaque"
+  },
+  "home_featuredCodes": {
+    "message": "Featured Codes"
+  },
+  "home_greeting": {
+    "message": "Olá!"
+  },
+  "home_recent": {
+    "message": "Usados recentemente"
+  },
+  "home_saved": {
+    "message": "Total Saved"
+  },
+  "home_subtitle": {
+    "message": "Encontre os melhores códigos promocionais"
+  },
+  "home_trending": {
+    "message": "Em alta"
+  },
+  "home_welcome": {
+    "message": "Hello! 👋"
+  },
+  "profile_about": {
+    "message": "About ThriftShop"
+  },
+  "profile_codesUsed": {
+    "message": "Codes Used"
+  },
+  "profile_help": {
+    "message": "Help & Support"
+  },
+  "profile_language": {
+    "message": "Language"
+  },
+  "profile_notifications": {
+    "message": "Notifications"
+  },
+  "profile_privacy": {
+    "message": "Privacy Policy"
+  },
+  "profile_settings": {
+    "message": "Settings"
+  },
+  "profile_terms": {
+    "message": "Terms of Service"
+  },
+  "profile_tier": {
+    "message": "Tier"
+  },
+  "profile_totalSaved": {
+    "message": "Total Saved"
+  },
+  "profile_version": {
+    "message": "Version"
+  },
+  "search_emptySubtitle": {
+    "message": "Find promo codes for your favorite stores"
+  },
+  "search_emptyTitle": {
+    "message": "Search for deals"
+  },
+  "search_placeholder": {
+    "message": "Search stores or codes..."
+  },
+  "settings_about": {
+    "message": "Sobre"
   },
   "settings_language": {
     "message": "Idioma"
@@ -113,13 +221,19 @@
   "settings_privacy": {
     "message": "Privacidade"
   },
-  "settings_about": {
-    "message": "Sobre"
+  "tabs_favorites": {
+    "message": "Favoritos"
   },
-  "extName": {
-    "message": "ThriftShop - Auto Promo Codes"
+  "tabs_home": {
+    "message": "Início"
   },
-  "extDescription": {
-    "message": "Poupe de forma inteligente!"
+  "tabs_profile": {
+    "message": "Perfil"
+  },
+  "tabs_search": {
+    "message": "Pesquisar"
+  },
+  "tabs_stores": {
+    "message": "Lojas"
   }
 }

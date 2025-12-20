@@ -1,96 +1,9 @@
 {
-  "common_appName": {
-    "message": "ThriftShop"
+  "autofill_apply_best": {
+    "message": "Apply Best Code"
   },
-  "common_tagline": {
-    "message": "Spara smart, varje gång!"
-  },
-  "common_taglineShort": {
-    "message": "Automatiska rabatter vid kassan"
-  },
-  "common_loading": {
-    "message": "Laddar..."
-  },
-  "common_error": {
-    "message": "Fel"
-  },
-  "common_success": {
-    "message": "Framgång"
-  },
-  "common_cancel": {
-    "message": "Avbryt"
-  },
-  "common_save": {
-    "message": "Spara"
-  },
-  "common_search": {
-    "message": "Sök"
-  },
-  "common_free": {
-    "message": "Gratis"
-  },
-  "tabs_home": {
-    "message": "Hem"
-  },
-  "tabs_stores": {
-    "message": "Butiker"
-  },
-  "tabs_search": {
-    "message": "Sök"
-  },
-  "tabs_favorites": {
-    "message": "Favoriter"
-  },
-  "tabs_profile": {
-    "message": "Profil"
-  },
-  "home_greeting": {
-    "message": "Hej!"
-  },
-  "home_subtitle": {
-    "message": "Hitta de bästa rabattkoderna"
-  },
-  "home_featured": {
-    "message": "Utvalda koder"
-  },
-  "home_trending": {
-    "message": "Trendande"
-  },
-  "home_recent": {
-    "message": "Nyligen använda"
-  },
-  "coupons_code": {
-    "message": "Kod"
-  },
-  "coupons_discount": {
-    "message": "Rabatt"
-  },
-  "coupons_success_rate": {
-    "message": "Framgångsfrekvens"
-  },
-  "coupons_expires": {
-    "message": "Går ut"
-  },
-  "coupons_copy": {
-    "message": "Kopiera"
-  },
-  "coupons_copied": {
-    "message": "Kopierat!"
-  },
-  "coupons_apply": {
-    "message": "Tillämpa"
-  },
-  "coupons_percentage_off": {
-    "message": "$VALUE$% rabatt"
-  },
-  "coupons_amount_off": {
-    "message": "$VALUE$€ rabatt"
-  },
-  "coupons_free_shipping": {
-    "message": "Fri frakt"
-  },
-  "autofill_title": {
-    "message": "Automatisk ifyllning"
+  "autofill_disabled": {
+    "message": "Automatisk ifyllning inaktiverad"
   },
   "autofill_enable": {
     "message": "Aktivera automatisk ifyllning"
@@ -98,11 +11,206 @@
   "autofill_enabled": {
     "message": "Automatisk ifyllning aktiv"
   },
-  "autofill_disabled": {
-    "message": "Automatisk ifyllning inaktiverad"
+  "autofill_instructions": {
+    "message": "To enable auto-fill:\n1. Tap 'Enable Auto-Fill'\n2. Find 'ThriftShop' in the list\n3. Toggle it ON\n4. Tap 'Allow' to confirm"
   },
   "autofill_privacy": {
     "message": "ThriftShop kommer endast åt rabattkodfält. Aldrig dina lösenord eller bankuppgifter."
+  },
+  "autofill_select_coupon": {
+    "message": "Select a coupon"
+  },
+  "autofill_title": {
+    "message": "Automatisk ifyllning"
+  },
+  "common_appName": {
+    "message": "ThriftShop"
+  },
+  "common_cancel": {
+    "message": "Avbryt"
+  },
+  "common_codes": {
+    "message": "codes"
+  },
+  "common_copied": {
+    "message": "Copied!"
+  },
+  "common_copy": {
+    "message": "Copy"
+  },
+  "common_error": {
+    "message": "Fel"
+  },
+  "common_free": {
+    "message": "Gratis"
+  },
+  "common_loading": {
+    "message": "Laddar..."
+  },
+  "common_retry": {
+    "message": "Retry"
+  },
+  "common_save": {
+    "message": "Spara"
+  },
+  "common_search": {
+    "message": "Sök"
+  },
+  "common_seeAll": {
+    "message": "See all"
+  },
+  "common_success": {
+    "message": "Framgång"
+  },
+  "common_successRate": {
+    "message": "success"
+  },
+  "common_tagline": {
+    "message": "Spara smart, varje gång!"
+  },
+  "common_taglineShort": {
+    "message": "Automatiska rabatter vid kassan"
+  },
+  "common_uses": {
+    "message": "uses"
+  },
+  "coupons_amount_off": {
+    "message": "$VALUE$€ rabatt"
+  },
+  "coupons_apply": {
+    "message": "Tillämpa"
+  },
+  "coupons_code": {
+    "message": "Kod"
+  },
+  "coupons_copied": {
+    "message": "Kopierat!"
+  },
+  "coupons_copy": {
+    "message": "Kopiera"
+  },
+  "coupons_discount": {
+    "message": "Rabatt"
+  },
+  "coupons_exclusive": {
+    "message": "Exclusive"
+  },
+  "coupons_expired": {
+    "message": "Expired"
+  },
+  "coupons_expires": {
+    "message": "Går ut"
+  },
+  "coupons_free_shipping": {
+    "message": "Fri frakt"
+  },
+  "coupons_percentage_off": {
+    "message": "$VALUE$% rabatt"
+  },
+  "coupons_success_rate": {
+    "message": "Framgångsfrekvens"
+  },
+  "coupons_verified": {
+    "message": "Verified"
+  },
+  "extDescription": {
+    "message": "Spara smart, varje gång!"
+  },
+  "extName": {
+    "message": "ThriftShop - Auto Promo Codes"
+  },
+  "favorites_emptySubtitle": {
+    "message": "Save your favorite stores to quickly access their codes"
+  },
+  "favorites_emptyTitle": {
+    "message": "No favorites yet"
+  },
+  "feedback_no": {
+    "message": "No, it failed"
+  },
+  "feedback_thanks": {
+    "message": "Thanks for your feedback!"
+  },
+  "feedback_title": {
+    "message": "Did this code work?"
+  },
+  "feedback_yes": {
+    "message": "Yes, it worked!"
+  },
+  "home_categories": {
+    "message": "Categories"
+  },
+  "home_codesUsed": {
+    "message": "Codes Used"
+  },
+  "home_featured": {
+    "message": "Utvalda koder"
+  },
+  "home_featuredCodes": {
+    "message": "Featured Codes"
+  },
+  "home_greeting": {
+    "message": "Hej!"
+  },
+  "home_recent": {
+    "message": "Nyligen använda"
+  },
+  "home_saved": {
+    "message": "Total Saved"
+  },
+  "home_subtitle": {
+    "message": "Hitta de bästa rabattkoderna"
+  },
+  "home_trending": {
+    "message": "Trendande"
+  },
+  "home_welcome": {
+    "message": "Hello! 👋"
+  },
+  "profile_about": {
+    "message": "About ThriftShop"
+  },
+  "profile_codesUsed": {
+    "message": "Codes Used"
+  },
+  "profile_help": {
+    "message": "Help & Support"
+  },
+  "profile_language": {
+    "message": "Language"
+  },
+  "profile_notifications": {
+    "message": "Notifications"
+  },
+  "profile_privacy": {
+    "message": "Privacy Policy"
+  },
+  "profile_settings": {
+    "message": "Settings"
+  },
+  "profile_terms": {
+    "message": "Terms of Service"
+  },
+  "profile_tier": {
+    "message": "Tier"
+  },
+  "profile_totalSaved": {
+    "message": "Total Saved"
+  },
+  "profile_version": {
+    "message": "Version"
+  },
+  "search_emptySubtitle": {
+    "message": "Find promo codes for your favorite stores"
+  },
+  "search_emptyTitle": {
+    "message": "Search for deals"
+  },
+  "search_placeholder": {
+    "message": "Search stores or codes..."
+  },
+  "settings_about": {
+    "message": "Om"
   },
   "settings_language": {
     "message": "Språk"
@@ -113,13 +221,19 @@
   "settings_privacy": {
     "message": "Integritet"
   },
-  "settings_about": {
-    "message": "Om"
+  "tabs_favorites": {
+    "message": "Favoriter"
   },
-  "extName": {
-    "message": "ThriftShop - Auto Promo Codes"
+  "tabs_home": {
+    "message": "Hem"
   },
-  "extDescription": {
-    "message": "Spara smart, varje gång!"
+  "tabs_profile": {
+    "message": "Profil"
+  },
+  "tabs_search": {
+    "message": "Sök"
+  },
+  "tabs_stores": {
+    "message": "Butiker"
   }
 }
