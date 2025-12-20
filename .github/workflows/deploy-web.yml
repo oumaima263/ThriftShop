@@ -134,8 +134,12 @@ jobs:
             # Install dependencies (full install needed for monorepo workspace)
             pnpm install
 
-            # Database setup
+            # Build web app on server
             pnpm db:generate
+            pnpm turbo run build --filter @dealdrop/shared --filter @dealdrop/database
+            pnpm turbo run build --filter=@thriftshop/web
+
+            # Database setup
             pnpm db:push
 
             # Run database seed to create admin user and initial data
@@ -146,7 +150,7 @@ jobs:
             pm2 reload ecosystem.config.js --only thriftshop-web || pm2 start ecosystem.config.js --only thriftshop-web
             pm2 save
 
-            # Reload nginx if available
-            sudo systemctl reload nginx || true
+            # Restart nginx to apply any config changes
+            sudo systemctl restart nginx || true
 
             echo "✅ Web deployment complete!"
