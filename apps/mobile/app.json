@@ -19,8 +19,8 @@
       "supportsTablet": true,
       "bundleIdentifier": "me.thriftshop.app",
       "infoPlist": {
-        "NSCameraUsageDescription": "DealDrop uses the camera to scan QR codes",
-        "NSPhotoLibraryUsageDescription": "DealDrop saves screenshots of your savings"
+        "NSCameraUsageDescription": "ThriftShop uses the camera to scan QR codes",
+        "NSPhotoLibraryUsageDescription": "ThriftShop saves screenshots of your savings"
       }
     },
     "android": {
@@ -30,8 +30,6 @@
       },
       "package": "me.thriftshop.app",
       "versionCode": 3,
-      "compileSdkVersion": 35,
-      "targetSdkVersion": 35,
       "permissions": [
         "android.permission.SYSTEM_ALERT_WINDOW"
       ]

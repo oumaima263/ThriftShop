@@ -1,18 +1,12 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import * as Localization from 'expo-localization';
+import { locales, supportedLocales } from '@dealdrop/i18n';
 
-import en from './locales/en.json';
-import fr from './locales/fr.json';
-import de from './locales/de.json';
-import es from './locales/es.json';
-
-const resources = {
-  en: { translation: en },
-  fr: { translation: fr },
-  de: { translation: de },
-  es: { translation: es },
-};
+// Build resources from shared package
+const resources = Object.fromEntries(
+  supportedLocales.map(locale => [locale, { translation: locales[locale] }])
+);
 
 i18n
   .use(initReactI18next)
@@ -20,34 +14,10 @@ i18n
     resources,
     lng: Localization.locale.split('-')[0],
     fallbackLng: 'en',
+    supportedLngs: supportedLocales,
     interpolation: {
       escapeValue: false,
     },
   });
 
 export default i18n;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
