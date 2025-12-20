@@ -160,6 +160,9 @@ jobs:
 
             # Deploy nginx configuration
             echo "Deploying nginx configuration..."
+            # Remove conflicting configs first
+            sudo rm -f /etc/nginx/sites-enabled/default
+            sudo rm -f /etc/nginx/sites-enabled/thriftshop.me
             sudo cp nginx.conf /etc/nginx/sites-available/thriftshop.me
             sudo ln -sf /etc/nginx/sites-available/thriftshop.me /etc/nginx/sites-enabled/thriftshop.me
             sudo nginx -t || echo "Nginx config test failed - check SSL certificates"
