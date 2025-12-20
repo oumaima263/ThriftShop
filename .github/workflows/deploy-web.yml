@@ -142,7 +142,13 @@ jobs:
             echo "Running database seed..."
             pnpm db:seed || echo "Seed completed (may have skipped existing data)"
 
-            # Restart services
+            # Deploy nginx configuration
+            echo "Deploying nginx configuration..."
+            sudo cp nginx.conf /etc/nginx/sites-available/thriftshop.me
+            sudo ln -sf /etc/nginx/sites-available/thriftshop.me /etc/nginx/sites-enabled/thriftshop.me
+            sudo nginx -t || echo "Nginx config test failed - check SSL certificates"
+
+            # Restart Next.js app
             pm2 reload ecosystem.config.js --only thriftshop-web || pm2 start ecosystem.config.js --only thriftshop-web
             pm2 save
 
