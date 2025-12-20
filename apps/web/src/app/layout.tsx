@@ -6,6 +6,7 @@ import { CookieConsent } from '@/components/CookieConsent';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://thriftshop.me'),
   title: 'ThriftShop - Where Coupons Are King! 🎫',
   description: 'Pop some tags and never miss a discount! Find the best promo codes for European stores. Auto-apply codes at checkout with our browser extension.',
   keywords: 'promo codes, coupons, discount codes, Europe, savings, ThriftShop',
@@ -33,8 +34,8 @@ export const metadata: Metadata = {
     images: ['/og-image.png'],
   },
   icons: {
-    icon: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
+    icon: '/favicon.png',
+    apple: '/icon-192.png',
   },
 };
 
