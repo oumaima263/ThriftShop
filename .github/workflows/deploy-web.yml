@@ -146,7 +146,7 @@ jobs:
             pm2 reload ecosystem.config.js --only thriftshop-web || pm2 start ecosystem.config.js --only thriftshop-web
             pm2 save
 
-            # Reload nginx if available
-            sudo systemctl reload nginx || true
+            # Restart nginx (works whether running or stopped)
+            sudo systemctl restart nginx || sudo systemctl start nginx
 
             echo "✅ Web deployment complete!"
