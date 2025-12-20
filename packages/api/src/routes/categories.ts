@@ -16,8 +16,7 @@ export const categoriesRouter: Router = Router();
 categoriesRouter.get('/', async (req, res, next) => {
   try {
     const categories = await prisma.category.findMany({
-      where: { isActive: true },
-      orderBy: { displayOrder: 'asc' },
+      orderBy: { name: 'asc' },
     });
 
     res.json({
@@ -27,7 +26,7 @@ categoriesRouter.get('/', async (req, res, next) => {
         name: cat.name,
         slug: cat.slug,
         icon: cat.icon,
-        description: cat.description,
+        color: cat.color,
       })),
     });
   } catch (error) {
@@ -41,36 +40,27 @@ categoriesRouter.get('/', async (req, res, next) => {
  */
 categoriesRouter.get('/counts', async (req, res, next) => {
   try {
-    // Get all categories with merchants and their code counts
+    // Get all categories with merchants and their promo code counts
     const categories = await prisma.category.findMany({
-      where: { isActive: true },
       include: {
         merchants: {
+          where: { isActive: true },
           include: {
             _count: {
               select: {
-                codes: {
-                  where: {
-                    isActive: true,
-                    processingStatus: 'PUBLISHED',
-                    OR: [
-                      { validUntil: null },
-                      { validUntil: { gte: new Date() } },
-                    ],
-                  },
-                },
+                promoCodes: true,
               },
             },
           },
         },
       },
-      orderBy: { displayOrder: 'asc' },
+      orderBy: { name: 'asc' },
     });
 
     // Transform to include total code count per category
     const categoriesWithCounts = categories.map(cat => {
       const totalCodes = cat.merchants.reduce((sum, merchant) => {
-        return sum + (merchant._count?.codes || 0);
+        return sum + (merchant._count?.promoCodes || 0);
       }, 0);
 
       return {
@@ -78,15 +68,14 @@ categoriesRouter.get('/counts', async (req, res, next) => {
         name: cat.name,
         slug: cat.slug,
         icon: cat.icon,
-        description: cat.description,
+        color: cat.color,
         codeCount: totalCodes,
         merchantCount: cat.merchants.length,
       };
     });
 
-    // Sort by code count (most codes first), but keep featured at top
+    // Sort by code count (most codes first)
     const sorted = categoriesWithCounts.sort((a, b) => {
-      // Keep original order for now, but could prioritize by code count
       return b.codeCount - a.codeCount;
     });
 
@@ -114,14 +103,13 @@ categoriesRouter.get('/:slug', async (req, res, next) => {
     const category = await prisma.category.findFirst({
       where: { 
         slug,
-        isActive: true,
       },
       include: {
         merchants: {
           where: { isActive: true },
           include: {
             _count: {
-              select: { codes: true },
+              select: { promoCodes: true },
             },
           },
           orderBy: { name: 'asc' },
@@ -143,14 +131,14 @@ categoriesRouter.get('/:slug', async (req, res, next) => {
         name: category.name,
         slug: category.slug,
         icon: category.icon,
-        description: category.description,
+        color: category.color,
         merchants: category.merchants.map(m => ({
           id: m.id,
           name: m.name,
           slug: m.slug,
           domain: m.domain,
           logo: m.logo,
-          codeCount: m._count?.codes || 0,
+          codeCount: m._count?.promoCodes || 0,
         })),
       },
     });
