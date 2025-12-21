@@ -8,6 +8,7 @@ import { Extension } from '@/components/Extension';
 import { MobileApps } from '@/components/MobileApps';
 import { Testimonials } from '@/components/Testimonials';
 import { TrustSection } from '@/components/TrustSection';
+import { InspirationSection } from '@/components/InspirationSection';
 import { FAQ } from '@/components/FAQ';
 import { Footer } from '@/components/Footer';
 
@@ -24,6 +25,7 @@ export default function Home() {
       <MobileApps />
       <Testimonials />
       <TrustSection />
+      <InspirationSection />
       <FAQ />
       <Footer />
     </main>
