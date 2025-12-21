@@ -265,83 +265,44 @@ async function runValidationCycle() {
 }
 
 // ============================================
-// SCHEDULING - AGGRESSIVE MODE (every minute!)
+// SCHEDULING - BALANCED MODE (prevent CPU overload)
 // ============================================
 
-// Run full scraping cycle EVERY MINUTE for fresh codes
-cron.schedule('* * * * *', () => {
-  runScrapingCycle().catch(console.error);
+// Mutex to prevent overlapping cycles
+let isScrapingRunning = false;
+let isValidationRunning = false;
+
+// Run full scraping cycle every 60 MINUTES (CPU-friendly)
+cron.schedule('0 * * * *', async () => {
+  if (isScrapingRunning) {
+    console.log('⏳ Scraping cycle already running, skipping...');
+    return;
+  }
+  isScrapingRunning = true;
+  try {
+    await runScrapingCycle();
+  } finally {
+    isScrapingRunning = false;
+  }
 });
 
-// Run validation EVERY 30 SECONDS to catch expired codes fast
-cron.schedule('*/30 * * * * *', () => {
-  runValidationCycle().catch(console.error);
+// Run validation every 30 MINUTES
+cron.schedule('*/30 * * * *', async () => {
+  if (isValidationRunning) {
+    console.log('⏳ Validation cycle already running, skipping...');
+    return;
+  }
+  isValidationRunning = true;
+  try {
+    await runValidationCycle();
+  } finally {
+    isValidationRunning = false;
+  }
 });
 
-// Run YouTube scraper every 2 minutes
-cron.schedule('*/2 * * * *', async () => {
-  console.log('📺 Running YouTube scraper...');
-  const configs = await prisma.scrapingConfig.findMany({
-    where: { 
-      type: { in: ['YOUTUBE_CHANNEL', 'YOUTUBE_VIDEO', 'YOUTUBE_SEARCH'] },
-      isActive: true,
-    },
-  });
-  // Run in parallel for speed
-  await Promise.allSettled(
-    configs.map(config => scrapers.youtube.scrape(config))
-  );
-});
-
-// Run TikTok scraper every 3 minutes
-cron.schedule('*/3 * * * *', async () => {
-  console.log('🎵 Running TikTok scraper...');
-  const configs = await prisma.scrapingConfig.findMany({
-    where: { 
-      type: { in: ['TIKTOK_PROFILE', 'TIKTOK_HASHTAG'] },
-      isActive: true,
-    },
-  });
-  await Promise.allSettled(
-    configs.map(config => scrapers.tiktok.scrape(config))
-  );
-});
-
-// Run Instagram scraper every 5 minutes
-cron.schedule('*/5 * * * *', async () => {
-  console.log('📸 Running Instagram scraper...');
-  const configs = await prisma.scrapingConfig.findMany({
-    where: { 
-      type: { in: ['INSTAGRAM_PROFILE', 'INSTAGRAM_HASHTAG'] },
-      isActive: true,
-    },
-  });
-  await Promise.allSettled(
-    configs.map(config => scrapers.instagram.scrape(config))
-  );
-});
-
-// Run website scrapers every minute (rotating through sources)
-let websiteScraperIndex = 0;
-cron.schedule('* * * * *', async () => {
-  const configs = await prisma.scrapingConfig.findMany({
-    where: { 
-      type: 'COUPON_SITE',
-      isActive: true,
-    },
-    orderBy: { priority: 'desc' },
-  });
-  
-  // Scrape 10 sites per minute (rotating)
-  const batchSize = 10;
-  const batch = configs.slice(websiteScraperIndex, websiteScraperIndex + batchSize);
-  websiteScraperIndex = (websiteScraperIndex + batchSize) % configs.length;
-  
-  console.log(`🌐 Scraping ${batch.length} websites (batch ${Math.floor(websiteScraperIndex / batchSize)})`);
-  await Promise.allSettled(
-    batch.map(config => scrapers.websites.scrape(config))
-  );
-});
+// Note: Other scrapers are called by runScrapingCycle via configs
+// Removed duplicate YouTube/TikTok/Instagram/Website schedulers
+// This prevents overlapping and CPU overload
 
 // ============================================
 // STARTUP
@@ -349,17 +310,13 @@ cron.schedule('* * * * *', async () => {
 
 async function main() {
   console.log(`
-🕷️  ThriftShop Scraper Service - AGGRESSIVE MODE
+🕷️  ThriftShop Scraper Service - BALANCED MODE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 📅 Started at: ${new Date().toISOString()}
-⏰ Full Scraping:   EVERY MINUTE ⚡
-🔍 Validation:      Every 30 seconds
-🌐 Websites:        Every minute (10 sites/batch)
-📺 YouTube:         Every 2 minutes
-🎵 TikTok:          Every 3 minutes
-📸 Instagram:       Every 5 minutes
+⏰ Full Scraping:   Every 60 minutes (with mutex)
+🔍 Validation:      Every 30 minutes (with mutex)
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-🎯 Target: ZERO expired codes! Fresh codes only!
+🎯 CPU-friendly: No overlapping cycles!
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   `);
 
