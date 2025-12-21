@@ -32,12 +32,12 @@ export function Footer() {
 
           {/* Links */}
           <div>
-            <h4 className="font-semibold mb-4">Explore</h4>
+            <h4 className="font-semibold mb-4">Explorer</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/stores" className="text-gray-500 hover:text-white transition">All Stores</Link></li>
-              <li><Link href="/categories" className="text-gray-500 hover:text-white transition">Categories</Link></li>
-              <li><Link href="/trending" className="text-gray-500 hover:text-white transition">Trending Codes</Link></li>
-              <li><Link href="/new" className="text-gray-500 hover:text-white transition">New Codes</Link></li>
+              <li><Link href="/codes" className="text-gray-500 hover:text-white transition">Tous les codes</Link></li>
+              <li><Link href="/stores" className="text-gray-500 hover:text-white transition">Boutiques</Link></li>
+              <li><Link href="/categories" className="text-gray-500 hover:text-white transition">Catégories</Link></li>
+              <li><Link href="/submit" className="text-gray-500 hover:text-white transition">Soumettre un code</Link></li>
             </ul>
           </div>
 
@@ -52,13 +52,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4">Legal</h4>
+            <h4 className="font-semibold mb-4">Légal</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/terms" className="text-gray-500 hover:text-white transition">Terms of Service</Link></li>
-              <li><Link href="/privacy" className="text-gray-500 hover:text-white transition">Privacy Policy</Link></li>
-              <li><Link href="/cookies" className="text-gray-500 hover:text-white transition">Cookie Policy</Link></li>
-              <li><Link href="/transparency" className="text-gray-500 hover:text-white transition">Transparency</Link></li>
-              <li><Link href="/contact" className="text-gray-500 hover:text-white transition">Contact</Link></li>
+              <li><Link href="/terms" className="text-gray-500 hover:text-white transition">CGU</Link></li>
+              <li><Link href="/privacy" className="text-gray-500 hover:text-white transition">Confidentialité</Link></li>
+              <li><Link href="/cookies" className="text-gray-500 hover:text-white transition">Cookies</Link></li>
+              <li><Link href="/transparency" className="text-gray-500 hover:text-white transition">Transparence</Link></li>
+              <li><a href="mailto:contact@qalamsoftware.fr" className="text-gray-500 hover:text-white transition">Contact</a></li>
             </ul>
           </div>
         </div>

@@ -18,7 +18,7 @@ const FAQ_DATA: FAQItem[] = [
   },
   {
     question: 'L\'extension lit-elle mes données personnelles?',
-    answer: 'Non! L\'extension ne lit QUE les champs identifiés comme "code promo". Nous n\'accédons jamais à vos mots de passe, informations bancaires, emails, ou autres données personnelles. Notre code est open source et vérifiable.',
+    answer: 'Non! L\'extension ne lit QUE les champs identifiés comme "code promo". Nous n\'accédons jamais à vos mots de passe, informations bancaires, emails, ou autres données personnelles. Notre fonctionnement est transparent et vérifiable.',
   },
   {
     question: 'L\'app mobile a-t-elle besoin de permissions spéciales?',
@@ -34,7 +34,7 @@ const FAQ_DATA: FAQItem[] = [
   },
   {
     question: 'Comment puis-je soumettre un code promo?',
-    answer: 'Vous pouvez soumettre un code via notre site web ou l\'application mobile. Les codes soumis par la communauté sont vérifiés avant d\'être publiés. Si votre code est validé et utilisé, vous pouvez gagner des points de récompense!',
+    answer: 'Vous pouvez soumettre un code via notre site web ou l\'application mobile. Les codes soumis par la communauté sont vérifiés avant d\'être publiés. Nous acceptons notamment les codes de créateurs de contenu!',
   },
   {
     question: 'Quelle est la différence avec Honey ou Capital One Shopping?',
@@ -94,7 +94,7 @@ export function FAQ() {
         <div className="mt-12 text-center">
           <p className="text-gray-400 mb-4">Vous avez d'autres questions?</p>
           <a
-            href="mailto:hello@thriftshop.me"
+            href="mailto:contact@qalamsoftware.fr"
             className="inline-flex items-center gap-2 bg-brand-purple hover:bg-brand-purple/90 text-white font-semibold px-6 py-3 rounded-xl transition"
           >
             <span>Contactez-nous</span>

@@ -86,7 +86,7 @@ export function TrustSection() {
         {/* Our business model */}
         <div className="bg-dark-surface border border-dark-border rounded-2xl p-8 max-w-4xl mx-auto">
           <h3 className="text-2xl font-bold mb-6 text-center">
-            💰 Comment ThriftShop gagne de l'argent?
+            💰 Comment ThriftShop fonctionne?
           </h3>
           <div className="grid md:grid-cols-3 gap-6 text-center">
             <div>
@@ -101,22 +101,22 @@ export function TrustSection() {
             </div>
             <div>
               <div className="w-16 h-16 bg-brand-purple/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-3xl">📊</span>
+                <span className="text-3xl">🎮</span>
               </div>
-              <h4 className="font-semibold mb-2">Données agrégées</h4>
+              <h4 className="font-semibold mb-2">Soutien aux créateurs</h4>
               <p className="text-sm text-gray-400">
-                Nous partageons des tendances anonymisées avec les marchands (ex: "20% des codes 
-                échouent sur votre site").
+                Nous proposons aussi les codes promos de créateurs de contenu (gaming, lifestyle...) 
+                sur lesquels nous ne gagnons rien!
               </p>
             </div>
             <div>
               <div className="w-16 h-16 bg-brand-purple/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-3xl">⭐</span>
+                <span className="text-3xl">👁️</span>
               </div>
-              <h4 className="font-semibold mb-2">Premium (bientôt)</h4>
+              <h4 className="font-semibold mb-2">Code vérifiable</h4>
               <p className="text-sm text-gray-400">
-                Une version Pro avec des codes exclusifs et des alertes personnalisées. 
-                La version gratuite restera toujours gratuite!
+                Notre modèle économique est transparent. 
+                Nous affichons clairement quand un lien est affilié.
               </p>
             </div>
           </div>
