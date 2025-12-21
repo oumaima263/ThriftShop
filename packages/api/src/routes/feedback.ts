@@ -117,6 +117,103 @@ feedbackRouter.post('/', async (req, res, next) => {
 });
 
 /**
+ * POST /api/feedback/quick
+ * Quick feedback from extension/mobile (supports anonymous, includes domain/error tracking)
+ * Used by extension and mobile apps to report code success/failure
+ */
+feedbackRouter.post('/quick', async (req, res, next) => {
+  try {
+    const {
+      codeId,
+      worked,
+      domain,
+      country,
+      errorMessage,
+      platform,  // 'EXTENSION', 'MOBILE_IOS', 'MOBILE_ANDROID'
+      appVersion,
+    } = req.body;
+
+    const userAgent = req.headers['user-agent'] as string | undefined;
+    const userId = req.headers['x-user-id'] as string | undefined;
+
+    // Validate code exists
+    const code = await prisma.promoCode.findUnique({
+      where: { id: codeId },
+    });
+
+    if (!code) {
+      return res.status(404).json({
+        success: false,
+        error: 'Code not found',
+      });
+    }
+
+    // Create feedback (anonymous allowed)
+    const feedback = await prisma.codeFeedback.create({
+      data: {
+        promoCodeId: codeId,
+        userId: userId || null,
+        feedbackType: worked ? 'WORKED' : 'DID_NOT_WORK',
+        worked,
+        domain,
+        country,
+        errorMessage,
+        platform: platform || 'EXTENSION',
+        appVersion,
+        userAgent,
+      },
+    });
+
+    // Update success rate
+    const allFeedback = await prisma.codeFeedback.findMany({
+      where: { promoCodeId: codeId },
+      select: { worked: true },
+    });
+
+    const workedCount = allFeedback.filter((f: { worked: boolean }) => f.worked).length;
+    const successRate = allFeedback.length > 0 
+      ? workedCount / allFeedback.length 
+      : 0;
+
+    await prisma.promoCode.update({
+      where: { id: codeId },
+      data: {
+        successRate,
+        successCount: workedCount,
+        failCount: allFeedback.length - workedCount,
+        usageCount: { increment: 1 },
+      },
+    });
+
+    // If failed on specific domain, log for analysis
+    if (!worked && domain) {
+      const domainFailures = await prisma.codeFeedback.count({
+        where: { promoCodeId: codeId, domain, worked: false },
+      });
+      
+      if (domainFailures >= 3) {
+        // Log for admin review - potential geo-restriction
+        await prisma.errorLog.create({
+          data: {
+            errorType: 'CODE_DOMAIN_FAILURE',
+            message: `Code consistently fails on ${domain}`,
+            details: { codeId, domain, failures: domainFailures, errorMessage },
+            severity: 'INFO',
+          },
+        });
+      }
+    }
+
+    res.json({
+      success: true,
+      data: { feedbackId: feedback.id },
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+/**
  * GET /api/feedback/code/:codeId
  * Get all public feedback for a code
  */

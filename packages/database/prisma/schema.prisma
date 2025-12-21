@@ -194,7 +194,8 @@ model PromoCode {
   excludedCategories   String[]
   
   // Geographic restrictions
-  applicableCountries  String[]  // Empty = all countries
+  applicableCountries  String[]  // ["CH", "FR", "DE"] - empty = all
+  applicableDomains    String[]  // ["zalando.ch", "zalando.fr"] - specific TLDs
   excludedCountries    String[]
   
   // User restrictions
@@ -354,8 +355,8 @@ model CodeFeedback {
   id              String    @id @default(cuid())
   promoCode       PromoCode @relation(fields: [promoCodeId], references: [id], onDelete: Cascade)
   promoCodeId     String
-  user            User      @relation(fields: [userId], references: [id])
-  userId          String
+  user            User?     @relation(fields: [userId], references: [id])
+  userId          String?   // Optional - can be anonymous from extension/mobile
   
   // Feedback type
   feedbackType    FeedbackType
@@ -364,11 +365,18 @@ model CodeFeedback {
   worked          Boolean
   discountReceived Float?
   comment         String?
+  errorMessage    String?   // Error message from extension/mobile
   
   // Context
+  domain          String?   // Domain where code was tested (e.g., zalando.de)
   orderValue      Float?
   productCategory String?
-  country         String?
+  country         String?   // User's country (detected or explicit)
+  
+  // Source tracking
+  platform        String?   // 'WEB', 'EXTENSION', 'MOBILE_IOS', 'MOBILE_ANDROID'
+  appVersion      String?   // Extension/app version
+  userAgent       String?
   
   // Helpfulness voting
   helpfulCount    Int       @default(0)
@@ -378,6 +386,8 @@ model CodeFeedback {
 
   @@index([promoCodeId])
   @@index([userId])
+  @@index([domain])
+  @@index([createdAt])
 }
 
 enum FeedbackType {
