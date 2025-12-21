@@ -38,10 +38,12 @@ export function FeaturedCodes() {
           // Sort: exclusive + high success rate first
           const sorted = codesArray.sort((a: FeaturedCode, b: FeaturedCode) => {
             // Exclusive codes with high success rate get priority
-            if (a.isExclusive && !b.isExclusive && a.successRate >= 0.7) return -1;
-            if (!a.isExclusive && b.isExclusive && b.successRate >= 0.7) return 1;
+            const aRate = a.successRate ?? 0;
+            const bRate = b.successRate ?? 0;
+            if (a.isExclusive && !b.isExclusive && aRate >= 0.7) return -1;
+            if (!a.isExclusive && b.isExclusive && bRate >= 0.7) return 1;
             // Then sort by success rate
-            if (b.successRate !== a.successRate) return b.successRate - a.successRate;
+            if (bRate !== aRate) return bRate - aRate;
             // Then by quality
             return (b.qualityScore || 0) - (a.qualityScore || 0);
           });
@@ -97,9 +99,10 @@ export function FeaturedCodes() {
     }
   };
 
-  const formatDiscount = (type: string, value: number) => {
-    if (type === 'PERCENTAGE') return `${value}% OFF`;
+  const formatDiscount = (type: string, value: number | undefined) => {
+    if (type === 'PERCENTAGE') return `${value ?? 0}% OFF`;
     if (type === 'FREE_SHIPPING') return 'FREE SHIPPING';
+    if (value == null || value === 0) return 'Code Promo';
     return `€${value} OFF`;
   };
 
@@ -265,21 +268,21 @@ export function FeaturedCodes() {
                     <div className="flex items-center gap-2 mb-1">
                       <span className="text-xs font-semibold text-gray-500 uppercase">Taux de réussite</span>
                       <span className={`text-sm font-bold ${
-                        item.successRate >= 0.8 ? 'text-emerald-600' : 
-                        item.successRate >= 0.6 ? 'text-yellow-600' : 
+                        (item.successRate ?? 0) >= 0.8 ? 'text-emerald-600' : 
+                        (item.successRate ?? 0) >= 0.6 ? 'text-yellow-600' : 
                         'text-gray-500'
                       }`}>
-                        {Math.round(item.successRate * 100)}%
+                        {Math.round((item.successRate ?? 0) * 100)}%
                       </span>
                     </div>
                     <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all ${
-                          item.successRate >= 0.8 ? 'bg-gradient-to-r from-emerald-400 to-emerald-500' :
-                          item.successRate >= 0.6 ? 'bg-gradient-to-r from-yellow-400 to-yellow-500' :
+                          (item.successRate ?? 0) >= 0.8 ? 'bg-gradient-to-r from-emerald-400 to-emerald-500' :
+                          (item.successRate ?? 0) >= 0.6 ? 'bg-gradient-to-r from-yellow-400 to-yellow-500' :
                           'bg-gradient-to-r from-gray-400 to-gray-500'
                         }`}
-                        style={{ width: `${Math.min(item.successRate * 100, 100)}%` }}
+                        style={{ width: `${Math.min((item.successRate ?? 0) * 100, 100)}%` }}
                       />
                     </div>
                   </div>
