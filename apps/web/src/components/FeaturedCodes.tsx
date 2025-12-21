@@ -100,10 +100,35 @@ export function FeaturedCodes() {
   };
 
   const formatDiscount = (type: string, value: number | undefined) => {
-    if (type === 'PERCENTAGE') return `${value ?? 0}% OFF`;
+    if (value == null || value === 0) return null; // Return null to hide
+    if (type === 'PERCENTAGE') return `${value}% OFF`;
     if (type === 'FREE_SHIPPING') return 'FREE SHIPPING';
-    if (value == null || value === 0) return 'Code Promo';
     return `€${value} OFF`;
+  };
+
+  // Logo with fallback
+  const LogoWithFallback = ({ logo, name }: { logo: string; name: string }) => {
+    const [hasError, setHasError] = useState(false);
+    const initials = name.substring(0, 2).toUpperCase();
+    
+    if (hasError || !logo) {
+      return (
+        <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-brand-purple to-brand-pink flex items-center justify-center text-white font-bold text-lg">
+          {initials}
+        </div>
+      );
+    }
+    
+    return (
+      <Image
+        src={logo}
+        alt={name}
+        width={48}
+        height={48}
+        className="rounded-lg object-contain"
+        onError={() => setHasError(true)}
+      />
+    );
   };
 
   return (
@@ -182,9 +207,9 @@ export function FeaturedCodes() {
                     <span>⭐</span> EXCLUSIVE
                   </span>
                 )}
-                {item.successRate >= 0.8 && (
+                {(item.successRate ?? 0) >= 0.8 && (
                   <span className="bg-gradient-to-r from-emerald-400 to-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
-                    {Math.round(item.successRate * 100)}% ✓
+                    {Math.round((item.successRate ?? 0) * 100)}% ✓
                   </span>
                 )}
               </div>
@@ -192,13 +217,7 @@ export function FeaturedCodes() {
               {/* Header */}
               <div className="flex items-center gap-4 mb-6 pt-2">
                 <div className="w-16 h-16 rounded-xl bg-gray-50 p-2 shadow-sm flex-shrink-0">
-                  <Image
-                    src={item.merchant.logo}
-                    alt={item.merchant.name}
-                    width={48}
-                    height={48}
-                    className="rounded-lg object-contain"
-                  />
+                  <LogoWithFallback logo={item.merchant.logo} name={item.merchant.name} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <h3 className="font-bold text-xl text-gray-900 mb-1 truncate">{item.merchant.name}</h3>
@@ -215,9 +234,11 @@ export function FeaturedCodes() {
                   <div className="text-4xl font-mono font-black text-brand-purple mb-2 tracking-wider text-center">
                     {item.code}
                   </div>
-                  <div className="text-2xl font-black text-emerald-600 text-center">
-                    {formatDiscount(item.discountType, item.discountValue)}
-                  </div>
+                  {formatDiscount(item.discountType, item.discountValue) && (
+                    <div className="text-2xl font-black text-emerald-600 text-center">
+                      {formatDiscount(item.discountType, item.discountValue)}
+                    </div>
+                  )}
                 </div>
                 
                 <div className="flex items-center gap-3">

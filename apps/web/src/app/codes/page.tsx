@@ -30,7 +30,7 @@ export default function CodesPage() {
     async function fetchCodes() {
       try {
         setLoading(true);
-        const response = await fetch('/api/codes?limit=100');
+        const response = await fetch('/api/codes?limit=500');
         const data = await response.json();
         
         if (data.success && (data.data?.codes || Array.isArray(data.data))) {
@@ -64,10 +64,36 @@ export default function CodesPage() {
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  const formatDiscount = (type: string, value: number) => {
+  const formatDiscount = (type: string, value: number | undefined) => {
+    if (value == null || value === 0) return null; // Return null to hide
     if (type === 'PERCENTAGE') return `${value}%`;
     if (type === 'FREE_SHIPPING') return 'Free Ship';
     return `${value}€`;
+  };
+
+  // Logo with fallback
+  const LogoWithFallback = ({ logo, name }: { logo: string; name: string }) => {
+    const [hasError, setHasError] = useState(false);
+    const initials = name.substring(0, 2).toUpperCase();
+    
+    if (hasError || !logo) {
+      return (
+        <div className="w-10 h-10 rounded bg-gradient-to-br from-brand-purple to-brand-pink flex items-center justify-center text-white font-bold text-sm">
+          {initials}
+        </div>
+      );
+    }
+    
+    return (
+      <Image
+        src={logo}
+        alt={name}
+        width={40}
+        height={40}
+        className="rounded"
+        onError={() => setHasError(true)}
+      />
+    );
   };
 
   const getExpiresIn = (validUntil?: string): string => {
@@ -157,23 +183,19 @@ export default function CodesPage() {
               {/* Header */}
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-12 h-12 bg-white rounded-lg p-1">
-                  <Image
-                    src={item.merchant.logo}
-                    alt={item.merchant.name}
-                    width={40}
-                    height={40}
-                    className="rounded"
-                  />
+                  <LogoWithFallback logo={item.merchant.logo} name={item.merchant.name} />
                 </div>
                 <div className="flex-1">
                   <h3 className="font-bold text-white">{item.merchant.name}</h3>
-                  <span className="text-xs text-gray-500">{item.category}</span>
+                  {item.category && <span className="text-xs text-gray-500">{item.category}</span>}
                 </div>
-                <div className="text-right">
-                  <div className="text-2xl font-bold text-emerald-400">
-                    {formatDiscount(item.discountType, item.discountValue)}
+                {formatDiscount(item.discountType, item.discountValue) && (
+                  <div className="text-right">
+                    <div className="text-2xl font-bold text-emerald-400">
+                      {formatDiscount(item.discountType, item.discountValue)}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
 
               {/* Code */}
@@ -199,7 +221,9 @@ export default function CodesPage() {
               {/* Footer */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3 text-sm">
-                  <span className="text-emerald-400">{Math.round(item.successRate * 100)}% success</span>
+                  {(item.successRate ?? 0) > 0 && (
+                    <span className="text-emerald-400">{Math.round((item.successRate ?? 0) * 100)}% success</span>
+                  )}
                   <span className="text-amber-500 flex items-center gap-1">
                     <Clock size={14} /> {getExpiresIn(item.validUntil)}
                   </span>
