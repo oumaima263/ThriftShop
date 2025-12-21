@@ -58,7 +58,7 @@ export function Footer() {
               <li><Link href="/privacy" className="text-gray-500 hover:text-white transition">Confidentialité</Link></li>
               <li><Link href="/cookies" className="text-gray-500 hover:text-white transition">Cookies</Link></li>
               <li><Link href="/transparency" className="text-gray-500 hover:text-white transition">Transparence</Link></li>
-              <li><a href="mailto:contact@qalamsoftware.fr" className="text-gray-500 hover:text-white transition">Contact</a></li>
+              <li><Link href="/contact" className="text-gray-500 hover:text-white transition">Contact</Link></li>
             </ul>
           </div>
         </div>
