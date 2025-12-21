@@ -89,7 +89,7 @@ export function Hero() {
             </div>
             <div className="flex items-center gap-2">
               <span className="text-emerald-400">✓</span>
-              Open Source
+              Sans inscription
             </div>
           </div>
         </div>

@@ -72,7 +72,7 @@ export function TrustSection() {
           {[
             { icon: '🇪🇺', title: 'RGPD Compliant', desc: 'Données en Europe' },
             { icon: '🔐', title: 'SSL Encryption', desc: 'Connexion sécurisée' },
-            { icon: '👁️', title: 'Open Source', desc: 'Code vérifiable' },
+            { icon: '👁️', title: 'Transparent', desc: 'Modèle clair' },
             { icon: '🛡️', title: 'No Ads Ever', desc: 'Zéro publicité' },
           ].map((badge, i) => (
             <div key={i} className="bg-dark-surface border border-dark-border rounded-xl p-6 text-center">
