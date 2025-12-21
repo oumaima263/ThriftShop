@@ -71,17 +71,47 @@ export default function CodesPage() {
     return `${value}€`;
   };
 
-  // Logo with fallback
+  // Logo with fallback - tries multiple sources
   const LogoWithFallback = ({ logo, name }: { logo: string; name: string }) => {
     const [hasError, setHasError] = useState(false);
+    const [triedFallback, setTriedFallback] = useState(false);
     const initials = name.substring(0, 2).toUpperCase();
     
-    if (hasError || !logo) {
+    const getDomainFromLogo = (logoUrl: string) => {
+      try {
+        if (logoUrl.includes('clearbit.com')) {
+          const match = logoUrl.match(/clearbit\.com\/([^?]+)/);
+          return match ? match[1] : null;
+        }
+        return null;
+      } catch {
+        return null;
+      }
+    };
+    
+    if ((hasError && triedFallback) || !logo) {
       return (
         <div className="w-10 h-10 rounded bg-gradient-to-br from-brand-purple to-brand-pink flex items-center justify-center text-white font-bold text-sm">
           {initials}
         </div>
       );
+    }
+    
+    if (hasError && !triedFallback) {
+      const domain = getDomainFromLogo(logo);
+      if (domain) {
+        return (
+          <img
+            src={`https://www.google.com/s2/favicons?domain=${domain}&sz=128`}
+            alt={name}
+            width={40}
+            height={40}
+            className="rounded"
+            onError={() => setTriedFallback(true)}
+          />
+        );
+      }
+      setTriedFallback(true);
     }
     
     return (

@@ -106,17 +106,51 @@ export function FeaturedCodes() {
     return `€${value} OFF`;
   };
 
-  // Logo with fallback
+  // Logo with fallback - tries multiple sources
   const LogoWithFallback = ({ logo, name }: { logo: string; name: string }) => {
     const [hasError, setHasError] = useState(false);
+    const [triedFallback, setTriedFallback] = useState(false);
     const initials = name.substring(0, 2).toUpperCase();
     
-    if (hasError || !logo) {
+    // Extract domain from logo URL for fallback
+    const getDomainFromLogo = (logoUrl: string) => {
+      try {
+        if (logoUrl.includes('clearbit.com')) {
+          // Extract domain from clearbit URL
+          const match = logoUrl.match(/clearbit\.com\/([^?]+)/);
+          return match ? match[1] : null;
+        }
+        return null;
+      } catch {
+        return null;
+      }
+    };
+    
+    // Show initials fallback
+    if ((hasError && triedFallback) || !logo) {
       return (
         <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-brand-purple to-brand-pink flex items-center justify-center text-white font-bold text-lg">
           {initials}
         </div>
       );
+    }
+    
+    // Try Google favicon as fallback when Clearbit fails
+    if (hasError && !triedFallback) {
+      const domain = getDomainFromLogo(logo);
+      if (domain) {
+        return (
+          <img
+            src={`https://www.google.com/s2/favicons?domain=${domain}&sz=128`}
+            alt={name}
+            width={48}
+            height={48}
+            className="rounded-lg object-contain"
+            onError={() => setTriedFallback(true)}
+          />
+        );
+      }
+      setTriedFallback(true);
     }
     
     return (
@@ -283,31 +317,33 @@ export function FeaturedCodes() {
 
               {/* Footer */}
               <div className="pt-4 border-t border-gray-200">
-                <div className="flex items-center justify-between mb-3">
-                  {/* Success rate with progress bar */}
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs font-semibold text-gray-500 uppercase">Taux de réussite</span>
-                      <span className={`text-sm font-bold ${
-                        (item.successRate ?? 0) >= 0.8 ? 'text-emerald-600' : 
-                        (item.successRate ?? 0) >= 0.6 ? 'text-yellow-600' : 
-                        'text-gray-500'
-                      }`}>
-                        {Math.round((item.successRate ?? 0) * 100)}%
-                      </span>
-                    </div>
-                    <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
-                      <div
-                        className={`h-full rounded-full transition-all ${
-                          (item.successRate ?? 0) >= 0.8 ? 'bg-gradient-to-r from-emerald-400 to-emerald-500' :
-                          (item.successRate ?? 0) >= 0.6 ? 'bg-gradient-to-r from-yellow-400 to-yellow-500' :
-                          'bg-gradient-to-r from-gray-400 to-gray-500'
-                        }`}
-                        style={{ width: `${Math.min((item.successRate ?? 0) * 100, 100)}%` }}
-                      />
+                {/* Success rate - only show if there's actual feedback */}
+                {(item.usageCount ?? 0) > 0 && (
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-xs font-semibold text-gray-500 uppercase">Taux de réussite</span>
+                        <span className={`text-sm font-bold ${
+                          (item.successRate ?? 0) >= 0.8 ? 'text-emerald-600' : 
+                          (item.successRate ?? 0) >= 0.6 ? 'text-yellow-600' : 
+                          'text-gray-500'
+                        }`}>
+                          {Math.round((item.successRate ?? 0) * 100)}%
+                        </span>
+                      </div>
+                      <div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                        <div
+                          className={`h-full rounded-full transition-all ${
+                            (item.successRate ?? 0) >= 0.8 ? 'bg-gradient-to-r from-emerald-400 to-emerald-500' :
+                            (item.successRate ?? 0) >= 0.6 ? 'bg-gradient-to-r from-yellow-400 to-yellow-500' :
+                            'bg-gradient-to-r from-gray-400 to-gray-500'
+                          }`}
+                          style={{ width: `${Math.min((item.successRate ?? 0) * 100, 100)}%` }}
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
                 
                 <div className="flex items-center justify-between text-xs text-gray-500">
                   <span>💚 {(item.usageCount ?? 0).toLocaleString()} utilisations</span>
