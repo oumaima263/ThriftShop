@@ -8,50 +8,39 @@
  ✓ Compiled successfully
    Linting and checking validity of types ...
    Collecting page data ...
-   Generating static pages (0/17) ...
-
- ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
-
- ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
-   Generating static pages (4/17) 
-
-   Generating static pages (8/17) 
-   Generating static pages (12/17) 
- ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
-
- ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
-
- ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
-
- ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
- ✓ Generating static pages (17/17) 
-
- ⚠ metadata.metadataBase is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+   Generating static pages (0/19) ...
+   Generating static pages (4/19) 
+   Generating static pages (9/19) 
+   Generating static pages (14/19) 
+ ✓ Generating static pages (19/19) 
    Finalizing page optimization ...
    Collecting build traces ...
 
 Route (app)                              Size     First Load JS
-┌ ○ /                                    9.39 kB         109 kB
+┌ ○ /                                    9.96 kB         111 kB
 ├ ○ /_not-found                          871 B          82.8 kB
 ├ ○ /admin                               6.47 kB        95.5 kB
 ├ ○ /admin/conversions                   2.27 kB        84.2 kB
 ├ ○ /admin/errors                        2.25 kB        84.2 kB
-├ ○ /categories                          1.31 kB        97.9 kB
-├ ○ /codes                               2.54 kB        97.2 kB
-├ ○ /cookies                             1.27 kB          96 kB
-├ ○ /extension                           340 B           102 kB
+├ λ /api/contact                         0 B                0 B
+├ ○ /categories                          3.58 kB        98.3 kB
+├ λ /category/[slug]                     1.7 kB         90.7 kB
+├ ○ /codes                               2.9 kB         97.6 kB
+├ ○ /contact                             2.76 kB        91.8 kB
+├ ○ /cookies                             1.98 kB        96.7 kB
+├ ○ /extension                           1.27 kB         102 kB
 ├ λ /go/[merchant]                       1.01 kB          83 kB
-├ ○ /how-it-works                        5.9 kB          103 kB
-├ ○ /privacy                             1.27 kB          96 kB
-├ ○ /stores                              1.4 kB           98 kB
-├ ○ /submit                              1.68 kB        98.3 kB
-├ ○ /terms                               1.27 kB          96 kB
-└ ○ /transparency                        1.27 kB          96 kB
+├ ○ /how-it-works                        7.77 kB         102 kB
+├ ○ /privacy                             1.98 kB        96.7 kB
+├ ○ /stores                              3.63 kB        98.3 kB
+├ ○ /submit                              3.8 kB         98.5 kB
+├ ○ /terms                               1.98 kB        96.7 kB
+└ ○ /transparency                        1.98 kB        96.7 kB
 + First Load JS shared by all            82 kB
   ├ chunks/7133f2c1-45270cf3ac3d3a0e.js  53.3 kB
-  ├ chunks/865-bd6633bd1311b037.js       26.7 kB
+  ├ chunks/865-bfd095282df05889.js       26.7 kB
   ├ chunks/main-app-ad3a9d8827781732.js  221 B
-  └ chunks/webpack-3afbc4ef307cfef9.js   1.76 kB
+  └ chunks/webpack-9628054d4fa9b7af.js   1.76 kB
 
 
 ○  (Static)   prerendered as static content

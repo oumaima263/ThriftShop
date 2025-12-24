@@ -14,9 +14,14 @@ import * as bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
-// Admin credentials (can be overridden via environment variables)
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'contact@qalamsoftware.com';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'gsdRUuV0SLwDFuYL';
+// Affiliate network publisher IDs (from environment variables)
+const AWIN_PUBLISHER_ID = process.env.AWIN_PUBLISHER_ID || '';
+const AMAZON_PUBLISHER_ID = process.env.AMAZON_PUBLISHER_ID || '';
+const TRADEDOUBLER_PUBLISHER_ID = process.env.TRADEDOUBLER_PUBLISHER_ID || '';
+
+// Admin credentials (from environment variables)
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || '';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 
 async function main() {
   console.log('🌱 Seeding database...');
@@ -64,13 +69,13 @@ async function main() {
     prisma.affiliateNetwork.upsert({
       where: { name: 'AWIN' },
       update: {
-        publisherId: '2687410',
+        publisherId: AWIN_PUBLISHER_ID,
         isActive: true,
       },
       create: {
         name: 'AWIN',
         slug: 'awin',
-        publisherId: '2687410',
+        publisherId: AWIN_PUBLISHER_ID,
         registrationUrl: 'https://www.awin.com/gb/publishers',
         linkFormat: 'https://www.awin1.com/cread.php?awinmid={merchant_id}&awinaffid={publisher_id}&ued={encoded_url}',
         isActive: true, // ✅ Configured with publisher ID 2687410
@@ -90,13 +95,13 @@ async function main() {
     prisma.affiliateNetwork.upsert({
       where: { name: 'Amazon Associates' },
       update: {
-        publisherId: '147514751350f-21', // Default to UK tag (used as fallback - English default)
+        publisherId: AMAZON_PUBLISHER_ID, // From env var
         isActive: true,
       },
       create: {
         name: 'Amazon Associates',
         slug: 'amazon',
-        publisherId: '147514751350f-21', // Default to UK tag (used as fallback - English default)
+        publisherId: AMAZON_PUBLISHER_ID, // From env var
         registrationUrl: 'https://affiliate-program.amazon.com/',
         linkFormat: '{encoded_url}{separator}tag={publisher_id}',
         isActive: true,
@@ -112,13 +117,13 @@ async function main() {
     prisma.affiliateNetwork.upsert({
       where: { name: 'TradeDoubler' },
       update: {
-        publisherId: '2457457',
+        publisherId: TRADEDOUBLER_PUBLISHER_ID,
         isActive: true,
       },
       create: {
         name: 'TradeDoubler',
         slug: 'tradedoubler',
-        publisherId: '2457457', // Publisher ID from TradeDoubler dashboard
+        publisherId: TRADEDOUBLER_PUBLISHER_ID, // From env var
         registrationUrl: 'https://www.tradedoubler.com/en/publishers/',
         linkFormat: 'https://clk.tradedoubler.com/click?p={publisher_id}&a={merchant_id}&url={encoded_url}',
         isActive: true, // ✅ Configured with publisher ID 2457457

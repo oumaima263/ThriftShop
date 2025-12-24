@@ -18,6 +18,7 @@ const cors_1 = __importDefault(require("cors"));
 const helmet_1 = __importDefault(require("helmet"));
 const codes_1 = require("./routes/codes");
 const merchants_1 = require("./routes/merchants");
+const categories_1 = require("./routes/categories");
 const feedback_1 = require("./routes/feedback");
 const affiliate_1 = require("./routes/affiliate");
 const analytics_1 = require("./routes/analytics");
@@ -69,6 +70,7 @@ app.get('/api', (req, res) => {
 // Routes
 app.use('/api/codes', codes_1.codesRouter);
 app.use('/api/merchants', merchants_1.merchantsRouter);
+app.use('/api/categories', categories_1.categoriesRouter);
 app.use('/api/feedback', feedback_1.feedbackRouter);
 app.use('/api/affiliate', affiliate_1.affiliateRouter);
 app.use('/api/analytics', analytics_1.analyticsRouter);
