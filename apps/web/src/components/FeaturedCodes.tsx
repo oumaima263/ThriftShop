@@ -346,7 +346,9 @@ export function FeaturedCodes() {
                 )}
                 
                 <div className="flex items-center justify-between text-xs text-gray-500">
-                  <span>💚 {(item.usageCount ?? 0).toLocaleString()} utilisations</span>
+                  {(item.usageCount ?? 0) > 0 && (
+                    <span>💚 {(item.usageCount ?? 0).toLocaleString()} utilisations</span>
+                  )}
                   {item.expiresIn && (
                     <div className="flex items-center gap-1">
                       <Clock size={12} />

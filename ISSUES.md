@@ -1,4 +1,4 @@
-# ThriftShop Frontend Issues
+# ThriftShop Issues
 
 ## API Fixes
 
@@ -27,22 +27,54 @@
 - [ ] Add pagination or infinite scroll
 - [ ] Add category/store filters
 
+### 4. Hide 0 Utilisations
+
+- [x] Fixed: Only show "💚 X utilisations" when count > 0
+
 ---
 
 ## Other Fixes
 
-### 4. Fix missing `grid.svg` asset
+### 5. Fix missing `grid.svg` asset
 
 - [ ] Asset not found, causing 404
 
-### 5. Check i18n translations
+### 6. Check i18n translations
 
 - [ ] Review French translations
 
-### 6. Homepage categories → navigate to filtered /codes
+### 7. Homepage categories → navigate to filtered /codes
 
 - [ ] Clicking category should filter codes page
 
 ---
 
-_Last updated: 2025-12-23_
+## Troubleshooting
+
+### Error: API 502 Bad Gateway
+
+**Cause:** PM2 not running thriftshop-api
+**Fix:**
+
+```bash
+ssh root@72.60.132.58 "cd /opt/thriftshop && pm2 start dist/index.js --name thriftshop-api"
+```
+
+### Error: Categories not loading
+
+**Cause:** `/api/categories/counts` endpoint not implemented
+**Status:** Still pending
+
+### Deploy path on VPS
+
+```
+/opt/thriftshop/
+├── apps/
+│   └── web/.next/      # Next.js build output
+├── .env
+└── pm2 ecosystem
+```
+
+---
+
+_Last updated: 2025-12-25_
