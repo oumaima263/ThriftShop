@@ -11,8 +11,8 @@
     "test": "echo 'No tests configured yet'"
   },
   "dependencies": {
-    "@dealdrop/database": "workspace:*",
-    "@dealdrop/shared": "workspace:*",
+    "@dealdrop/database": "file:../database",
+    "@dealdrop/shared": "file:../shared",
     "@prisma/client": "^5.7.0",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",

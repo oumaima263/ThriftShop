@@ -1,40 +1,32 @@
-# ThriftShop Local Development Stack
-# Usage: docker-compose up -d
-# Domain: thriftshop.me
-
 version: '3.8'
 
 services:
-  # ============================================
-  # PostgreSQL Database
-  # ============================================
   postgres:
     image: postgres:15-alpine
-    container_name: thriftshop-db
+    container_name: dealdrop-postgres
     restart: unless-stopped
+    env_file:
+      - .env
     environment:
-      POSTGRES_USER: thriftshop
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-thriftshop_secret}
-      POSTGRES_DB: thriftshop
-    ports:
-      - "127.0.0.1:5432:5432"  # Only accessible from localhost
+      POSTGRES_USER: ${POSTGRES_USER:-thriftshop}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-thriftshop_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-thriftshop}
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5435:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U dealdrop"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-thriftshop} -d ${POSTGRES_DB:-thriftshop}"]
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - dealdrop-network
 
-  # ============================================
-  # Redis (Caching & Queues)
-  # ============================================
   redis:
     image: redis:7-alpine
-    container_name: thriftshop-redis
+    container_name: dealdrop-redis
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:6379:6379"  # Only accessible from localhost
     volumes:
       - redis_data:/data
     healthcheck:
@@ -42,41 +34,89 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - dealdrop-network
 
-  # ============================================
-  # Adminer (Database GUI)
-  # ============================================
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: dealdrop-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      API_PORT: 3001
+      DATABASE_URL: ${DATABASE_URL}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+      NODE_ENV: ${NODE_ENV:-development}
+    ports:
+      - "3101:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      - dealdrop-network
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+      args:
+        API_BASE_URL: http://api:3001
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://72.60.132.58:8095}
+    container_name: dealdrop-web
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      WEB_PORT: 3000
+      API_BASE_URL: http://api:3001
+      NODE_ENV: ${NODE_ENV:-development}
+    ports:
+      - "3100:3000"
+    depends_on:
+      api:
+        condition: service_started
+    networks:
+      - dealdrop-network
+
   adminer:
+    profiles: ["debug"]
     image: adminer:latest
-    container_name: thriftshop-adminer
+    container_name: dealdrop-adminer
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     depends_on:
       - postgres
     environment:
       ADMINER_DEFAULT_SERVER: postgres
       ADMINER_DESIGN: dracula
+    networks:
+      - dealdrop-network
 
-  # ============================================
-  # Redis Commander (Redis GUI)
-  # ============================================
   redis-commander:
+    profiles: ["debug"]
     image: rediscommander/redis-commander:latest
-    container_name: thriftshop-redis-gui
+    container_name: dealdrop-redis-commander
     restart: unless-stopped
     ports:
-      - "8081:8081"
+      - "127.0.0.1:8081:8081"
     depends_on:
       - redis
     environment:
       REDIS_HOSTS: local:redis:6379
+    networks:
+      - dealdrop-network
 
 volumes:
   postgres_data:
   redis_data:
 
 networks:
-  default:
-    name: thriftshop-network
+  dealdrop-network:
+    name: dealdrop-network
 

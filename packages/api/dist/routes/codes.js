@@ -195,10 +195,19 @@ exports.codesRouter.get('/merchant/:domain', async (req, res, next) => {
                     { validUntil: null },
                     { validUntil: { gte: new Date() } },
                 ],
+                // Filter by applicable domains (if specified)
+                AND: [
+                    {
+                        OR: [
+                            { applicableDomains: { isEmpty: true } },
+                            { applicableDomains: { has: cleanDomain } },
+                        ],
+                    },
+                ],
             },
             include: {
                 feedback: {
-                    select: { worked: true },
+                    select: { worked: true, domain: true },
                     take: 100,
                 },
             },

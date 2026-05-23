@@ -10,17 +10,17 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "turbo run dev",
-    "build": "turbo run build",
-    "start": "turbo run start",
+    "dev": "turbo run dev --filter @thriftshop/web --filter @dealdrop/api",
+    "build": "turbo run build --filter @thriftshop/web --filter @dealdrop/api",
+    "start": "turbo run start --filter @thriftshop/web --filter @dealdrop/api",
     "lint": "turbo run lint",
     "test": "turbo run test",
-    "postinstall": "pnpm --filter @dealdrop/shared build && pnpm --filter @dealdrop/database db:generate",
-    "db:generate": "pnpm --filter @dealdrop/database db:generate",
-    "db:push": "pnpm --filter @dealdrop/database db:push",
-    "db:migrate": "pnpm --filter @dealdrop/database db:migrate",
-    "db:seed": "pnpm --filter @dealdrop/database db:seed",
-    "scraper:start": "pnpm --filter @dealdrop/scraper start",
+    "postinstall": "npm exec --yes pnpm@8.15.0 -- --filter @dealdrop/shared build && npm exec --yes pnpm@8.15.0 -- --filter @dealdrop/database db:generate",
+    "db:generate": "npm exec --yes pnpm@8.15.0 -- --filter @dealdrop/database db:generate",
+    "db:push": "npm exec --yes pnpm@8.15.0 -- --filter @dealdrop/database db:push",
+    "db:migrate": "npm exec --yes pnpm@8.15.0 -- --filter @dealdrop/database db:migrate",
+    "db:seed": "npm exec --yes pnpm@8.15.0 -- --filter @dealdrop/database db:seed",
+    "scraper:start": "npm exec --yes pnpm@8.15.0 -- --filter @dealdrop/scraper start",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
     "check:extension-locales": "node scripts/check-extension-locales.js",
     "check:mobile-assets": "node scripts/check-mobile-assets.js"
@@ -36,7 +36,7 @@
     "node": ">=20.0.0",
     "pnpm": ">=8.0.0"
   },
-  "packageManager": "pnpm@8.15.0",
+  "packageManager": "npm@11.12.1",
   "pnpm": {
     "overrides": {
       "expo-modules-autolinking": "~1.10.0",

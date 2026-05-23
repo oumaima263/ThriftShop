@@ -26,10 +26,12 @@ const nextConfig = {
     ];
   },
   async rewrites() {
+    const apiBaseUrl = (process.env.API_BASE_URL || 'http://localhost:3001').replace(/\/$/, '');
+
     return [
       {
         source: '/api/:path*',
-        destination: 'http://localhost:3001/api/:path*',
+        destination: `${apiBaseUrl}/api/:path*`,
       },
     ];
   },

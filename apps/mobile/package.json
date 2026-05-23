@@ -17,7 +17,7 @@
     "test:e2e": "echo \"E2E requires Maestro CLI: maestro test tests/e2e/smoke.yaml\""
   },
   "dependencies": {
-    "@dealdrop/shared": "workspace:*",
+    "@dealdrop/shared": "file:../../packages/shared",
     "@expo/vector-icons": "^14.0.0",
     "@react-navigation/native": "^6.1.0",
     "expo": "~50.0.0",

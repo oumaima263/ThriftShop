@@ -1,48 +1,15 @@
+npm warn Unknown project config "PUPPETEER_SKIP_DOWNLOAD". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "PRISMA_GENERATE_SKIP_AUTOINSTALL". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> @thriftshop/web@1.0.1 build D:\Documents\Projets Professionnels\Qalam Software\DealDrop\apps\web
+> @thriftshop/web@1.0.1 build
 > next build
+
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
 
    ▲ Next.js 14.0.4
 
    Creating an optimized production build ...
- ✓ Compiled successfully
-   Linting and checking validity of types ...
-   Collecting page data ...
-   Generating static pages (0/19) ...
-   Generating static pages (4/19) 
-   Generating static pages (9/19) 
-   Generating static pages (14/19) 
- ✓ Generating static pages (19/19) 
-   Finalizing page optimization ...
-   Collecting build traces ...
-
-Route (app)                              Size     First Load JS
-┌ ○ /                                    9.96 kB         111 kB
-├ ○ /_not-found                          871 B          82.8 kB
-├ ○ /admin                               6.47 kB        95.5 kB
-├ ○ /admin/conversions                   2.27 kB        84.2 kB
-├ ○ /admin/errors                        2.25 kB        84.2 kB
-├ λ /api/contact                         0 B                0 B
-├ ○ /categories                          3.58 kB        98.3 kB
-├ λ /category/[slug]                     1.7 kB         90.7 kB
-├ ○ /codes                               2.9 kB         97.6 kB
-├ ○ /contact                             2.76 kB        91.8 kB
-├ ○ /cookies                             1.98 kB        96.7 kB
-├ ○ /extension                           1.27 kB         102 kB
-├ λ /go/[merchant]                       1.01 kB          83 kB
-├ ○ /how-it-works                        7.77 kB         102 kB
-├ ○ /privacy                             1.98 kB        96.7 kB
-├ ○ /stores                              3.63 kB        98.3 kB
-├ ○ /submit                              3.8 kB         98.5 kB
-├ ○ /terms                               1.98 kB        96.7 kB
-└ ○ /transparency                        1.98 kB        96.7 kB
-+ First Load JS shared by all            82 kB
-  ├ chunks/7133f2c1-45270cf3ac3d3a0e.js  53.3 kB
-  ├ chunks/865-bfd095282df05889.js       26.7 kB
-  ├ chunks/main-app-ad3a9d8827781732.js  221 B
-  └ chunks/webpack-9628054d4fa9b7af.js   1.76 kB
-
-
-○  (Static)   prerendered as static content
-λ  (Dynamic)  server-rendered on demand using Node.js
-

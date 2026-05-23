@@ -1,0 +1,35 @@
+FROM node:20-alpine AS base
+WORKDIR /app
+RUN apk add --no-cache openssl libc6-compat
+
+COPY package.json pnpm-lock.yaml ./
+RUN printf 'packages:\n  - "apps/web"\n  - "packages/shared"\n' > pnpm-workspace.yaml
+COPY apps/web/package.json apps/web/package.json
+COPY packages/shared/package.json packages/shared/package.json
+
+RUN node -e "const p=require('./package.json'); delete p.packageManager; require('fs').writeFileSync('package.json', JSON.stringify(p, null, 2));" \
+    && corepack enable && corepack prepare pnpm@8.15.0 --activate \
+    && pnpm install --no-frozen-lockfile --ignore-scripts
+
+ARG API_BASE_URL=http://api:3001
+ENV API_BASE_URL=${API_BASE_URL}
+ARG NEXT_PUBLIC_API_URL=http://72.60.132.58:8095
+ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+
+COPY tsconfig.json tsconfig.json
+COPY apps/web apps/web
+COPY packages/shared packages/shared
+
+RUN pnpm --dir /app/apps/web build
+
+FROM node:20-alpine AS runner
+WORKDIR /app
+RUN apk add --no-cache openssl libc6-compat
+COPY --from=base /app/apps/web ./apps/web
+COPY --from=base /app/packages/shared ./packages/shared
+COPY --from=base /app/node_modules ./node_modules
+
+WORKDIR /app/apps/web
+ENV NODE_ENV=production
+EXPOSE 3000
+CMD ["sh", "-c", "npx next start -H 0.0.0.0 -p 3000"]

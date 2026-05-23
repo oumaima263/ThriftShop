@@ -17,8 +17,8 @@
     "test": "tsx src/test-scraper.ts"
   },
   "dependencies": {
-    "@dealdrop/database": "workspace:*",
-    "@dealdrop/shared": "workspace:*",
+    "@dealdrop/database": "file:../database",
+    "@dealdrop/shared": "file:../shared",
     "@prisma/client": "^5.7.0",
     "cheerio": "^1.0.0-rc.12",
     "dotenv": "^16.3.1",

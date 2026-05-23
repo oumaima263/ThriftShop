@@ -1,4 +1,7 @@
+npm warn Unknown project config "PUPPETEER_SKIP_DOWNLOAD". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "PRISMA_GENERATE_SKIP_AUTOINSTALL". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> @dealdrop/shared@1.0.0 build D:\Documents\Projets Professionnels\Qalam Software\DealDrop\packages\shared
+> @dealdrop/shared@1.0.0 build
 > tsc
 

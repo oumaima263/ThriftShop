@@ -57,34 +57,34 @@ export declare function getPurchaseBehaviorData(filters: {
 }, limit?: number, offset?: number): Promise<{
     data: ({
         merchant: {
+            domain: string;
             name: string;
             category: {
                 name: string;
             };
-            domain: string;
         } | null;
     } & {
         id: string;
         merchantId: string | null;
         createdAt: Date;
-        country: string | null;
-        deviceType: string | null;
-        platform: import("@dealdrop/database").$Enums.Platform | null;
         orderValue: number | null;
+        productCategory: string | null;
+        country: string | null;
+        platform: import(".prisma/client").$Enums.Platform | null;
+        deviceType: string | null;
         categoryId: string | null;
+        networkId: string | null;
+        codeUsed: boolean;
         anonymousUserId: string;
         sessionHash: string | null;
-        networkId: string | null;
         purchaseDate: Date;
         discountAmount: number | null;
         discountPercent: number | null;
-        codeUsed: boolean;
-        codeSource: import("@dealdrop/database").$Enums.CodeSource | null;
+        codeSource: import(".prisma/client").$Enums.CodeSource | null;
         codeQuality: number | null;
         timeToCheckout: number | null;
         pagesVisited: number | null;
         codesTried: number | null;
-        productCategory: string | null;
         anonymizedAt: Date;
         dataVersion: number;
     })[];

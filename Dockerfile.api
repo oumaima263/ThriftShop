@@ -1,0 +1,40 @@
+FROM node:20-alpine AS base
+WORKDIR /app
+RUN apk add --no-cache openssl libc6-compat
+
+COPY package.json pnpm-lock.yaml ./
+RUN printf 'packages:\n  - "packages/api"\n  - "packages/database"\n  - "packages/shared"\n' > pnpm-workspace.yaml
+COPY packages/api/package.json packages/api/package.json
+COPY packages/database/package.json packages/database/package.json
+COPY packages/shared/package.json packages/shared/package.json
+
+RUN node -e "const p=require('./package.json'); delete p.packageManager; require('fs').writeFileSync('package.json', JSON.stringify(p, null, 2));" \
+    && corepack enable && corepack prepare pnpm@8.15.0 --activate \
+    && pnpm install --no-frozen-lockfile --ignore-scripts
+
+COPY tsconfig.json tsconfig.json
+COPY packages/api packages/api
+COPY packages/database packages/database
+COPY packages/shared packages/shared
+
+RUN cd packages/database && npx prisma generate --schema=./prisma/schema.prisma \
+    && pnpm --dir /app/packages/database build
+
+FROM node:20-alpine AS runner
+WORKDIR /app
+RUN apk add --no-cache openssl libc6-compat
+COPY --from=base /app/packages/api ./packages/api
+COPY --from=base /app/packages/database ./packages/database
+COPY --from=base /app/packages/shared ./packages/shared
+COPY --from=base /app/node_modules ./node_modules
+COPY --from=base /app/packages/api/node_modules ./packages/api/node_modules
+
+# pnpm file: links point at incomplete store copies; use built workspace packages.
+RUN rm -rf /app/packages/api/node_modules/@dealdrop/database /app/packages/api/node_modules/@dealdrop/shared \
+    && ln -s /app/packages/database /app/packages/api/node_modules/@dealdrop/database \
+    && ln -s /app/packages/shared /app/packages/api/node_modules/@dealdrop/shared
+
+WORKDIR /app/packages/api
+ENV NODE_ENV=production
+EXPOSE 3001
+CMD ["npx", "tsx", "src/index.ts"]

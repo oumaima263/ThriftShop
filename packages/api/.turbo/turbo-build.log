@@ -1,4 +1,16 @@
+npm warn Unknown project config "PUPPETEER_SKIP_DOWNLOAD". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm warn Unknown project config "PRISMA_GENERATE_SKIP_AUTOINSTALL". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> @dealdrop/api@1.0.0 build D:\Documents\Projets Professionnels\Qalam Software\DealDrop\packages\api
+> @dealdrop/api@1.0.0 build
 > tsc
 
+src/routes/feedback.ts(184,9): error TS2353: Object literal may only specify known properties, and 'usageCount' does not exist in type '(Without<PromoCodeUpdateInput, PromoCodeUncheckedUpdateInput> & PromoCodeUncheckedUpdateInput) | (Without<...> & PromoCodeUpdateInput)'.
+src/routes/feedback.ts(198,13): error TS2353: Object literal may only specify known properties, and 'errorType' does not exist in type '(Without<ErrorLogCreateInput, ErrorLogUncheckedCreateInput> & ErrorLogUncheckedCreateInput) | (Without<...> & ErrorLogCreateInput)'.
+npm error Lifecycle script `build` failed with error:
+npm error code 2
+npm error path C:\Users\oumai\DealDrop\packages\api
+npm error workspace @dealdrop/api@1.0.0
+npm error location C:\Users\oumai\DealDrop\packages\api
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c tsc
