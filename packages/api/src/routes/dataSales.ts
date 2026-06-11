@@ -9,6 +9,7 @@
  */
 
 import { Router, Request, Response, NextFunction } from 'express';
+import { logError } from '../services/loggingService';
 import { prisma } from '@dealdrop/database';
 import {
   getPurchaseBehaviorData,
@@ -217,11 +218,18 @@ router.get(
           monthlyQuota: client.monthlyQuota,
         },
       });
-    } catch (error: any) {
-      console.error('Data sales API error:', error);
+    } catch (error) {
+      logError({
+        type: 'DATA_SALES_ERROR',
+        message: error instanceof Error ? error.message : String(error),
+        stack: error instanceof Error ? error.stack : undefined,
+        platform: 'API',
+        url: req.url,
+        domain: req.hostname,
+        req,
+      }).catch(() => {});
       res.status(500).json({
         error: 'Internal Server Error',
-        message: error.message,
       });
     }
   }
@@ -322,11 +330,18 @@ router.get(
         `attachment; filename="purchase-behavior-${Date.now()}.csv"`
       );
       res.send(csv);
-    } catch (error: any) {
-      console.error('Data export error:', error);
+    } catch (error) {
+      logError({
+        type: 'DATA_EXPORT_ERROR',
+        message: error instanceof Error ? error.message : String(error),
+        stack: error instanceof Error ? error.stack : undefined,
+        platform: 'API',
+        url: req.url,
+        domain: req.hostname,
+        req,
+      }).catch(() => {});
       res.status(500).json({
         error: 'Internal Server Error',
-        message: error.message,
       });
     }
   }
@@ -387,11 +402,18 @@ router.get('/stats', authenticateClient, async (req: Request, res: Response) => 
         },
       },
     });
-  } catch (error: any) {
-    console.error('Stats error:', error);
+  } catch (error) {
+    logError({
+      type: 'DATA_SALES_STATS_ERROR',
+      message: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
+      platform: 'API',
+      url: req.url,
+      domain: req.hostname,
+      req,
+    }).catch(() => {});
     res.status(500).json({
       error: 'Internal Server Error',
-      message: error.message,
     });
   }
 });

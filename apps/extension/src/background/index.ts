@@ -89,9 +89,9 @@ async function getCodes(domain: string) {
     console.error('Failed to fetch codes:', error);
     // Return cached data if available, even if expired
     if (cached) {
-      return { codes: cached.codes };
+      return { codes: cached.codes, fromCache: true, error: 'fetch_failed' };
     }
-    return { codes: [] };
+    return { codes: [], error: 'fetch_failed' };
   }
 }
 
@@ -116,6 +116,7 @@ async function getAffiliateLink(domain: string, codeId?: string) {
     return {
       trackingUrl: null,
       disclosure: null,
+      error: 'fetch_failed',
     };
   }
 }

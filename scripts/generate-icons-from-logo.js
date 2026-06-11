@@ -127,7 +127,10 @@ async function generateIcons() {
   console.log('\n🎉 Icon generation complete!');
 }
 
-generateIcons().catch(console.error);
+generateIcons().catch((error) => {
+  console.error('Icon generation failed:', error);
+  process.exitCode = 1;
+});
 
 
 

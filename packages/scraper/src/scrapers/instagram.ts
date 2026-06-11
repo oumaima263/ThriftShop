@@ -149,7 +149,7 @@ export class InstagramScraper {
             });
           }
         } catch (e) {
-          // Continue with next post
+          console.warn(`Failed to scrape Instagram post ${link}:`, e instanceof Error ? e.message : e);
         }
       }
 
@@ -239,7 +239,7 @@ export class InstagramScraper {
             });
           }
         } catch (e) {
-          // Continue
+          console.warn(`Failed to scrape Instagram profile post ${link}:`, e instanceof Error ? e.message : e);
         }
       }
 
