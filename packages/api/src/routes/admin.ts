@@ -9,11 +9,14 @@ import { Router, Request, Response, NextFunction } from 'express';
 import { prisma } from '@dealdrop/database';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { createHash } from 'crypto';
+import { randomBytes } from 'crypto';
 
 const router: Router = Router();
 
-const JWT_SECRET = process.env.ADMIN_JWT_SECRET || 'thriftshop-admin-secret-change-in-production';
+if (!process.env.ADMIN_JWT_SECRET) {
+  throw new Error('ADMIN_JWT_SECRET environment variable is required');
+}
+const JWT_SECRET: string = process.env.ADMIN_JWT_SECRET;
 
 // ============================================
 // AUTH MIDDLEWARE
@@ -719,7 +722,7 @@ router.get('/data-sales/clients', authMiddleware, async (req: AuthRequest, res: 
     });
   } catch (error: any) {
     console.error('Error fetching clients:', error);
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: 'Failed to fetch clients' });
   }
 });
 
@@ -749,9 +752,9 @@ router.post('/data-sales/clients', authMiddleware, async (req: AuthRequest, res:
       dateRangeEnd,
     } = req.body;
 
-    // Generate API key and secret
-    const apiKey = `ds_${createHash('sha256').update(`${email}-${Date.now()}`).digest('hex').substring(0, 32)}`;
-    const apiSecret = createHash('sha256').update(`${apiKey}-${Math.random()}`).digest('hex').substring(0, 32);
+    // Generate API key and secret using cryptographically secure randomness
+    const apiKey = `ds_${randomBytes(16).toString('hex')}`;
+    const apiSecret = randomBytes(16).toString('hex');
 
     const client = await prisma.dataSaleClient.create({
       data: {
@@ -768,7 +771,7 @@ router.post('/data-sales/clients', authMiddleware, async (req: AuthRequest, res:
         monthlyFee,
         contractValue,
         apiKey,
-        apiSecret, // Should be hashed with bcrypt in production
+        apiSecret,
         allowedMerchants: allowedMerchants || [],
         allowedCountries: allowedCountries || [],
         allowedCategories: allowedCategories || [],
@@ -786,7 +789,7 @@ router.post('/data-sales/clients', authMiddleware, async (req: AuthRequest, res:
     });
   } catch (error: any) {
     console.error('Error creating client:', error);
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: 'Failed to create client' });
   }
 });
 
@@ -823,7 +826,7 @@ router.get('/data-sales/clients/:id', authMiddleware, async (req: AuthRequest, r
     });
   } catch (error: any) {
     console.error('Error fetching client:', error);
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: 'Failed to fetch client' });
   }
 });
 
@@ -859,7 +862,7 @@ router.put('/data-sales/clients/:id', authMiddleware, async (req: AuthRequest, r
     });
   } catch (error: any) {
     console.error('Error updating client:', error);
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: 'Failed to update client' });
   }
 });
 
@@ -904,7 +907,7 @@ router.get('/data-sales/stats', authMiddleware, async (req: AuthRequest, res: Re
     });
   } catch (error: any) {
     console.error('Error fetching stats:', error);
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ error: 'Failed to fetch stats' });
   }
 });
 

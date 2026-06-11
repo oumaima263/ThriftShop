@@ -24,13 +24,9 @@ export function errorHandler(
     req,
   }).catch(console.error); // Don't block response if logging fails
 
-  // Don't expose internal errors to users
-  const isProduction = process.env.NODE_ENV === 'production';
-
   res.status(500).json({
     success: false,
-    error: isProduction ? 'An unexpected error occurred' : err.message,
-    ...(isProduction ? {} : { stack: err.stack }),
+    error: 'An unexpected error occurred',
   });
 }
 

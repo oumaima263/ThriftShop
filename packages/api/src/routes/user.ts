@@ -51,7 +51,7 @@ router.post('/consent/data-collection', async (req: Request, res: Response) => {
     console.error('Error updating consent:', error);
     res.status(500).json({
       success: false,
-      error: error.message,
+      error: 'Failed to update consent',
     });
   }
 });
@@ -97,7 +97,7 @@ router.get('/consent/data-collection', async (req: Request, res: Response) => {
     console.error('Error fetching consent:', error);
     res.status(500).json({
       success: false,
-      error: error.message,
+      error: 'Failed to fetch consent',
     });
   }
 });

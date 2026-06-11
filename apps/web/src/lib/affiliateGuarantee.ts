@@ -217,25 +217,59 @@ function showContextualMessage(config: AffiliateGuaranteeConfig): void {
     return;
   }
   
-  // Create message element
+  // Validate trackingUrl to prevent XSS
+  let safeTrackingUrl: string;
+  try {
+    const parsed = new URL(trackingUrl);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      console.error('Invalid tracking URL protocol');
+      return;
+    }
+    safeTrackingUrl = parsed.href;
+  } catch {
+    console.error('Invalid tracking URL');
+    return;
+  }
+
+  // Create message element using safe DOM methods
   const message = document.createElement('div');
   message.id = `affiliate-message-${config.codeId}`;
   message.className = 'thriftshop-contextual-message';
-  message.innerHTML = `
-    <div class="thriftshop-message-content">
-      <span class="thriftshop-message-icon">💚</span>
-      <div class="thriftshop-message-text">
-        <strong>Soutenez ThriftShop</strong>
-        <span class="thriftshop-message-subtitle">
-          en passant par notre lien affilié, aucun changement pour vous
-        </span>
-      </div>
-      <a href="${trackingUrl}" target="_blank" class="thriftshop-message-link" rel="noopener">
-        Finaliser ici
-      </a>
-      <button class="thriftshop-message-close" aria-label="Fermer">×</button>
-    </div>
-  `;
+
+  const content = document.createElement('div');
+  content.className = 'thriftshop-message-content';
+
+  const icon = document.createElement('span');
+  icon.className = 'thriftshop-message-icon';
+  icon.textContent = '💚';
+
+  const textDiv = document.createElement('div');
+  textDiv.className = 'thriftshop-message-text';
+  const strong = document.createElement('strong');
+  strong.textContent = 'Soutenez ThriftShop';
+  const subtitle = document.createElement('span');
+  subtitle.className = 'thriftshop-message-subtitle';
+  subtitle.textContent = 'en passant par notre lien affilié, aucun changement pour vous';
+  textDiv.appendChild(strong);
+  textDiv.appendChild(subtitle);
+
+  const link = document.createElement('a');
+  link.href = safeTrackingUrl;
+  link.target = '_blank';
+  link.className = 'thriftshop-message-link';
+  link.rel = 'noopener';
+  link.textContent = 'Finaliser ici';
+
+  const closeBtn = document.createElement('button');
+  closeBtn.className = 'thriftshop-message-close';
+  closeBtn.setAttribute('aria-label', 'Fermer');
+  closeBtn.textContent = '×';
+
+  content.appendChild(icon);
+  content.appendChild(textDiv);
+  content.appendChild(link);
+  content.appendChild(closeBtn);
+  message.appendChild(content);
   
   // Styles
   message.style.cssText = `
@@ -254,8 +288,7 @@ function showContextualMessage(config: AffiliateGuaranteeConfig): void {
   codeElement.insertAdjacentElement('afterend', message);
   
   // Close button handler
-  const closeBtn = message.querySelector('.thriftshop-message-close');
-  closeBtn?.addEventListener('click', () => {
+  closeBtn.addEventListener('click', () => {
     message.style.animation = 'slideUp 0.3s ease';
     setTimeout(() => message.remove(), 300);
   });
