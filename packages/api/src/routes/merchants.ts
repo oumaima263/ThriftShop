@@ -4,6 +4,7 @@
 
 import { Router } from 'express';
 import { prisma } from '@dealdrop/database';
+import { parsePaginationParams, buildPaginationResponse } from '@dealdrop/shared';
 
 export const merchantsRouter: Router = Router();
 
@@ -15,8 +16,8 @@ merchantsRouter.get('/', async (req, res, next) => {
   try {
     const { category, country, page = '1', limit = '50' } = req.query;
 
-    const pageNum = parseInt(page as string);
-    const limitNum = Math.min(parseInt(limit as string), 100);
+    const pagination = parsePaginationParams({ page: page as string, limit: limit as string });
+    const { page: pageNum, limit: limitNum, skip } = pagination;
 
     const where: any = { isActive: true };
 
@@ -47,7 +48,7 @@ merchantsRouter.get('/', async (req, res, next) => {
           },
         },
         orderBy: { name: 'asc' },
-        skip: (pageNum - 1) * limitNum,
+        skip,
         take: limitNum,
       }),
       prisma.merchant.count({ where }),
@@ -67,12 +68,7 @@ merchantsRouter.get('/', async (req, res, next) => {
         // Transparency
         hasAffiliateProgram: m.hasAffiliateProgram,
       })),
-      pagination: {
-        page: pageNum,
-        limit: limitNum,
-        total,
-        totalPages: Math.ceil(total / limitNum),
-      },
+      pagination: buildPaginationResponse(pagination, total),
     });
   } catch (error) {
     next(error);

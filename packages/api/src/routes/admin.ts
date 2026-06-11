@@ -10,6 +10,7 @@ import { prisma } from '@dealdrop/database';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { createHash } from 'crypto';
+import { parsePaginationParams, buildPaginationResponse } from '@dealdrop/shared';
 
 const router: Router = Router();
 
@@ -187,6 +188,8 @@ router.get('/visits', authMiddleware, async (req: AuthRequest, res: Response) =>
       to,
     } = req.query;
 
+    const pagination = parsePaginationParams({ page: page as string, limit: limit as string });
+
     const where: any = {};
     
     if (domain) where.domain = { contains: domain as string };
@@ -198,20 +201,15 @@ router.get('/visits', authMiddleware, async (req: AuthRequest, res: Response) =>
       prisma.merchantVisit.findMany({
         where,
         orderBy: { createdAt: 'desc' },
-        skip: (parseInt(page as string) - 1) * parseInt(limit as string),
-        take: parseInt(limit as string),
+        skip: pagination.skip,
+        take: pagination.limit,
       }),
       prisma.merchantVisit.count({ where }),
     ]);
 
     res.json({
       visits,
-      pagination: {
-        page: parseInt(page as string),
-        limit: parseInt(limit as string),
-        total,
-        pages: Math.ceil(total / parseInt(limit as string)),
-      },
+      pagination: buildPaginationResponse(pagination, total),
     });
   } catch (error) {
     console.error('Visits error:', error);
@@ -276,6 +274,8 @@ router.get('/errors', authMiddleware, async (req: AuthRequest, res: Response) =>
       domain,
     } = req.query;
 
+    const pagination = parsePaginationParams({ page: page as string, limit: limit as string });
+
     const where: any = {};
     
     if (status) where.status = status;
@@ -287,20 +287,15 @@ router.get('/errors', authMiddleware, async (req: AuthRequest, res: Response) =>
       prisma.errorLog.findMany({
         where,
         orderBy: { createdAt: 'desc' },
-        skip: (parseInt(page as string) - 1) * parseInt(limit as string),
-        take: parseInt(limit as string),
+        skip: pagination.skip,
+        take: pagination.limit,
       }),
       prisma.errorLog.count({ where }),
     ]);
 
     res.json({
       errors,
-      pagination: {
-        page: parseInt(page as string),
-        limit: parseInt(limit as string),
-        total,
-        pages: Math.ceil(total / parseInt(limit as string)),
-      },
+      pagination: buildPaginationResponse(pagination, total),
     });
   } catch (error) {
     console.error('Errors error:', error);
@@ -396,6 +391,8 @@ router.get('/conversions', authMiddleware, async (req: AuthRequest, res: Respons
     if (from) where.createdAt = { ...where.createdAt, gte: new Date(from as string) };
     if (to) where.createdAt = { ...where.createdAt, lte: new Date(to as string) };
 
+    const pagination = parsePaginationParams({ page: page as string, limit: limit as string });
+
     const [conversions, total] = await Promise.all([
       prisma.conversionLog.findMany({
         where,
@@ -411,8 +408,8 @@ router.get('/conversions', authMiddleware, async (req: AuthRequest, res: Respons
           },
         },
         orderBy: { createdAt: 'desc' },
-        skip: (parseInt(page as string) - 1) * parseInt(limit as string),
-        take: parseInt(limit as string),
+        skip: pagination.skip,
+        take: pagination.limit,
       }),
       prisma.conversionLog.count({ where }),
     ]);
@@ -442,12 +439,7 @@ router.get('/conversions', authMiddleware, async (req: AuthRequest, res: Respons
         reviewedAt: c.reviewedAt,
         notes: c.notes,
       })),
-      pagination: {
-        page: parseInt(page as string),
-        limit: parseInt(limit as string),
-        total,
-        pages: Math.ceil(total / parseInt(limit as string)),
-      },
+      pagination: buildPaginationResponse(pagination, total),
     });
   } catch (error) {
     console.error('Conversions error:', error);

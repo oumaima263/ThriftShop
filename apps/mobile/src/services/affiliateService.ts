@@ -15,48 +15,14 @@
 import { Linking, Platform } from 'react-native';
 import * as WebBrowser from 'expo-web-browser';
 import * as Clipboard from 'expo-clipboard';
+import { getAmazonTag, AFFILIATE_DISCLOSURE } from '@dealdrop/shared';
 
 // API Configuration
 const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'https://api.thriftshop.me';
 const AWIN_PUBLISHER_ID = process.env.EXPO_PUBLIC_AWIN_PUBLISHER_ID || '2687410';
 const CJ_PUBLISHER_ID = process.env.EXPO_PUBLIC_CJ_PUBLISHER_ID || '';
 
-// Amazon Associates tags by locale/domain
-const AMAZON_TAGS: Record<string, string> = {
-  'amazon.fr': '1475147513505-21',      // Amazon France
-  'amazon.es': '1475147513585-21',      // Amazon Spain
-  'amazon.it': '147514751350b-21',      // Amazon Italy
-  'amazon.de': '147514751350d-21',      // Amazon Germany
-  'amazon.co.uk': '147514751350f-21',   // Amazon UK
-};
-
-/**
- * Get Amazon Associates tag for a given domain
- */
-function getAmazonTag(domain: string): string | null {
-  const normalizedDomain = domain.replace('www.', '').toLowerCase();
-  
-  // Check exact match
-  if (AMAZON_TAGS[normalizedDomain]) {
-    return AMAZON_TAGS[normalizedDomain];
-  }
-  
-  // Extract domain from hostname (e.g., amazon.fr from www.amazon.fr)
-  const domainParts = normalizedDomain.split('.');
-  if (domainParts.length >= 2) {
-    const domainKey = domainParts.slice(-2).join('.');
-    if (AMAZON_TAGS[domainKey]) {
-      return AMAZON_TAGS[domainKey];
-    }
-  }
-  
-  // Default to UK tag if it's an Amazon domain but no specific match
-  if (normalizedDomain.includes('amazon.')) {
-    return AMAZON_TAGS['amazon.co.uk']; // Fallback to UK (English default)
-  }
-  
-  return null;
-}
+// Amazon tags and getAmazonTag() now imported from @dealdrop/shared
 
 // Types
 export interface MerchantConfig {
@@ -274,7 +240,7 @@ export function generateAffiliateLink(
     isAffiliate,
     codeInUrl,
     disclosure: isAffiliate 
-      ? 'Ce lien est un lien affilié. ThriftShop peut recevoir une commission sans frais pour vous.'
+      ? AFFILIATE_DISCLOSURE.hasAffiliateFr
       : '',
   };
 }

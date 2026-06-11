@@ -10,6 +10,7 @@ import { prisma } from '@dealdrop/database';
 import { calculateQualityScore, sortCodesByUserBenefit } from '../services/codeRanking';
 import { validateCode } from '../services/codeValidation';
 import { trackUsage } from '../services/analytics';
+import { parsePaginationParams, buildPaginationResponse, getRelativeTime, computeSuccessRate } from '@dealdrop/shared';
 
 export const codesRouter: Router = Router();
 
@@ -28,8 +29,8 @@ codesRouter.get('/', async (req, res, next) => {
       sortBy = 'quality', // 'quality', 'newest', 'discount', 'popularity'
     } = req.query;
 
-    const pageNum = parseInt(page as string);
-    const limitNum = Math.min(parseInt(limit as string), 100);
+    const pagination = parsePaginationParams({ page: page as string, limit: limit as string });
+    const { page: pageNum, limit: limitNum, skip } = pagination;
 
     const where: any = {
       isActive: true,
@@ -85,7 +86,7 @@ codesRouter.get('/', async (req, res, next) => {
             },
           },
         },
-        skip: (pageNum - 1) * limitNum,
+        skip,
         take: limitNum,
       }),
       prisma.promoCode.count({ where }),
@@ -160,12 +161,7 @@ codesRouter.get('/', async (req, res, next) => {
     res.json({
       success: true,
       data: transformedCodes,
-      pagination: {
-        page: pageNum,
-        limit: limitNum,
-        total,
-        totalPages: Math.ceil(total / limitNum),
-      },
+      pagination: buildPaginationResponse(pagination, total),
       transparency: {
         affiliateCount: transformedCodes.filter(c => c.affiliate.isAffiliateLink).length,
         nonAffiliateCount: transformedCodes.filter(c => !c.affiliate.isAffiliateLink).length,
@@ -401,8 +397,10 @@ codesRouter.post('/usage', async (req, res, next) => {
       });
 
       if (code) {
-        const total = code.successCount + code.failCount;
-        const successRate = total > 0 ? code.successCount / total : 0;
+        const { successRate } = computeSuccessRate([
+          ...Array(code.successCount).fill({ worked: true }),
+          ...Array(code.failCount).fill({ worked: false }),
+        ]);
         
         await prisma.promoCode.update({
           where: { id: codeId },
@@ -501,19 +499,6 @@ codesRouter.post('/submit', async (req, res, next) => {
   }
 });
 
-// Helper function
-function getRelativeTime(date: Date): string {
-  const now = new Date();
-  const diff = now.getTime() - new Date(date).getTime();
-  const minutes = Math.floor(diff / 60000);
-  const hours = Math.floor(minutes / 60);
-  const days = Math.floor(hours / 24);
 
-  if (minutes < 1) return 'just now';
-  if (minutes < 60) return `${minutes}m ago`;
-  if (hours < 24) return `${hours}h ago`;
-  if (days < 7) return `${days}d ago`;
-  return new Date(date).toLocaleDateString();
-}
 
 

@@ -7,6 +7,7 @@
 
 import { Router, Request, Response } from 'express';
 import { prisma } from '@dealdrop/database';
+import { normalizeDomain, extractMerchantName as extractMerchantNameShared } from '@dealdrop/shared';
 
 const router: Router = Router();
 
@@ -42,10 +43,7 @@ router.post('/visit', async (req: Request, res: Response) => {
     }
 
     // Normalize domain
-    const domain = payload.domain
-      .replace(/^(https?:\/\/)?(www\.)?/, '')
-      .split('/')[0]
-      .toLowerCase();
+    const domain = normalizeDomain(payload.domain);
 
     // Check if merchant exists in DB
     const merchant = await prisma.merchant.findFirst({
@@ -159,10 +157,7 @@ router.post('/batch', async (req: Request, res: Response) => {
     // Process visits
     for (const visit of visits) {
       try {
-        const domain = visit.domain
-          .replace(/^(https?:\/\/)?(www\.)?/, '')
-          .split('/')[0]
-          .toLowerCase();
+        const domain = normalizeDomain(visit.domain);
 
         const merchant = await prisma.merchant.findFirst({
           where: { domain: { contains: domain } },
@@ -336,12 +331,8 @@ async function recalculatePriorityScore(domain: string) {
   });
 }
 
-function extractMerchantName(domain: string): string {
-  // Extract a readable name from domain
-  const parts = domain.split('.');
-  const name = parts[0] === 'www' ? parts[1] : parts[0];
-  return name.charAt(0).toUpperCase() + name.slice(1);
-}
+// Use shared extractMerchantName (imported as extractMerchantNameShared above)
+const extractMerchantName = extractMerchantNameShared;
 
 export default router;
 
