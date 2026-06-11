@@ -17,58 +17,9 @@
 
 import { prisma } from '@dealdrop/database';
 import { nanoid } from 'nanoid';
+import { getAmazonTag, AFFILIATE_DISCLOSURE } from '@dealdrop/shared';
 
-// Amazon Associates tags by locale/domain
-const AMAZON_TAGS: Record<string, string> = {
-  'amazon.fr': '1475147513505-21',      // Amazon France
-  'amazon.es': '1475147513585-21',      // Amazon Spain
-  'amazon.it': '147514751350b-21',      // Amazon Italy
-  'amazon.de': '147514751350d-21',      // Amazon Germany
-  'amazon.co.uk': '147514751350f-21',   // Amazon UK
-  'www.amazon.fr': '1475147513505-21',
-  'www.amazon.es': '1475147513585-21',
-  'www.amazon.it': '147514751350b-21',
-  'www.amazon.de': '147514751350d-21',
-  'www.amazon.co.uk': '147514751350f-21',
-};
-
-/**
- * Get Amazon Associates tag for a given URL
- */
-function getAmazonTag(url: string): string | null {
-  try {
-    const parsedUrl = new URL(url);
-    const hostname = parsedUrl.hostname.toLowerCase().replace(/^www\./, '');
-    
-    // Check exact match first
-    if (AMAZON_TAGS[hostname]) {
-      return AMAZON_TAGS[hostname];
-    }
-    
-    // Check with www prefix
-    if (AMAZON_TAGS[`www.${hostname}`]) {
-      return AMAZON_TAGS[`www.${hostname}`];
-    }
-    
-    // Extract domain from hostname (e.g., amazon.fr from www.amazon.fr)
-    const domainParts = hostname.split('.');
-    if (domainParts.length >= 2) {
-      const domain = domainParts.slice(-2).join('.');
-      if (AMAZON_TAGS[domain]) {
-        return AMAZON_TAGS[domain];
-      }
-    }
-    
-    // Default to UK tag if it's an Amazon domain but no specific match
-    if (hostname.includes('amazon.')) {
-      return AMAZON_TAGS['amazon.co.uk']; // Fallback to UK (English default)
-    }
-    
-    return null;
-  } catch {
-    return null;
-  }
-}
+// Amazon tags and getAmazonTag() now imported from @dealdrop/shared
 
 // Affiliate network configurations
 const NETWORK_CONFIGS: Record<string, NetworkConfig> = {
@@ -179,7 +130,7 @@ export async function generateAffiliateLink(
       affiliateUrl: originalUrl,
       isAffiliate: false,
       shortCode: '',
-      disclosure: 'This is NOT an affiliate link. We share this deal purely because it saves you money!',
+      disclosure: AFFILIATE_DISCLOSURE.noAffiliate,
     };
   }
 
@@ -255,7 +206,7 @@ export async function generateAffiliateLink(
     affiliateUrl,
     isAffiliate: true,
     shortCode,
-    disclosure: `This is an affiliate link. If you make a purchase, ThriftShop may earn a small commission at NO extra cost to you. This doesn't affect the price you pay!`,
+    disclosure: AFFILIATE_DISCLOSURE.hasAffiliate,
   };
 }
 

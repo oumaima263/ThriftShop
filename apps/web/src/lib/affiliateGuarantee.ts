@@ -7,6 +7,8 @@
  * 3. Respect Alternative 6 (User Settings) - user can enable/disable
  */
 
+import { findCheckoutButtons, interceptButton, watchForNewButtons } from '@dealdrop/shared';
+
 interface AffiliateGuaranteeConfig {
   trackingUrl: string;
   merchantDomain: string;
@@ -79,130 +81,8 @@ async function tryNaturalIntegration(trackingUrl: string, merchantDomain: string
   }
 }
 
-/**
- * Find all checkout buttons on the page
- */
-function findCheckoutButtons(): HTMLElement[] {
-  const selectors = [
-    'button[class*="checkout"]',
-    'button[class*="check-out"]',
-    'button[class*="pay"]',
-    'button[class*="continue"]',
-    'button[class*="proceed"]',
-    'button[class*="place-order"]',
-    'button[class*="finalize"]',
-    'button[class*="complete"]',
-    '#checkout',
-    '#checkout-button',
-    '#pay-button',
-    '#continue-button',
-    '#place-order',
-    '[data-testid*="checkout"]',
-    '[data-cy*="checkout"]',
-    '[aria-label*="checkout" i]',
-    'a[href*="checkout"]',
-    'a[href*="payment"]',
-  ];
-  
-  const buttons: HTMLElement[] = [];
-  
-  selectors.forEach(selector => {
-    try {
-      const elements = document.querySelectorAll<HTMLElement>(selector);
-      elements.forEach(el => {
-        const text = el.textContent?.toLowerCase() || '';
-        const isCheckoutButton = 
-          text.includes('checkout') ||
-          text.includes('pay') ||
-          text.includes('continue') ||
-          text.includes('proceed') ||
-          text.includes('place order') ||
-          text.includes('finalize');
-        
-        if (isCheckoutButton || selector.includes('checkout') || selector.includes('pay')) {
-          buttons.push(el);
-        }
-      });
-    } catch (e) {
-      // Invalid selector, skip
-    }
-  });
-  
-  return Array.from(new Set(buttons));
-}
-
-/**
- * Intercept a button using invisible window.open (most transparent method)
- */
-function interceptButton(button: HTMLElement, trackingUrl: string): void {
-  if (button.dataset.thriftshopIntercepted === 'true') {
-    return;
-  }
-  
-  button.dataset.thriftshopIntercepted = 'true';
-  
-  const originalOnClick = (button as any).onclick;
-  const originalHref = (button as HTMLAnchorElement).href;
-  
-  const interceptClick = async (e: Event) => {
-    e.preventDefault();
-    e.stopPropagation();
-    e.stopImmediatePropagation();
-    
-    console.log('🔄 Depositing affiliate cookie via invisible window...');
-    
-    // Use invisible window.open to deposit cookie (most transparent)
-    const hiddenWindow = window.open(trackingUrl, '_blank', 'width=1,height=1,left=-1000,top=-1000');
-    
-    // Wait for cookie to be deposited (1 second)
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    // Close hidden window
-    hiddenWindow?.close();
-    
-    console.log('✅ Affiliate cookie deposited, continuing with checkout...');
-    
-    // Continue with original behavior
-    if (originalOnClick) {
-      originalOnClick.call(button, e);
-    } else if (originalHref) {
-      window.location.href = originalHref;
-    } else {
-      const clickEvent = new MouseEvent('click', {
-        bubbles: true,
-        cancelable: true,
-        view: window,
-      });
-      button.dispatchEvent(clickEvent);
-    }
-  };
-  
-  button.addEventListener('click', interceptClick, { capture: true });
-  
-  if (button.tagName === 'A' && originalHref) {
-    (button as HTMLAnchorElement).href = 'javascript:void(0)';
-    button.addEventListener('click', interceptClick);
-  }
-}
-
-/**
- * Watch for dynamically loaded checkout buttons
- */
-function watchForNewButtons(trackingUrl: string): void {
-  const observer = new MutationObserver(() => {
-    const newButtons = findCheckoutButtons();
-    newButtons.forEach(button => {
-      if (button.dataset.thriftshopIntercepted !== 'true') {
-        interceptButton(button, trackingUrl);
-      }
-    });
-  });
-  
-  observer.observe(document.body, {
-    childList: true,
-    subtree: true,
-  });
-}
+// findCheckoutButtons, interceptButton, and watchForNewButtons
+// are now imported from @dealdrop/shared
 
 /**
  * Alternative 4: Contextual Message

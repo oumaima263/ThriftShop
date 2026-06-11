@@ -3,6 +3,22 @@
  * Used across web, extension, mobile, and API
  */
 
+// Shared utilities
+export { parsePaginationParams, buildPaginationResponse } from './utils/pagination';
+export type { PaginationParams, PaginationResponse } from './utils/pagination';
+export { normalizeDomain, extractMerchantName } from './utils/domain';
+export { computeSuccessRate } from './utils/successRate';
+export type { FeedbackRecord, SuccessRateResult } from './utils/successRate';
+export { getRelativeTime } from './utils/time';
+export { AMAZON_TAGS, getAmazonTag, AFFILIATE_DISCLOSURE } from './utils/affiliate';
+export {
+  CHECKOUT_BUTTON_SELECTORS,
+  CHECKOUT_TEXT_KEYWORDS,
+  findCheckoutButtons,
+  interceptButton,
+  watchForNewButtons,
+} from './utils/checkoutDetection';
+
 // ============================================
 // PROMO CODE TYPES
 // ============================================

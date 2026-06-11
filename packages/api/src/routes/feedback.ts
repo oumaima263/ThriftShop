@@ -7,6 +7,7 @@
 
 import { Router } from 'express';
 import { prisma } from '@dealdrop/database';
+import { parsePaginationParams, buildPaginationResponse, computeSuccessRate } from '@dealdrop/shared';
 
 export const feedbackRouter: Router = Router();
 
@@ -79,17 +80,14 @@ feedbackRouter.post('/', async (req, res, next) => {
       select: { worked: true },
     });
 
-    const workedCount = allFeedback.filter((f: { worked: boolean }) => f.worked).length;
-    const successRate = allFeedback.length > 0 
-      ? workedCount / allFeedback.length 
-      : 0;
+    const { successRate, successCount, failCount } = computeSuccessRate(allFeedback);
 
     await prisma.promoCode.update({
       where: { id: codeId },
       data: {
         successRate,
-        successCount: workedCount,
-        failCount: allFeedback.length - workedCount,
+        successCount,
+        failCount,
       },
     });
 
@@ -165,22 +163,19 @@ feedbackRouter.post('/quick', async (req, res, next) => {
     });
 
     // Update success rate
-    const allFeedback = await prisma.codeFeedback.findMany({
+    const allFeedbackQuick = await prisma.codeFeedback.findMany({
       where: { promoCodeId: codeId },
       select: { worked: true },
     });
 
-    const workedCount = allFeedback.filter((f: { worked: boolean }) => f.worked).length;
-    const successRate = allFeedback.length > 0 
-      ? workedCount / allFeedback.length 
-      : 0;
+    const { successRate, successCount, failCount } = computeSuccessRate(allFeedbackQuick);
 
     await prisma.promoCode.update({
       where: { id: codeId },
       data: {
         successRate,
-        successCount: workedCount,
-        failCount: allFeedback.length - workedCount,
+        successCount,
+        failCount,
         usageCount: { increment: 1 },
       },
     });
@@ -222,8 +217,7 @@ feedbackRouter.get('/code/:codeId', async (req, res, next) => {
     const { codeId } = req.params;
     const { page = '1', limit = '20' } = req.query;
 
-    const pageNum = parseInt(page as string);
-    const limitNum = Math.min(parseInt(limit as string), 100);
+    const pagination = parsePaginationParams({ page: page as string, limit: limit as string });
 
     const [feedback, total] = await Promise.all([
       prisma.codeFeedback.findMany({
@@ -238,8 +232,8 @@ feedbackRouter.get('/code/:codeId', async (req, res, next) => {
           },
         },
         orderBy: { createdAt: 'desc' },
-        skip: (pageNum - 1) * limitNum,
-        take: limitNum,
+        skip: pagination.skip,
+        take: pagination.limit,
       }),
       prisma.codeFeedback.count({ where: { promoCodeId: codeId } }),
     ]);
@@ -250,7 +244,7 @@ feedbackRouter.get('/code/:codeId', async (req, res, next) => {
       select: { worked: true, discountReceived: true },
     });
 
-    const workedCount = allFeedback.filter((f: FeedbackItem) => f.worked).length;
+    const { successCount: workedCount } = computeSuccessRate(allFeedback);
     const avgDiscount = allFeedback
       .filter((f: FeedbackItem) => f.discountReceived)
       .reduce((sum: number, f: FeedbackItem) => sum + (f.discountReceived || 0), 0) / 
@@ -281,12 +275,7 @@ feedbackRouter.get('/code/:codeId', async (req, res, next) => {
           avgDiscountReceived: avgDiscount,
         },
       },
-      pagination: {
-        page: pageNum,
-        limit: limitNum,
-        total,
-        totalPages: Math.ceil(total / limitNum),
-      },
+      pagination: buildPaginationResponse(pagination, total),
       transparency: {
         note: 'All feedback is from real DealDrop users and is publicly visible to help you make informed decisions.',
       },
