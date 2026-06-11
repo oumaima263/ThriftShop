@@ -14,7 +14,7 @@ import {
   getPurchaseBehaviorData,
   exportPurchaseBehaviorCSV,
 } from '../services/purchaseBehaviorData';
-import { createHash } from 'crypto';
+import { timingSafeEqual } from 'crypto';
 
 const router: ReturnType<typeof Router> = Router();
 
@@ -61,9 +61,10 @@ async function authenticateClient(
     });
   }
 
-  // Verify API secret (should be hashed in production)
-  // For now, simple comparison (should use bcrypt in production)
-  if (client.apiSecret !== apiSecret) {
+  // Timing-safe comparison to prevent timing attacks
+  const storedSecret = Buffer.from(client.apiSecret, 'utf8');
+  const providedSecret = Buffer.from(apiSecret, 'utf8');
+  if (storedSecret.length !== providedSecret.length || !timingSafeEqual(storedSecret, providedSecret)) {
     return res.status(401).json({
       error: 'Unauthorized',
       message: 'Invalid API secret',
@@ -221,7 +222,6 @@ router.get(
       console.error('Data sales API error:', error);
       res.status(500).json({
         error: 'Internal Server Error',
-        message: error.message,
       });
     }
   }
@@ -326,7 +326,6 @@ router.get(
       console.error('Data export error:', error);
       res.status(500).json({
         error: 'Internal Server Error',
-        message: error.message,
       });
     }
   }
@@ -391,7 +390,6 @@ router.get('/stats', authenticateClient, async (req: Request, res: Response) => 
     console.error('Stats error:', error);
     res.status(500).json({
       error: 'Internal Server Error',
-      message: error.message,
     });
   }
 });

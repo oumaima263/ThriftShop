@@ -7,8 +7,49 @@
 
 import { Router, Request, Response } from 'express';
 import { prisma } from '@dealdrop/database';
+import { z } from 'zod';
 
 const router: Router = Router();
+
+// ============================================
+// VALIDATION SCHEMAS
+// ============================================
+
+const visitSchema = z.object({
+  domain: z.string().min(1).max(253),
+  platform: z.string().min(1).max(50),
+  country: z.string().max(10).optional(),
+  locale: z.string().max(10).optional(),
+  pageType: z.string().max(50).optional(),
+  pageUrl: z.string().max(2000).optional(),
+  promoFieldDetected: z.boolean().optional(),
+  codeApplied: z.boolean().optional(),
+  codeUsed: z.string().max(100).optional(),
+  codeWorked: z.boolean().optional(),
+  sessionId: z.string().max(100).optional(),
+  userId: z.string().max(100).optional(),
+  deviceType: z.string().max(50).optional(),
+  browser: z.string().max(100).optional(),
+  os: z.string().max(100).optional(),
+});
+
+const errorSchema = z.object({
+  type: z.string().min(1).max(100),
+  message: z.string().min(1).max(1000),
+  stack: z.string().max(5000).optional(),
+  platform: z.string().min(1).max(50),
+  version: z.string().max(50).optional(),
+  sessionId: z.string().max(100).optional(),
+  userId: z.string().max(100).optional(),
+  deviceType: z.string().max(50).optional(),
+  browser: z.string().max(100).optional(),
+  browserVersion: z.string().max(50).optional(),
+  os: z.string().max(100).optional(),
+  osVersion: z.string().max(50).optional(),
+  url: z.string().max(2000).optional(),
+  domain: z.string().max(253).optional(),
+  metadata: z.record(z.unknown()).optional(),
+});
 
 // ============================================
 // LOG MERCHANT VISIT
@@ -34,12 +75,11 @@ interface VisitPayload {
 
 router.post('/visit', async (req: Request, res: Response) => {
   try {
-    const payload: VisitPayload = req.body;
-
-    // Validate required fields
-    if (!payload.domain || !payload.platform) {
-      return res.status(400).json({ error: 'domain and platform are required' });
+    const parsed = visitSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: 'Invalid payload', details: parsed.error.issues.map(i => i.message) });
     }
+    const payload: VisitPayload = parsed.data;
 
     // Normalize domain
     const domain = payload.domain
@@ -114,12 +154,11 @@ interface ErrorPayload {
 
 router.post('/error', async (req: Request, res: Response) => {
   try {
-    const payload: ErrorPayload = req.body;
-
-    // Validate required fields
-    if (!payload.type || !payload.message || !payload.platform) {
-      return res.status(400).json({ error: 'type, message and platform are required' });
+    const parsed = errorSchema.safeParse(req.body);
+    if (!parsed.success) {
+      return res.status(400).json({ error: 'Invalid payload', details: parsed.error.issues.map(i => i.message) });
     }
+    const payload: ErrorPayload = parsed.data;
 
     await prisma.errorLog.create({
       data: {

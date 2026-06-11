@@ -36,19 +36,22 @@ describe('Admin API', () => {
     });
 
     it('should login with valid credentials', async () => {
+      const testEmail = process.env.TEST_ADMIN_EMAIL || 'test@example.com';
+      const testPassword = process.env.TEST_ADMIN_PASSWORD || 'test-password';
+
       const response = await fetch(`${API_URL}/api/admin/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          email: 'contact@qalamsoftware.com',
-          password: 'gsdRUuV0SLwDFuYL',
+          email: testEmail,
+          password: testPassword,
         }),
       });
 
       if (response.status === 200) {
         const data = await response.json() as { token: string; user: { email: string } };
         expect(data.token).toBeDefined();
-        expect(data.user.email).toBe('contact@qalamsoftware.com');
+        expect(data.user.email).toBe(testEmail);
         authToken = data.token; // eslint-disable-line @typescript-eslint/no-unused-vars
       }
       // May fail if admin not seeded yet, that's okay

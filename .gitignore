@@ -1,2 +1,26 @@
-
 node_modules
+dist
+.next
+.turbo
+
+# Environment files (may contain secrets)
+.env
+.env.local
+.env.production
+.env.*.local
+packages/*/.env
+packages/*/.env.local
+scripts/tools/vps.env
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.tsbuildinfo
