@@ -5,7 +5,7 @@
  * Used by extension, mobile apps, and website
  */
 
-import { Router, Request, Response } from 'express';
+import { Router, Request, Response, NextFunction } from 'express';
 import { prisma } from '@dealdrop/database';
 
 const router: Router = Router();
@@ -32,7 +32,7 @@ interface VisitPayload {
   os?: string;
 }
 
-router.post('/visit', async (req: Request, res: Response) => {
+router.post('/visit', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const payload: VisitPayload = req.body;
 
@@ -85,8 +85,7 @@ router.post('/visit', async (req: Request, res: Response) => {
 
     res.json({ success: true });
   } catch (error) {
-    console.error('Error logging visit:', error);
-    res.status(500).json({ error: 'Failed to log visit' });
+    next(error);
   }
 });
 
@@ -112,7 +111,7 @@ interface ErrorPayload {
   metadata?: any;
 }
 
-router.post('/error', async (req: Request, res: Response) => {
+router.post('/error', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const payload: ErrorPayload = req.body;
 
@@ -143,8 +142,7 @@ router.post('/error', async (req: Request, res: Response) => {
 
     res.json({ success: true });
   } catch (error) {
-    console.error('Error logging error:', error);
-    res.status(500).json({ error: 'Failed to log error' });
+    next(error);
   }
 });
 
@@ -152,7 +150,7 @@ router.post('/error', async (req: Request, res: Response) => {
 // BATCH LOG (for offline sync)
 // ============================================
 
-router.post('/batch', async (req: Request, res: Response) => {
+router.post('/batch', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { visits = [], errors = [] } = req.body;
 
@@ -225,8 +223,7 @@ router.post('/batch', async (req: Request, res: Response) => {
       processed: { visits: visits.length, errors: errors.length } 
     });
   } catch (error) {
-    console.error('Error processing batch:', error);
-    res.status(500).json({ error: 'Failed to process batch' });
+    next(error);
   }
 });
 

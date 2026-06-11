@@ -10,6 +10,7 @@
 
 import { prisma } from '@dealdrop/database';
 import type { Request } from 'express';
+import { logError } from './loggingService';
 
 /**
  * Track code usage (privacy-respecting)
@@ -151,7 +152,13 @@ export async function trackUsage(
     }
   } catch (error) {
     // Don't throw - analytics should never break the main flow
-    console.error('Analytics tracking error:', error);
+    logError({
+      type: 'ANALYTICS_ERROR',
+      message: error instanceof Error ? error.message : String(error),
+      stack: error instanceof Error ? error.stack : undefined,
+      platform: 'API',
+      metadata: { codeId, usageType },
+    }).catch(() => {});
   }
 }
 

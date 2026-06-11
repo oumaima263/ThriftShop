@@ -221,6 +221,7 @@ async function sendToAPI(endpoint: string, data: any): Promise<boolean> {
 
     return response.ok;
   } catch (error) {
+    console.warn(`Failed to send to ${endpoint}:`, error instanceof Error ? error.message : error);
     return false;
   }
 }

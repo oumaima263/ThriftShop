@@ -46,6 +46,7 @@ export class CodeValidator {
 
           stats.validated++;
         } catch (error) {
+          console.warn(`Validation failed for code ${code.id}:`, error instanceof Error ? error.message : error);
           stats.failed++;
         }
       }

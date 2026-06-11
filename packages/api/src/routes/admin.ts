@@ -52,7 +52,7 @@ async function authMiddleware(req: AuthRequest, res: Response, next: NextFunctio
 // AUTH ROUTES
 // ============================================
 
-router.post('/login', async (req: Request, res: Response) => {
+router.post('/login', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { email, password } = req.body;
 
@@ -95,12 +95,11 @@ router.post('/login', async (req: Request, res: Response) => {
       },
     });
   } catch (error) {
-    console.error('Login error:', error);
-    res.status(500).json({ error: 'Login failed' });
+    next(error);
   }
 });
 
-router.get('/me', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.get('/me', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   res.json({ user: req.admin });
 });
 
@@ -108,7 +107,7 @@ router.get('/me', authMiddleware, async (req: AuthRequest, res: Response) => {
 // DASHBOARD STATS
 // ============================================
 
-router.get('/dashboard/stats', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.get('/dashboard/stats', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -167,8 +166,7 @@ router.get('/dashboard/stats', authMiddleware, async (req: AuthRequest, res: Res
       recentErrors,
     });
   } catch (error) {
-    console.error('Dashboard stats error:', error);
-    res.status(500).json({ error: 'Failed to get stats' });
+    next(error);
   }
 });
 
@@ -176,7 +174,7 @@ router.get('/dashboard/stats', authMiddleware, async (req: AuthRequest, res: Res
 // MERCHANT VISITS
 // ============================================
 
-router.get('/visits', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.get('/visits', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const { 
       page = '1', 
@@ -214,13 +212,12 @@ router.get('/visits', authMiddleware, async (req: AuthRequest, res: Response) =>
       },
     });
   } catch (error) {
-    console.error('Visits error:', error);
-    res.status(500).json({ error: 'Failed to get visits' });
+    next(error);
   }
 });
 
 // Aggregate visits by domain
-router.get('/visits/by-domain', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.get('/visits/by-domain', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const { days = '30' } = req.query;
     const since = new Date(Date.now() - parseInt(days as string) * 24 * 60 * 60 * 1000);
@@ -256,8 +253,7 @@ router.get('/visits/by-domain', authMiddleware, async (req: AuthRequest, res: Re
 
     res.json({ domains: enriched });
   } catch (error) {
-    console.error('Visits by domain error:', error);
-    res.status(500).json({ error: 'Failed to get visits by domain' });
+    next(error);
   }
 });
 
@@ -265,7 +261,7 @@ router.get('/visits/by-domain', authMiddleware, async (req: AuthRequest, res: Re
 // ERROR LOGS
 // ============================================
 
-router.get('/errors', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.get('/errors', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const { 
       page = '1', 
@@ -303,13 +299,12 @@ router.get('/errors', authMiddleware, async (req: AuthRequest, res: Response) =>
       },
     });
   } catch (error) {
-    console.error('Errors error:', error);
-    res.status(500).json({ error: 'Failed to get errors' });
+    next(error);
   }
 });
 
 // Update error status
-router.patch('/errors/:id', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.patch('/errors/:id', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const { id } = req.params;
     const { status, resolution } = req.body;
@@ -326,13 +321,12 @@ router.patch('/errors/:id', authMiddleware, async (req: AuthRequest, res: Respon
 
     res.json({ error });
   } catch (error) {
-    console.error('Update error error:', error);
-    res.status(500).json({ error: 'Failed to update error' });
+    next(error);
   }
 });
 
 // Error stats
-router.get('/errors/stats', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.get('/errors/stats', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const [byType, byPlatform, byStatus, byDomain] = await Promise.all([
       prisma.errorLog.groupBy({
@@ -365,8 +359,7 @@ router.get('/errors/stats', authMiddleware, async (req: AuthRequest, res: Respon
       byDomain: byDomain.map((d: { domain: string | null; _count: { id: number } }) => ({ domain: d.domain || 'unknown', count: d._count.id })),
     });
   } catch (error) {
-    console.error('Error stats error:', error);
-    res.status(500).json({ error: 'Failed to get error stats' });
+    next(error);
   }
 });
 
@@ -374,7 +367,7 @@ router.get('/errors/stats', authMiddleware, async (req: AuthRequest, res: Respon
 // CONVERSION LOGS (paiements sans cookie affilié)
 // ============================================
 
-router.get('/conversions', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.get('/conversions', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const { 
       page = '1', 
@@ -450,13 +443,12 @@ router.get('/conversions', authMiddleware, async (req: AuthRequest, res: Respons
       },
     });
   } catch (error) {
-    console.error('Conversions error:', error);
-    res.status(500).json({ error: 'Failed to get conversions' });
+    next(error);
   }
 });
 
 // Conversion stats
-router.get('/conversions/stats', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.get('/conversions/stats', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -520,13 +512,12 @@ router.get('/conversions/stats', authMiddleware, async (req: AuthRequest, res: R
       estimatedLostRevenue: totalLostRevenue._sum.orderValue || 0,
     });
   } catch (error) {
-    console.error('Conversion stats error:', error);
-    res.status(500).json({ error: 'Failed to get conversion stats' });
+    next(error);
   }
 });
 
 // Update conversion status
-router.patch('/conversions/:id', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.patch('/conversions/:id', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const { id } = req.params;
     const { status, notes } = req.body;
@@ -543,8 +534,7 @@ router.patch('/conversions/:id', authMiddleware, async (req: AuthRequest, res: R
 
     res.json({ conversion });
   } catch (error) {
-    console.error('Update conversion error:', error);
-    res.status(500).json({ error: 'Failed to update conversion' });
+    next(error);
   }
 });
 
@@ -552,7 +542,7 @@ router.patch('/conversions/:id', authMiddleware, async (req: AuthRequest, res: R
 // AFFILIATE OPPORTUNITIES
 // ============================================
 
-router.get('/opportunities', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.get('/opportunities', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const { 
       page = '1', 
@@ -588,13 +578,12 @@ router.get('/opportunities', authMiddleware, async (req: AuthRequest, res: Respo
       },
     });
   } catch (error) {
-    console.error('Opportunities error:', error);
-    res.status(500).json({ error: 'Failed to get opportunities' });
+    next(error);
   }
 });
 
 // Update opportunity
-router.patch('/opportunities/:id', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.patch('/opportunities/:id', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const { id } = req.params;
     const updates = req.body;
@@ -609,13 +598,12 @@ router.patch('/opportunities/:id', authMiddleware, async (req: AuthRequest, res:
 
     res.json({ opportunity });
   } catch (error) {
-    console.error('Update opportunity error:', error);
-    res.status(500).json({ error: 'Failed to update opportunity' });
+    next(error);
   }
 });
 
 // Get recommendations (top opportunities to pursue)
-router.get('/opportunities/recommendations', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.get('/opportunities/recommendations', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const recommendations = await prisma.affiliateOpportunity.findMany({
       where: {
@@ -628,8 +616,7 @@ router.get('/opportunities/recommendations', authMiddleware, async (req: AuthReq
 
     res.json({ recommendations });
   } catch (error) {
-    console.error('Recommendations error:', error);
-    res.status(500).json({ error: 'Failed to get recommendations' });
+    next(error);
   }
 });
 
@@ -637,7 +624,7 @@ router.get('/opportunities/recommendations', authMiddleware, async (req: AuthReq
 // SETUP (create first admin)
 // ============================================
 
-router.post('/setup', async (req: Request, res: Response) => {
+router.post('/setup', async (req: Request, res: Response, next: NextFunction) => {
   try {
     // Check if any admin exists
     const existingAdmin = await prisma.adminUser.findFirst();
@@ -680,8 +667,7 @@ router.post('/setup', async (req: Request, res: Response) => {
       },
     });
   } catch (error) {
-    console.error('Setup error:', error);
-    res.status(500).json({ error: 'Setup failed' });
+    next(error);
   }
 });
 
@@ -693,7 +679,7 @@ router.post('/setup', async (req: Request, res: Response) => {
  * GET /api/admin/data-sales/clients
  * List all data sale clients
  */
-router.get('/data-sales/clients', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.get('/data-sales/clients', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const clients = await prisma.dataSaleClient.findMany({
       orderBy: { createdAt: 'desc' },
@@ -717,9 +703,8 @@ router.get('/data-sales/clients', authMiddleware, async (req: AuthRequest, res: 
         totalInvoices: client._count.invoices,
       })),
     });
-  } catch (error: any) {
-    console.error('Error fetching clients:', error);
-    res.status(500).json({ error: error.message });
+  } catch (error) {
+    next(error);
   }
 });
 
@@ -727,7 +712,7 @@ router.get('/data-sales/clients', authMiddleware, async (req: AuthRequest, res: 
  * POST /api/admin/data-sales/clients
  * Create a new data sale client
  */
-router.post('/data-sales/clients', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.post('/data-sales/clients', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const {
       name,
@@ -784,9 +769,8 @@ router.post('/data-sales/clients', authMiddleware, async (req: AuthRequest, res:
         apiSecret, // Return secret only on creation
       },
     });
-  } catch (error: any) {
-    console.error('Error creating client:', error);
-    res.status(500).json({ error: error.message });
+  } catch (error) {
+    next(error);
   }
 });
 
@@ -794,7 +778,7 @@ router.post('/data-sales/clients', authMiddleware, async (req: AuthRequest, res:
  * GET /api/admin/data-sales/clients/:id
  * Get client details
  */
-router.get('/data-sales/clients/:id', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.get('/data-sales/clients/:id', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const client = await prisma.dataSaleClient.findUnique({
       where: { id: req.params.id },
@@ -821,9 +805,8 @@ router.get('/data-sales/clients/:id', authMiddleware, async (req: AuthRequest, r
         apiSecret: undefined, // Don't expose secret
       },
     });
-  } catch (error: any) {
-    console.error('Error fetching client:', error);
-    res.status(500).json({ error: error.message });
+  } catch (error) {
+    next(error);
   }
 });
 
@@ -831,7 +814,7 @@ router.get('/data-sales/clients/:id', authMiddleware, async (req: AuthRequest, r
  * PUT /api/admin/data-sales/clients/:id
  * Update client
  */
-router.put('/data-sales/clients/:id', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.put('/data-sales/clients/:id', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const updateData: any = {};
     
@@ -857,9 +840,8 @@ router.put('/data-sales/clients/:id', authMiddleware, async (req: AuthRequest, r
         apiSecret: undefined,
       },
     });
-  } catch (error: any) {
-    console.error('Error updating client:', error);
-    res.status(500).json({ error: error.message });
+  } catch (error) {
+    next(error);
   }
 });
 
@@ -867,7 +849,7 @@ router.put('/data-sales/clients/:id', authMiddleware, async (req: AuthRequest, r
  * GET /api/admin/data-sales/stats
  * Get overall data sales statistics
  */
-router.get('/data-sales/stats', authMiddleware, async (req: AuthRequest, res: Response) => {
+router.get('/data-sales/stats', authMiddleware, async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
     const [
       totalRecords,
@@ -902,9 +884,8 @@ router.get('/data-sales/stats', authMiddleware, async (req: AuthRequest, res: Re
         thisMonthAccesses,
       },
     });
-  } catch (error: any) {
-    console.error('Error fetching stats:', error);
-    res.status(500).json({ error: error.message });
+  } catch (error) {
+    next(error);
   }
 });
 

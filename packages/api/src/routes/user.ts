@@ -4,7 +4,7 @@
  * Endpoints for user preferences and consent management
  */
 
-import { Router, Request, Response } from 'express';
+import { Router, Request, Response, NextFunction } from 'express';
 import { prisma } from '@dealdrop/database';
 
 const router: ReturnType<typeof Router> = Router();
@@ -13,7 +13,7 @@ const router: ReturnType<typeof Router> = Router();
  * POST /api/user/consent/data-collection
  * Update user consent for anonymized data collection
  */
-router.post('/consent/data-collection', async (req: Request, res: Response) => {
+router.post('/consent/data-collection', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const userId = req.headers['x-user-id'] as string;
     const { consent } = req.body;
@@ -47,12 +47,8 @@ router.post('/consent/data-collection', async (req: Request, res: Response) => {
         dataCollectionConsentDate: user.dataCollectionConsentDate,
       },
     });
-  } catch (error: any) {
-    console.error('Error updating consent:', error);
-    res.status(500).json({
-      success: false,
-      error: error.message,
-    });
+  } catch (error) {
+    next(error);
   }
 });
 
@@ -60,7 +56,7 @@ router.post('/consent/data-collection', async (req: Request, res: Response) => {
  * GET /api/user/consent/data-collection
  * Get user consent status
  */
-router.get('/consent/data-collection', async (req: Request, res: Response) => {
+router.get('/consent/data-collection', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const userId = req.headers['x-user-id'] as string;
 
@@ -93,12 +89,8 @@ router.get('/consent/data-collection', async (req: Request, res: Response) => {
         dataCollectionConsentDate: user.dataCollectionConsentDate,
       },
     });
-  } catch (error: any) {
-    console.error('Error fetching consent:', error);
-    res.status(500).json({
-      success: false,
-      error: error.message,
-    });
+  } catch (error) {
+    next(error);
   }
 });
 

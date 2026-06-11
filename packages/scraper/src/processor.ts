@@ -192,7 +192,7 @@ export class CodeProcessor {
         });
         if (merchant) return merchant;
       } catch (e) {
-        // Invalid URL
+        console.warn(`Invalid source URL "${code.sourceUrl}" while finding merchant`);
       }
     }
 
